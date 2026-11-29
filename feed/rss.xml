@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Fri, 27 Nov 2026 03:26:36 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Route 53 Basics: DNS Records, Alias Records and Routing Policies]]></title><description><![CDATA[Amazon Route 53 is the AWS DNS service. It turns names like app.example.com into IP addresses or AWS resources, and it can also send users to different…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-route-53-basics-dns-records-alias-records-and-routing-policies</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-route-53-basics-dns-records-alias-records-and-routing-policies</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon Route 53]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 27 Nov 2026 03:26:24 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ed564bbe-b6e8-48d9-b3ee-6f7e7f235cc5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Route 53 is the AWS DNS service. It turns names like <code>app.example.com</code> into IP addresses or AWS resources, and it can also send users to different places by rule. It is a global service and sits in front of many of the services in this series.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sun, 29 Nov 2026 05:50:10 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon CloudFront Basics: Serve Content Fast and Keep Your S3 Origin Private]]></title><description><![CDATA[Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon Cloudfront]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 29 Nov 2026 05:50:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/5f767819-c199-44c9-b614-4324c5ad70f0.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load faster and your origin gets fewer requests. It pairs naturally with S3 and Route 53 from the earlier posts.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Caches content</strong> at edge locations around the world.</li>
+<li>Pulls content from an <strong>origin</strong>, such as an S3 bucket, a load balancer or any web server.</li>
+<li>Serves content over <strong>HTTPS</strong> with a certificate from AWS Certificate Manager.</li>
+<li>Lets you keep an S3 bucket <strong>private</strong> while the site stays public.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Distribution</strong></td>
+<td>The CloudFront setup that has its own domain name</td>
+</tr>
+<tr>
+<td><strong>Origin</strong></td>
+<td>Where CloudFront gets the content, such as S3 or an ALB</td>
+</tr>
+<tr>
+<td><strong>Edge location</strong></td>
+<td>A site close to users that caches content</td>
+</tr>
+<tr>
+<td><strong>Cache behavior</strong></td>
+<td>Rules for paths, caching and allowed methods</td>
+</tr>
+<tr>
+<td><strong>TTL</strong></td>
+<td>How long an object stays cached</td>
+</tr>
+<tr>
+<td><strong>Origin access control (OAC)</strong></td>
+<td>Lets CloudFront read a private S3 bucket</td>
+</tr>
+<tr>
+<td><strong>Invalidation</strong></td>
+<td>A request to remove cached objects before the TTL ends</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Use <strong>OAC</strong> to keep the S3 bucket private, and allow only CloudFront in the bucket policy.</li>
+<li>Set a <strong>default root object</strong> such as <code>index.html</code>, so the root URL works.</li>
+<li>A certificate for CloudFront must be requested in <strong>us-east-1</strong> in AWS Certificate Manager.</li>
+<li>Point your domain at the distribution with a Route 53 <strong>alias record</strong>.</li>
+<li>Use a <strong>versioned file name</strong> or an <strong>invalidation</strong> when you change a cached file.</li>
+<li>You can add <strong>AWS WAF</strong> to a distribution to filter bad requests.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Create a private S3 bucket such as <code>demo-cdn-&lt;your-name&gt;</code> with <strong>Block all public access</strong> on.</li>
+<li>Upload a simple <code>index.html</code> file.</li>
+<li>Open <strong>CloudFront</strong> and choose <strong>Create distribution</strong>.</li>
+<li>Pick the S3 bucket as the origin and choose <strong>Origin access control</strong>. Create the control.</li>
+<li>Set the <strong>default root object</strong> to <code>index.html</code> and create the distribution.</li>
+<li>Copy the bucket policy that CloudFront suggests, and add it to the bucket.</li>
+<li>When the distribution is deployed, open its <code>cloudfront.net</code> domain name in the browser.</li>
+<li>Edit the file, upload it again, and create an <strong>invalidation</strong> for <code>/index.html</code> to see the change.</li>
+<li>Clean up: <strong>disable</strong> and then delete the distribution, and delete the bucket.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Making the S3 bucket public instead of using OAC.</li>
+<li>Forgetting the default root object, then getting an error on the root URL.</li>
+<li>Requesting the certificate in the wrong Region.</li>
+<li>Waiting for the TTL after a change instead of using a new file name or an invalidation.</li>
+<li>Leaving test distributions running.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>CloudFront caches content close to users and protects your origin.</li>
+<li>Use OAC to keep S3 private.</li>
+<li>Plan for cache changes with versioned names or invalidations.</li>
+<li>Delete practice distributions and buckets when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Platform Events: Publish Once and Let Many Flows React, with Admin II Interview Q&A]]></title><description><![CDATA[Sometimes one part of your org should announce that something happened, and other parts should react on their own. Platform events do that, and Platform…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-platform-events-publish-once-and-let-many-flows-react-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-platform-events-publish-once-and-let-many-flows-react-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 29 Nov 2026 05:47:04 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d93a3533-d0e7-494d-9d82-e887250d4987.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Sometimes one part of your org should announce that something happened, and other parts should react on their own. Platform events do that, and Platform Event-Triggered Flows let an admin subscribe without writing code. Admin II interviews ask about both.</em></p>
+<hr />
+<h2>Platform Events at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Platform event</strong></td>
+<td>A custom message that says "something happened"</td>
+<td>The API name ends in <code>__e</code></td>
+</tr>
+<tr>
+<td><strong>Publisher</strong></td>
+<td>Sends the event</td>
+<td>A flow, Apex or an API call</td>
+</tr>
+<tr>
+<td><strong>Subscriber</strong></td>
+<td>Reacts to the event</td>
+<td>A flow, Apex trigger or an outside system</td>
+</tr>
+<tr>
+<td><strong>Platform Event-Triggered Flow</strong></td>
+<td>A flow that starts when an event arrives</td>
+<td>Runs asynchronously</td>
+</tr>
+<tr>
+<td><strong>Publish behavior</strong></td>
+<td>When the event is sent</td>
+<td>Immediately, or after the transaction commits</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What is a platform event?</h3>
+<p>A <strong>custom event message</strong> that you define in Setup. It carries a few fields, and any number of subscribers can react to it. It is not a normal record that you edit later.</p>
+<blockquote>
+<p><strong>Tip:</strong> Think of it as a notice board, not a database table.</p>
+</blockquote>
+<h3>2. How do you publish an event?</h3>
+<p>With a <strong>Create Records</strong> element in a flow that creates the event, or with Apex or an API call from an outside system.</p>
+<blockquote>
+<p><strong>Tip:</strong> In a flow, you publish by creating a record of the event type.</p>
+</blockquote>
+<h3>3. How do you subscribe to an event?</h3>
+<p>With a <strong>Platform Event-Triggered Flow</strong>, an Apex trigger, or an outside system that listens to the event channel.</p>
+<blockquote>
+<p><strong>Tip:</strong> As an admin, the flow is your no-code way to subscribe.</p>
+</blockquote>
+<h3>4. Why not just update the record directly?</h3>
+<p>Events <strong>decouple</strong> the sender from the receivers. One event can start several flows or notify an outside system, and the publisher does not need to know who is listening.</p>
+<blockquote>
+<p><strong>Tip:</strong> Use events when more than one thing should react, or when another system is involved.</p>
+</blockquote>
+<h3>5. When does the subscriber flow run, and as whom?</h3>
+<p>It runs in its <strong>own transaction</strong>, after the event is published, and by default as the <strong>Automated Process</strong> user, so set owners yourself.</p>
+<blockquote>
+<p><strong>Tip:</strong> Do not assume the subscriber sees the same data context as the publisher.</p>
+</blockquote>
+<h3>6. How do you check what happened?</h3>
+<p>Platform events are not stored like normal records, so you cannot report on them. Use <strong>debug logs</strong>, the flow's <strong>error emails</strong> and <strong>Paused and Failed Flow Interviews</strong> in Setup.</p>
+<blockquote>
+<p><strong>Tip:</strong> Add a fault path so failures are not silent.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"When a high-priority Case is escalated, notify the on-call team and also log it for an outside system. How do you build it?"</strong></p>
+<ol>
+<li>Create a platform event <code>Case Alert</code> with fields such as <code>Case Number</code> and <code>Message</code></li>
+<li>In a <strong>record-triggered flow</strong> on Case, add <strong>Create Records</strong> to publish a <code>Case Alert</code> event</li>
+<li>Build a <strong>Platform Event-Triggered Flow</strong> that creates a Task for the on-call team</li>
+<li>Let the outside system subscribe to the same event</li>
+<li>Add fault paths and test in a sandbox</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>Go to <strong>Setup &gt; Platform Events &gt; New Platform Event</strong> and create <code>Case Alert</code> with the plural label <code>Case Alerts</code>.</li>
+<li>Add a text field <code>Message</code>.</li>
+<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and pick <strong>Platform Event-Triggered Flow</strong>. Choose <code>Case Alert</code> as the event.</li>
+<li>Add <strong>Create Records</strong> for a Task with Subject = <code>Case alert received</code> and Description = <code>{!$Record.Message__c}</code>. Set the owner.</li>
+<li>Add a fault path, then <strong>Save</strong> and <strong>Activate</strong>.</li>
+<li>Create a <strong>record-triggered flow</strong> on Case (when a record is created) with <strong>Create Records</strong> that creates a <code>Case Alert</code> with Message = <code>New case: {!$Record.CaseNumber}</code>.</li>
+<li>Create a test Case and check that a Task appears.</li>
+<li>Clean up: deactivate both flows and delete the test data.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Treating a platform event like a normal record you can query or edit.</li>
+<li>Forgetting that the subscriber runs later, in its own transaction.</li>
+<li>Not setting an owner, because the flow runs as the Automated Process user.</li>
+<li>Using an event when a simple record update would do.</li>
+<li>Skipping fault paths and not noticing failed deliveries.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Event</strong> = a message that says something happened</li>
+<li><strong>Publish</strong> = Create Records, Apex or API</li>
+<li><strong>Subscribe</strong> = Platform Event-Triggered Flow, Apex or outside system</li>
+<li><strong>Runs</strong> = asynchronously, own transaction</li>
+<li><strong>Runs as</strong> = Automated Process by default</li>
+<li><strong>Check</strong> = debug logs and failed interviews</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Platform events send a message that many subscribers can react to.</li>
+<li>Admins can subscribe with a Platform Event-Triggered Flow.</li>
+<li>The subscriber runs later in its own transaction, so set owners and add fault paths.</li>
+<li>Limits apply to publishing and delivery, so check the current Platform Events Developer Guide.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. Where would you use a platform event? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon Route 53 Basics: DNS Records, Alias Records and Routing Policies]]></title><description><![CDATA[Amazon Route 53 is the AWS DNS service. It turns names like app.example.com into IP addresses or AWS resources, and it can also send users to different…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-route-53-basics-dns-records-alias-records-and-routing-policies</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-route-53-basics-dns-records-alias-records-and-routing-policies</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon Route 53]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 27 Nov 2026 03:26:24 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ed564bbe-b6e8-48d9-b3ee-6f7e7f235cc5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Route 53 is the AWS DNS service. It turns names like <code>app.example.com</code> into IP addresses or AWS resources, and it can also send users to different places by rule. It is a global service and sits in front of many of the services in this series.</p>
 <h2>What it does</h2>
 <ul>
 <li><strong>Registers domains</strong> and hosts <strong>DNS zones</strong> for them.</li>
@@ -1715,180 +1918,4 @@
 </ul>
 <p><strong>Next up:</strong> the Get Records element: filters, sort order and how many records to store.</p>
 <p><em>Part of #120DaysOfSalesforce. Which resource do you forget to use? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS CloudTrail: See Who Did What in Your AWS Account]]></title><description><![CDATA[Last time I set up an alarm to be told when something goes wrong. The next question is different: who did what in my account? When a setting changes or a…]]></description><link>https://sishodiarobin.hashnode.dev/aws-cloudtrail-see-who-did-what-in-your-aws-account</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-cloudtrail-see-who-did-what-in-your-aws-account</guid><category><![CDATA[AWS]]></category><category><![CDATA[AWS CloudTrail]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 16 Nov 2026 14:14:40 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/0c66f0ed-3ff5-4935-b281-5905b8f1f828.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Last time I set up an alarm to be told when something goes wrong. The next question is different: <strong>who did what in my account?</strong> When a setting changes or a resource disappears, the answer comes from <strong>AWS CloudTrail</strong>.</p>
-<h2>What CloudTrail does</h2>
-<ul>
-<li>It records <strong>API activity</strong> in your account: who made the call, what they did, when, and from where.</li>
-<li>That includes actions in the console, the CLI, SDKs and other AWS services.</li>
-<li>It is the first place to look after a surprise change or a security question.</li>
-</ul>
-<h2>The building blocks</h2>
-<table>
-<thead>
-<tr>
-<th>Term</th>
-<th>What it is</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Event</strong></td>
-<td>One recorded API call</td>
-<td>Shows user, action, time, source IP</td>
-</tr>
-<tr>
-<td><strong>Event history</strong></td>
-<td>A searchable view of recent events</td>
-<td>Management events, last 90 days, per Region</td>
-</tr>
-<tr>
-<td><strong>Trail</strong></td>
-<td>A setting that delivers events to an S3 bucket</td>
-<td>Keeps history longer than 90 days</td>
-</tr>
-<tr>
-<td><strong>Management events</strong></td>
-<td>Actions on resources</td>
-<td>Examples: CreateTopic, RunInstances, DeleteBucket</td>
-</tr>
-<tr>
-<td><strong>Data events</strong></td>
-<td>Actions on the data inside resources</td>
-<td>Examples: S3 object reads, Lambda invokes. Off by default</td>
-</tr>
-</tbody></table>
-<h2>Event history or a trail?</h2>
-<ul>
-<li><strong>Event history</strong> is on by default, needs no setup and covers the last 90 days of management events.</li>
-<li>A <strong>trail</strong> stores events in S3 so you can keep them, search them later and share them across the organization.</li>
-<li>A trail can apply to <strong>all Regions</strong>, so activity in a Region you never use still gets recorded.</li>
-</ul>
-<h2>Hands-on: find who did something</h2>
-<ol>
-<li>Open <strong>CloudTrail</strong>, then <strong>Event history</strong>.</li>
-<li>Filter by <strong>Event name</strong> and search for <code>CreateTopic</code>. That is the SNS topic from my last post.</li>
-<li>Open the event and read the <strong>user name</strong>, <strong>event time</strong> and <strong>source IP address</strong>.</li>
-<li>Create a trail: choose <strong>Create trail</strong>, name it <code>management-events</code>, let it create a new S3 bucket, and keep <strong>Management events</strong> selected.</li>
-<li>Turn on <strong>Apply trail to all Regions</strong>.</li>
-<li>Check it from the CLI: <code>aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=CreateTopic --max-results 5</code></li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Treating Event history as permanent when it only keeps 90 days.</li>
-<li>Creating a trail for one Region only.</li>
-<li>Turning on data events everywhere without thinking about cost.</li>
-<li>Leaving the log bucket open to more people than needed.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>CloudTrail answers who did what, when and from where.</li>
-<li>Event history is free and quick, a trail keeps the history.</li>
-<li>Use a trail that covers all Regions.</li>
-<li>Protect the bucket that holds the logs.</li>
-</ul>
-<p>Tomorrow I'll look at AWS Config, which tracks how your resources looked over time.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Decisions and Loops Cheat Sheet: Branching, Looping and Admin II Interview Q&A]]></title><description><![CDATA[Almost every real flow is built from two elements: a Decision that chooses a path and a Loop that works through a list. Admin II interviews love them…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-decisions-and-loops-cheat-sheet-branching-looping-and-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-decisions-and-loops-cheat-sheet-branching-looping-and-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 16 Nov 2026 14:12:41 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/68f3f894-0a91-4f36-bcbf-009cb2157e96.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Almost every real flow is built from two elements: a Decision that chooses a path and a Loop that works through a list. Admin II interviews love them, especially the rule about what never goes inside a loop.</em></p>
-<hr />
-<h2>The Two Elements at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Decision</strong></td>
-<td>Sends the flow down one path</td>
-<td>Outcomes are checked in order, first match wins</td>
-</tr>
-<tr>
-<td><strong>Default outcome</strong></td>
-<td>The path when no outcome matches</td>
-<td>Always plan for it</td>
-</tr>
-<tr>
-<td><strong>Loop</strong></td>
-<td>Goes through a collection one item at a time</td>
-<td>Has a For Each path and an After Last Item path</td>
-</tr>
-<tr>
-<td><strong>Assignment</strong></td>
-<td>Changes variable values</td>
-<td>Use it inside the loop to build a collection</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. How does a Decision pick a path?</h3>
-<p>It checks its outcomes <strong>from top to bottom</strong> and takes the first one whose conditions are met. If none match, the <strong>Default outcome</strong> runs.</p>
-<blockquote>
-<p><strong>Tip:</strong> Put the most specific outcome first.</p>
-</blockquote>
-<h3>2. Can an outcome have several conditions?</h3>
-<p>Yes. Combine them with <strong>AND</strong>, <strong>OR</strong> or a <strong>custom logic</strong> such as <code>1 AND (2 OR 3)</code>.</p>
-<blockquote>
-<p><strong>Tip:</strong> Name outcomes clearly, for example "Has open tasks".</p>
-</blockquote>
-<h3>3. What does a Loop need?</h3>
-<p>A <strong>collection variable</strong> to loop over. The loop gives you one record at a time as the <strong>current item</strong>.</p>
-<blockquote>
-<p><strong>Tip:</strong> Name the loop after what it holds, such as <code>Loop_Tasks</code>.</p>
-</blockquote>
-<h3>4. What are the two paths out of a Loop?</h3>
-<p><strong>For Each Item</strong> runs once per record. <strong>After Last Item</strong> runs once when the loop is done.</p>
-<blockquote>
-<p><strong>Tip:</strong> Do the saving after the last item, not during the loop.</p>
-</blockquote>
-<h3>5. What should you never put inside a loop?</h3>
-<p><strong>Create, Update, Delete or Get Records</strong> elements. They run once per item and can hit governor limits.</p>
-<blockquote>
-<p><strong>Tip:</strong> Collect changes in a collection, then save once after the loop.</p>
-</blockquote>
-<h3>6. How do you change records in a loop the right way?</h3>
-<p>Use an <strong>Assignment</strong> to set the field on the current item, then <strong>add the item to a second collection</strong>. After the loop, run one <strong>Update Records</strong> on that collection.</p>
-<blockquote>
-<p><strong>Tip:</strong> Check the collection is not empty before the update.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"Close all open Tasks on an Account when the rep clicks a button."</strong></p>
-<ol>
-<li><strong>Get Records</strong> for open Tasks on the Account, storing all records</li>
-<li>A <strong>Decision</strong> checks that at least one Task was found</li>
-<li>A <strong>Loop</strong> goes through the Tasks, with an <strong>Assignment</strong> that sets Status to Completed and adds the Task to a collection</li>
-<li>After the last item, one <strong>Update Records</strong> saves the collection</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Create a Screen Flow with a Text variable <code>recordId</code>, available for input.</li>
-<li>Add <strong>Get Records</strong> on Task where <strong>WhatId</strong> equals <code>{!recordId}</code> and <strong>IsClosed</strong> is False. Store <strong>all records</strong>.</li>
-<li>Add a <strong>Decision</strong> with an outcome "Found tasks" where the Get Records result <strong>Is Null</strong> equals False.</li>
-<li>Create a record collection variable <code>TasksToUpdate</code> for Task.</li>
-<li>Add a <strong>Loop</strong> over the Get Records result. Inside it, add an <strong>Assignment</strong> that sets <code>{!Loop_Tasks.Status}</code> to <code>Completed</code>, then adds <code>{!Loop_Tasks}</code> to <code>{!TasksToUpdate}</code>.</li>
-<li>After the last item, add <strong>Update Records</strong> using <code>{!TasksToUpdate}</code>, and a closing screen.</li>
-<li>Run <strong>Debug</strong> on an Account with open Tasks and check the Tasks are completed.</li>
-</ol>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Pick a path</strong> = Decision</li>
-<li><strong>Order</strong> = Top to bottom, first match</li>
-<li><strong>No match</strong> = Default outcome</li>
-<li><strong>One at a time</strong> = Loop</li>
-<li><strong>Save once</strong> = After Last Item</li>
-<li><strong>Never in a loop</strong> = Records elements</li>
-</ul>
-<h2>Key Takeaways</h2>
-<ul>
-<li>A Decision takes the first matching outcome.</li>
-<li>A Loop works on one record at a time.</li>
-<li>Collect changes in a collection inside the loop.</li>
-<li>Save once after the last item.</li>
-</ul>
-<p><strong>Next up:</strong> Flow resources: variables, constants and formulas.</p>
-<p><em>Part of #120DaysOfSalesforce. Which do you use more, Decisions or Loops? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
