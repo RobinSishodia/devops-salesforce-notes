@@ -1,4 +1,206 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sun, 29 Nov 2026 05:50:10 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon CloudFront Basics: Serve Content Fast and Keep Your S3 Origin Private]]></title><description><![CDATA[Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon Cloudfront]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 29 Nov 2026 05:50:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/5f767819-c199-44c9-b614-4324c5ad70f0.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load faster and your origin gets fewer requests. It pairs naturally with S3 and Route 53 from the earlier posts.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Mon, 30 Nov 2026 15:11:03 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Elastic Load Balancing Basics: Application Load Balancer, Target Groups and Health Checks]]></title><description><![CDATA[Elastic Load Balancing (ELB) spreads incoming traffic across several targets, such as EC2 instances, so no single server is overloaded and one failure does…]]></description><link>https://sishodiarobin.hashnode.dev/elastic-load-balancing-basics-application-load-balancer-target-groups-and-health-checks</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/elastic-load-balancing-basics-application-load-balancer-target-groups-and-health-checks</guid><category><![CDATA[AWS]]></category><category><![CDATA[Elastic Load Balancing]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 30 Nov 2026 15:10:49 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c0545cfe-b1bb-4ceb-b8a7-c88aad11aec3.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Elastic Load Balancing (ELB) spreads incoming traffic across several targets, such as EC2 instances, so no single server is overloaded and one failure does not take the app down. The most common type for web apps is the <strong>Application Load Balancer (ALB)</strong>.</p>
+<h2>What it does</h2>
+<ul>
+<li>Receives traffic on a <strong>listener</strong>, such as HTTP port 80 or HTTPS port 443.</li>
+<li>Sends each request to a healthy <strong>target</strong> in a <strong>target group</strong>.</li>
+<li>Runs <strong>health checks</strong> and stops sending traffic to unhealthy targets.</li>
+<li>Works across <strong>Availability Zones</strong>, so the app survives the loss of one.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Load balancer</strong></td>
+<td>The entry point with a DNS name</td>
+</tr>
+<tr>
+<td><strong>Listener</strong></td>
+<td>Checks for connections on a port and protocol</td>
+</tr>
+<tr>
+<td><strong>Rule</strong></td>
+<td>Decides where a request goes, for example by path or host name</td>
+</tr>
+<tr>
+<td><strong>Target group</strong></td>
+<td>The set of targets that receive traffic</td>
+</tr>
+<tr>
+<td><strong>Health check</strong></td>
+<td>A probe that marks a target healthy or unhealthy</td>
+</tr>
+<tr>
+<td><strong>Application Load Balancer</strong></td>
+<td>Works at layer 7, for HTTP and HTTPS</td>
+</tr>
+<tr>
+<td><strong>Network Load Balancer</strong></td>
+<td>Works at layer 4, for TCP and very high performance</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>An ALB needs subnets in <strong>at least two Availability Zones</strong>.</li>
+<li>Use <strong>path-based</strong> or <strong>host-based</strong> rules to send <code>/api</code> and <code>/images</code> to different target groups.</li>
+<li>Let the load balancer's security group accept internet traffic, and let the <strong>instances accept traffic only from the load balancer's security group</strong>.</li>
+<li>Put HTTPS on the listener with a certificate from AWS Certificate Manager.</li>
+<li>Point your domain at the load balancer with a Route 53 <strong>alias record</strong>.</li>
+<li>Combine it with <strong>Auto Scaling</strong> so the number of targets follows demand.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Launch <strong>two EC2 instances</strong> in different subnets and Availability Zones. In the user data, install a web server and write a page that shows the instance name.</li>
+<li>Create a <strong>security group</strong> for the load balancer that allows HTTP from anywhere.</li>
+<li>Allow HTTP on the instance security group <strong>only from the load balancer's security group</strong>.</li>
+<li>Open <strong>EC2 &gt; Target Groups</strong> and create a group for <strong>instances</strong> with HTTP port 80 and the health check path <code>/</code>. Add the two instances.</li>
+<li>Create an <strong>Application Load Balancer</strong> that is internet-facing, choose both Availability Zones, and add a listener on port 80 that forwards to the target group.</li>
+<li>Wait until the targets show <strong>healthy</strong>, then open the load balancer's DNS name and refresh a few times to see both instances answer.</li>
+<li>Stop one instance and watch its health check fail while the page keeps working.</li>
+<li>Clean up: delete the load balancer, the target group, and terminate the instances, because a load balancer has an hourly charge.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Choosing subnets in only one Availability Zone.</li>
+<li>Opening the instances to the internet instead of only to the load balancer.</li>
+<li>Using a health check path that returns an error, so every target looks unhealthy.</li>
+<li>Forgetting that the load balancer costs money while it exists.</li>
+<li>Sending HTTPS traffic to a listener that has no certificate.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>A load balancer spreads traffic and hides failed targets.</li>
+<li>Health checks and multiple Availability Zones give you resilience.</li>
+<li>Keep instances private to the load balancer's security group.</li>
+<li>Delete practice load balancers when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Testing and Debugging: Debug Runs, Flow Tests and Admin II Interview Q&A]]></title><description><![CDATA[A flow that works in your head can still fail on real data. Debug runs and Flow Tests let you check a flow before users see it, and Admin II interviews ask…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-testing-and-debugging-debug-runs-flow-tests-and-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-testing-and-debugging-debug-runs-flow-tests-and-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 30 Nov 2026 15:08:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/514403f8-2bbf-4ef6-8282-301012c2e17f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A flow that works in your head can still fail on real data. Debug runs and Flow Tests let you check a flow before users see it, and Admin II interviews ask how you would prove a flow works.</em></p>
+<hr />
+<h2>Flow Testing at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Debug</strong></td>
+<td>Runs the flow in Flow Builder with test input</td>
+<td>Shows each element and variable value</td>
+</tr>
+<tr>
+<td><strong>Rollback mode</strong></td>
+<td>Debug without saving changes</td>
+<td>Turn it on for flows that write data</td>
+</tr>
+<tr>
+<td><strong>Flow Test</strong></td>
+<td>A saved test for a record-triggered flow</td>
+<td>Can be run again after every change</td>
+</tr>
+<tr>
+<td><strong>Assertion</strong></td>
+<td>A check on the result of a test</td>
+<td>The test fails if it is not true</td>
+</tr>
+<tr>
+<td><strong>Error email</strong></td>
+<td>Tells you when a flow fails</td>
+<td>Check it after you go live</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. How do you test a flow before activating it?</h3>
+<p>Use <strong>Debug</strong> in Flow Builder. You pick a record or enter input values, run the flow, and see the path it took and the values of its variables.</p>
+<blockquote>
+<p><strong>Tip:</strong> Debug first, then activate.</p>
+</blockquote>
+<h3>2. What is rollback mode?</h3>
+<p>A debug option that runs the flow but <strong>does not save</strong> the data changes it makes. It lets you try a flow that creates, updates or deletes records without leaving test data behind.</p>
+<blockquote>
+<p><strong>Tip:</strong> Keep it on when you debug in a real org.</p>
+</blockquote>
+<h3>3. What is a Flow Test?</h3>
+<p>A <strong>saved test</strong> for a record-triggered flow. You set the record values to start with, and add <strong>assertions</strong> about what should be true after the flow runs.</p>
+<blockquote>
+<p><strong>Tip:</strong> Think of it as a unit test you can run again and again.</p>
+</blockquote>
+<h3>4. Why use Flow Tests when Debug exists?</h3>
+<p>Debug is a manual check. A <strong>Flow Test is repeatable</strong>, so after you change the flow you can run it again and see if anything broke.</p>
+<blockquote>
+<p><strong>Tip:</strong> Re-run the tests after every edit.</p>
+</blockquote>
+<h3>5. How do you find out when a live flow fails?</h3>
+<p>Check the <strong>flow error email</strong>, <strong>Paused and Failed Flow Interviews</strong> in Setup, and <strong>debug logs</strong> for the user.</p>
+<blockquote>
+<p><strong>Tip:</strong> Add a fault path so errors are handled and not silent.</p>
+</blockquote>
+<h3>6. Where should you test?</h3>
+<p>In a <strong>sandbox</strong> first. Flow Tests are metadata, so they can be deployed with the flow. Check the current Salesforce documentation for what each test type supports.</p>
+<blockquote>
+<p><strong>Tip:</strong> Never use production as your test lab.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A record-triggered flow sets the Rating on new Accounts, but some Accounts get the wrong value. How do you find the problem?"</strong></p>
+<ol>
+<li>Open the flow in <strong>Flow Builder</strong> and click <strong>Debug</strong></li>
+<li>Pick an affected record and turn on <strong>rollback mode</strong></li>
+<li>Follow the path and check the <strong>Decision</strong> and the values it used</li>
+<li>Fix the condition and debug again</li>
+<li>Add a <strong>Flow Test</strong> with assertions so the bug cannot come back silently</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and pick <strong>Record-Triggered Flow</strong>.</li>
+<li>Choose <strong>Account</strong>, trigger on <strong>A record is created</strong>, and use <strong>Fast Field Updates</strong> (before-save).</li>
+<li>Add a condition: <strong>Industry</strong> equals <strong>Technology</strong>.</li>
+<li>Add an <strong>Assignment</strong> (or Update Records for the triggering record) that sets <strong>Rating</strong> to <code>Hot</code>.</li>
+<li>Click <strong>Debug</strong>, enter an Account with Industry = Technology, keep <strong>rollback mode</strong> on, and run it. Check the path and the result.</li>
+<li>Save the flow, then choose <strong>Test</strong> and create a new test with Industry = Technology and an assertion that Rating equals <code>Hot</code>.</li>
+<li>Run the test and check that it passes. Change the assertion to a wrong value and see it fail.</li>
+<li>Clean up: delete the test, and deactivate or delete the flow.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Activating a flow without ever running Debug.</li>
+<li>Debugging a flow that writes data without rollback mode.</li>
+<li>Testing only the happy path and never a record that should be skipped.</li>
+<li>Skipping a fault path, so failures only show up in error emails.</li>
+<li>Testing in production instead of a sandbox.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Debug</strong> = run in Flow Builder and watch the path</li>
+<li><strong>Rollback mode</strong> = do not save the changes</li>
+<li><strong>Flow Test</strong> = saved test for a record-triggered flow</li>
+<li><strong>Assertion</strong> = what must be true afterwards</li>
+<li><strong>After go-live</strong> = error emails and failed interviews</li>
+<li><strong>Where</strong> = sandbox first</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Debug before you activate, with rollback mode on.</li>
+<li>Flow Tests make checks repeatable.</li>
+<li>Test the paths that should not run, not just the ones that should.</li>
+<li>Check error emails and failed interviews after go-live.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. How do you test your flows? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon CloudFront Basics: Serve Content Fast and Keep Your S3 Origin Private]]></title><description><![CDATA[Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon Cloudfront]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 29 Nov 2026 05:50:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/5f767819-c199-44c9-b614-4324c5ad70f0.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load faster and your origin gets fewer requests. It pairs naturally with S3 and Route 53 from the earlier posts.</p>
 <h2>What it does</h2>
 <ul>
 <li><strong>Caches content</strong> at edge locations around the world.</li>
@@ -1720,202 +1922,4 @@
 </ul>
 <p><strong>Next up:</strong> the Create Records and Update Records elements: record variables, collections and what each one writes.</p>
 <p><em>Part of #120DaysOfSalesforce. How do you handle the "no records found" case? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS Config: Track Resource Changes and Check Compliance]]></title><description><![CDATA[CloudTrail tells me who made a change. The next question is different: what did the resource look like before, and does it follow my rules? That is the job…]]></description><link>https://sishodiarobin.hashnode.dev/aws-config-track-resource-changes-and-check-compliance</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-config-track-resource-changes-and-check-compliance</guid><category><![CDATA[AWS]]></category><category><![CDATA[AWS Config]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 17 Nov 2026 16:07:42 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/495683c3-d27b-4606-89d1-9bb43b9efdf2.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>CloudTrail tells me who made a change. The next question is different: <strong>what did the resource look like before, and does it follow my rules?</strong> That is the job of <strong>AWS Config</strong>.</p>
-<h2>What AWS Config does</h2>
-<ul>
-<li>It <strong>records the configuration</strong> of supported AWS resources and keeps a history of how each one changed.</li>
-<li>It checks those configurations against <strong>rules</strong> and reports each resource as <strong>compliant</strong> or <strong>non-compliant</strong>.</li>
-<li>It works <strong>per Region</strong>, so you set it up in each Region you use.</li>
-</ul>
-<h2>CloudTrail and Config together</h2>
-<table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Service</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Who made this API call, and when?</td>
-<td><strong>CloudTrail</strong></td>
-</tr>
-<tr>
-<td>What did this resource look like last week?</td>
-<td><strong>Config</strong></td>
-</tr>
-<tr>
-<td>Is this resource following our rule?</td>
-<td><strong>Config</strong></td>
-</tr>
-</tbody></table>
-<h2>The building blocks</h2>
-<table>
-<thead>
-<tr>
-<th>Term</th>
-<th>What it is</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Configuration recorder</strong></td>
-<td>Records resource settings</td>
-<td>Choose all resources or specific types</td>
-</tr>
-<tr>
-<td><strong>Configuration item</strong></td>
-<td>A snapshot of one resource at a point in time</td>
-<td>Builds the resource timeline</td>
-</tr>
-<tr>
-<td><strong>Config rule</strong></td>
-<td>A check on a resource setting</td>
-<td>AWS managed rules or your own</td>
-</tr>
-<tr>
-<td><strong>Compliance status</strong></td>
-<td>Result of a rule</td>
-<td>COMPLIANT or NON_COMPLIANT</td>
-</tr>
-<tr>
-<td><strong>Remediation</strong></td>
-<td>An action to fix a non-compliant resource</td>
-<td>Can run an SSM Automation document</td>
-</tr>
-</tbody></table>
-<h2>Examples of managed rules</h2>
-<ul>
-<li><code>s3-bucket-public-read-prohibited</code> flags buckets that allow public reads.</li>
-<li><code>restricted-ssh</code> flags security groups that allow SSH from anywhere.</li>
-<li><code>encrypted-volumes</code> flags EBS volumes that are not encrypted.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>AWS Config</strong> and choose <strong>Set up</strong> (or <strong>Get started</strong>).</li>
-<li>Record <strong>specific resource types</strong> such as S3 buckets and security groups, to keep it small.</li>
-<li>Let it create an S3 bucket for the delivery channel and the service-linked role.</li>
-<li>Add the managed rule <code>s3-bucket-public-read-prohibited</code>, then add <code>restricted-ssh</code>.</li>
-<li>Wait for the first evaluation, then open <strong>Rules</strong> and read the compliance status.</li>
-<li>Open <strong>Resources</strong>, pick a security group and read its <strong>resource timeline</strong>.</li>
-<li>Check from the CLI: <code>aws configservice describe-compliance-by-config-rule</code></li>
-<li>When you finish practising, stop the recorder: <code>aws configservice stop-configuration-recorder --configuration-recorder-name default</code></li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Setting up Config in one Region and expecting it everywhere.</li>
-<li>Recording every resource type for a small practice account without checking the cost.</li>
-<li>Adding rules but never looking at the non-compliant list.</li>
-<li>Forgetting to stop the recorder after practice.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Config records how resources change and checks them against rules.</li>
-<li>CloudTrail answers who, Config answers what and whether it is compliant.</li>
-<li>Start with a few managed rules and review the results.</li>
-<li>Watch the cost, because it depends on what you record and evaluate.</li>
-</ul>
-<p>Tomorrow I'll look at AWS Systems Manager and how it manages instances without opening SSH.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Resources Cheat Sheet: Variables, Constants, Formulas and Admin II Interview Q&A]]></title><description><![CDATA[Every flow needs places to keep and calculate values. Admin II interviews ask which resource to use and why: a variable, a constant, a formula or a text…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-resources-cheat-sheet-variables-constants-formulas-and-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-resources-cheat-sheet-variables-constants-formulas-and-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 17 Nov 2026 16:04:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/86b4b87d-b84d-4da4-a1df-2c410720757e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Every flow needs places to keep and calculate values. Admin II interviews ask which resource to use and why: a variable, a constant, a formula or a text template.</em></p>
-<hr />
-<h2>The Four Resources at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Resource</th>
-<th>What it holds</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Variable</strong></td>
-<td>A value that can change while the flow runs</td>
-<td>Single value, record or collection</td>
-</tr>
-<tr>
-<td><strong>Constant</strong></td>
-<td>A fixed value</td>
-<td>Cannot be changed by the flow</td>
-</tr>
-<tr>
-<td><strong>Formula</strong></td>
-<td>A calculated value</td>
-<td>Read-only, recalculated each time you use it</td>
-</tr>
-<tr>
-<td><strong>Text template</strong></td>
-<td>Formatted text with merge fields</td>
-<td>Good for messages and email bodies</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is a variable?</h3>
-<p>A named container for a value. Choose its <strong>data type</strong> (Text, Number, Currency, Boolean, Date, Date/Time or Record) and whether it holds <strong>one value or a collection</strong>.</p>
-<blockquote>
-<p><strong>Tip:</strong> Name it for what it holds, such as <code>TasksToUpdate</code>.</p>
-</blockquote>
-<h3>2. What do "Available for input" and "Available for output" mean?</h3>
-<p><strong>Input</strong> lets a value be passed into the flow, for example <code>recordId</code> from a record page. <strong>Output</strong> lets a value be passed out to a parent flow or another caller.</p>
-<blockquote>
-<p><strong>Tip:</strong> Tick only what you need.</p>
-</blockquote>
-<h3>3. When do you use a constant?</h3>
-<p>When a value never changes during the flow, such as a default Task subject. Change it in one place instead of searching every element.</p>
-<blockquote>
-<p><strong>Tip:</strong> A constant cannot be updated by an Assignment.</p>
-</blockquote>
-<h3>4. What is a formula resource?</h3>
-<p>A value calculated from other values, such as a due date of today plus 7 days. It is <strong>read-only</strong> and works out the answer each time the flow uses it.</p>
-<blockquote>
-<p><strong>Tip:</strong> Pick the formula's data type to match where you will use it.</p>
-</blockquote>
-<h3>5. When do you use a text template?</h3>
-<p>When you need a longer message that mixes text and merge fields, such as a confirmation screen or an email body.</p>
-<blockquote>
-<p><strong>Tip:</strong> Use rich text for formatting, plain text for simple messages.</p>
-</blockquote>
-<h3>6. How do you refer to a resource?</h3>
-<p>Wrap its name in curly brackets with an exclamation mark, such as <code>{!recordId}</code>. Global values work the same way, for example <code>{!$Flow.CurrentDate}</code> and <code>{!$User.Id}</code>.</p>
-<blockquote>
-<p><strong>Tip:</strong> The resource picker avoids typing mistakes.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"Create a follow-up Task due 7 days from today, with the same subject every time."</strong></p>
-<ol>
-<li>Create a <strong>constant</strong> <code>Default_Subject</code> with the value Follow up call</li>
-<li>Create a <strong>formula</strong> <code>DueDate</code> of type Date: <code>{!$Flow.CurrentDate} + 7</code></li>
-<li>Use both in the <strong>Create Records</strong> element for the Task</li>
-<li>Show a <strong>text template</strong> on the confirmation screen</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Open your Screen Flow from this series in Flow Builder.</li>
-<li>Choose <strong>New Resource</strong>, then <strong>Constant</strong>. Name it <code>Default_Subject</code>, type <strong>Text</strong>, value <code>Follow up call</code>.</li>
-<li>Add a <strong>Formula</strong> named <code>DueDate</code>, data type <strong>Date</strong>, with <code>{!$Flow.CurrentDate} + 7</code>.</li>
-<li>In the <strong>Create Records</strong> element for the Task, set <strong>Subject</strong> to <code>{!Default_Subject}</code> and <strong>ActivityDate</strong> to <code>{!DueDate}</code>.</li>
-<li>Add a <strong>Text Template</strong> named <code>ConfirmMessage</code>: <code>Follow-up created for {!DueDate}.</code></li>
-<li>Show <code>{!ConfirmMessage}</code> on the last screen, then <strong>Debug</strong> and check the Task.</li>
-</ol>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Changes at runtime</strong> = Variable</li>
-<li><strong>Never changes</strong> = Constant</li>
-<li><strong>Calculated, read-only</strong> = Formula</li>
-<li><strong>Message with merge fields</strong> = Text template</li>
-<li><strong>Today's date</strong> = <code>{!$Flow.CurrentDate}</code></li>
-<li><strong>Refer to anything</strong> = <code>{!Name}</code></li>
-</ul>
-<h2>Key Takeaways</h2>
-<ul>
-<li>Use a variable when the value changes, a constant when it does not.</li>
-<li>A formula calculates and cannot be assigned to.</li>
-<li>A text template builds readable messages.</li>
-<li>Clear names make flows easy to maintain.</li>
-</ul>
-<p><strong>Next up:</strong> the Get Records element: filters, sort order and how many records to store.</p>
-<p><em>Part of #120DaysOfSalesforce. Which resource do you forget to use? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
