@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 95
+Total posts in this repo: 97
 
-## 📚 Salesforce (47 in this repo)
+## 📚 Salesforce (48 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 48 | 2026-12-01 | [Salesforce Flow Orchestration: Stages, Steps and Work Items, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-orchestration-stages-steps-and-work-items-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/48-2026-12-01-salesforce-flow-orchestration-stages-steps-and-work-items-with-admin-ii-interview-q-a.md) |
 | 47 | 2026-11-30 | [Salesforce Flow Testing and Debugging: Debug Runs, Flow Tests and Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-testing-and-debugging-debug-runs-flow-tests-and-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/47-2026-11-30-salesforce-flow-testing-and-debugging-debug-runs-flow-tests-and-admin-ii-interview-q-a.md) |
 | 46 | 2026-11-29 | [Salesforce Platform Events: Publish Once and Let Many Flows React, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-platform-events-publish-once-and-let-many-flows-react-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/46-2026-11-29-salesforce-platform-events-publish-once-and-let-many-flows-react-with-admin-ii-interview-q-a.md) |
 | 45 | 2026-11-27 | [Salesforce Order of Execution: Where Flows Run When a Record Is Saved, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-order-of-execution-where-flows-run-when-a-record-is-saved-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/45-2026-11-27-salesforce-order-of-execution-where-flows-run-when-a-record-is-saved-with-admin-ii-interview-q-a.md) |
@@ -67,10 +68,11 @@ Total posts in this repo: 95
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (47 in this repo)
+## 📚 DevOps & AWS (48 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 62 | 2026-12-01 | [Amazon EC2 Auto Scaling: Launch Templates, Scaling Policies and Self-Healing Groups](https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups) | `AWS` `auto scaling` `Cloud Computing` `Devops` | [Markdown](posts/devops/62-2026-12-01-amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups.md) |
 | 61 | 2026-11-30 | [Elastic Load Balancing Basics: Application Load Balancer, Target Groups and Health Checks](https://sishodiarobin.hashnode.dev/elastic-load-balancing-basics-application-load-balancer-target-groups-and-health-checks) | `AWS` `Elastic Load Balancing` `Cloud Computing` `Devops` | [Markdown](posts/devops/61-2026-11-30-elastic-load-balancing-basics-application-load-balancer-target-groups-and-health-checks.md) |
 | 60 | 2026-11-29 | [Amazon CloudFront Basics: Serve Content Fast and Keep Your S3 Origin Private](https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private) | `AWS` `Amazon Cloudfront` `Cloud Computing` `Devops` | [Markdown](posts/devops/60-2026-11-29-amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private.md) |
 | 59 | 2026-11-27 | [Amazon Route 53 Basics: DNS Records, Alias Records and Routing Policies](https://sishodiarobin.hashnode.dev/amazon-route-53-basics-dns-records-alias-records-and-routing-policies) | `AWS` `Amazon Route 53` `Cloud Computing` `Devops` | [Markdown](posts/devops/59-2026-11-27-amazon-route-53-basics-dns-records-alias-records-and-routing-policies.md) |
