@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 01 Dec 2026 15:58:43 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon EC2 Auto Scaling: Launch Templates, Scaling Policies and Self-Healing Groups]]></title><description><![CDATA[Amazon EC2 Auto Scaling keeps the right number of EC2 instances running. It adds instances when demand goes up, removes them when demand drops, and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups</guid><category><![CDATA[AWS]]></category><category><![CDATA[auto scaling]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 01 Dec 2026 15:58:25 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/78496c9d-eeaf-40b7-a75b-81f0b8d84fd8.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EC2 Auto Scaling keeps the right number of EC2 instances running. It adds instances when demand goes up, removes them when demand drops, and replaces any instance that fails its health check. Together with the load balancer from the last post, it gives you an app that scales and heals itself.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Wed, 02 Dec 2026 11:47:20 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon RDS Basics: Managed Databases, Multi-AZ, Read Replicas and Backups]]></title><description><![CDATA[Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</guid><category><![CDATA[AWS]]></category><category><![CDATA[rds]]></category><category><![CDATA[database]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 02 Dec 2026 11:47:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fb8edae9-4be9-4b13-987a-ba6bdc824229.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and settings. It is the usual next step after you have an app that scales and needs a database behind it.</p>
+<h2>What it does</h2>
+<ul>
+<li>Runs engines such as <strong>MySQL, PostgreSQL, MariaDB, Oracle and SQL Server</strong>, and Amazon Aurora.</li>
+<li>Takes <strong>automated backups</strong> and lets you restore to a point in time.</li>
+<li>Can keep a standby copy in another Availability Zone with <strong>Multi-AZ</strong>.</li>
+<li>Can add <strong>read replicas</strong> to spread read traffic.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DB instance</strong></td>
+<td>The managed database server</td>
+</tr>
+<tr>
+<td><strong>DB subnet group</strong></td>
+<td>The subnets, in at least two Availability Zones, where RDS can place the database</td>
+</tr>
+<tr>
+<td><strong>Multi-AZ</strong></td>
+<td>A standby copy in another zone for automatic failover</td>
+</tr>
+<tr>
+<td><strong>Read replica</strong></td>
+<td>A copy that serves read-only queries to take load off the main database</td>
+</tr>
+<tr>
+<td><strong>Automated backups and snapshots</strong></td>
+<td>Daily backups with a retention period, plus manual snapshots you keep</td>
+</tr>
+<tr>
+<td><strong>Parameter group</strong></td>
+<td>The engine settings you can change</td>
+</tr>
+<tr>
+<td><strong>Security group</strong></td>
+<td>Controls who can connect to the database port</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Keep the database in <strong>private subnets</strong> and do not make it publicly accessible.</li>
+<li>Allow access only from your application's <strong>security group</strong>.</li>
+<li><strong>Multi-AZ</strong> is for availability and failover. <strong>Read replicas</strong> are for read performance. They are not the same thing.</li>
+<li>Turn on <strong>automated backups</strong> and pick a retention period that fits your needs.</li>
+<li>Turn on <strong>encryption at rest</strong> when you create the database, because it is chosen at creation time.</li>
+<li>Store the database password in <strong>Secrets Manager</strong> instead of in your code.</li>
+<li>Check the current pricing and free tier rules, because a running database costs money even when idle.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>RDS &gt; Subnet groups</strong> and create a subnet group with private subnets in two Availability Zones.</li>
+<li>Create a security group that allows the database port only from your web server's security group.</li>
+<li>Choose <strong>Create database</strong>, pick <strong>MySQL or PostgreSQL</strong>, and use the <strong>Free tier</strong> template if it is available to you.</li>
+<li>Choose a small instance class, turn off <strong>public access</strong>, and select your subnet group and security group.</li>
+<li>Leave <strong>automated backups</strong> and <strong>encryption</strong> on.</li>
+<li>Wait until the status is <strong>Available</strong>, then connect from your EC2 instance with a client.</li>
+<li>Take a <strong>manual snapshot</strong> and look at the restore option.</li>
+<li>Clean up: delete the database, choose whether to keep a final snapshot, and delete the snapshots you do not need.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Making the database publicly accessible.</li>
+<li>Opening the database port to the whole internet instead of to the app's security group.</li>
+<li>Thinking Multi-AZ is a read replica, or the other way round.</li>
+<li>Forgetting that encryption must be chosen when the database is created.</li>
+<li>Leaving the database running after practice and paying for it.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>RDS is a managed relational database, so AWS does the servers and backups.</li>
+<li>Keep it private and open the port only to your app.</li>
+<li>Multi-AZ is for failover, read replicas are for reads.</li>
+<li>Delete the practice database and snapshots when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow HTTP Callouts: Call an External API from a Flow, with Admin II Interview Q&A]]></title><description><![CDATA[Admins are often asked to connect Salesforce to another system without writing Apex. Flow can now call an external API for you, and Admin II interviews ask…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-http-callouts-call-an-external-api-from-a-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-http-callouts-call-an-external-api-from-a-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 02 Dec 2026 11:45:35 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/364236cb-be26-40b7-8973-5b368c3b82c2.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Admins are often asked to connect Salesforce to another system without writing Apex. Flow can now call an external API for you, and Admin II interviews ask how you set it up safely.</em></p>
+<hr />
+<h2>Flow Callouts at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Named Credential</strong></td>
+<td>Stores the endpoint URL and how to sign in</td>
+<td>Keeps secrets out of the flow</td>
+</tr>
+<tr>
+<td><strong>External Credential</strong></td>
+<td>Holds the authentication details</td>
+<td>Linked to a Named Credential</td>
+</tr>
+<tr>
+<td><strong>HTTP Callout</strong></td>
+<td>A Flow action that sends a request to an API</td>
+<td>Built from the Named Credential</td>
+</tr>
+<tr>
+<td><strong>External Service</strong></td>
+<td>Turns an API description (OpenAPI) into flow actions</td>
+<td>Good when you have a schema</td>
+</tr>
+<tr>
+<td><strong>Response</strong></td>
+<td>The data that comes back</td>
+<td>Map it to flow variables</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. Why would you call an external API from a flow?</h3>
+<p>To get or send data in another system as part of an automation, for example to check an address, create a ticket in a support tool, or look up an order, without writing Apex.</p>
+<blockquote>
+<p><strong>Tip:</strong> Say "clicks, not code" and mention that complex cases may still need Apex.</p>
+</blockquote>
+<h3>2. What is a Named Credential?</h3>
+<p>A setup record that stores the <strong>endpoint</strong> of the external system and how Salesforce <strong>authenticates</strong> to it. The flow refers to it by name, so no URL or password is typed into the flow.</p>
+<blockquote>
+<p><strong>Tip:</strong> Never hard-code keys or passwords in a flow.</p>
+</blockquote>
+<h3>3. What is the difference between an HTTP Callout action and an External Service?</h3>
+<p>An <strong>HTTP Callout</strong> action is set up by describing the request and response yourself. An <strong>External Service</strong> is created by importing an API description (OpenAPI), and it gives you ready-made actions for each operation.</p>
+<blockquote>
+<p><strong>Tip:</strong> Have an OpenAPI file? Use External Service. Otherwise use an HTTP Callout.</p>
+</blockquote>
+<h3>4. Can you call an API from any flow at any time?</h3>
+<p>No. Callouts are not allowed in some places, and a record-triggered flow that runs before the save cannot make one. Check the current documentation for which flow types and paths allow callouts, and use an <strong>asynchronous path</strong> or a scheduled approach where needed.</p>
+<blockquote>
+<p><strong>Tip:</strong> In an after-save flow, use the asynchronous path for callouts.</p>
+</blockquote>
+<h3>5. What happens when the API fails?</h3>
+<p>The flow action fails, so add a <strong>fault path</strong> that logs the error or tells the user. Also remember the callout has limits, such as a timeout.</p>
+<blockquote>
+<p><strong>Tip:</strong> Every callout needs a fault path.</p>
+</blockquote>
+<h3>6. How do you test it safely?</h3>
+<p>Point the Named Credential at a <strong>sandbox or test endpoint</strong>, run a debug in Flow Builder, and check the response values before activating.</p>
+<blockquote>
+<p><strong>Tip:</strong> Never test against a production system with real data first.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"When an Account is created, a billing system must create a matching customer and the Account must store the returned customer ID. How do you build it?"</strong></p>
+<ol>
+<li>Create an <strong>External Credential and Named Credential</strong> for the billing system, and give users access with a permission set</li>
+<li>Create a <strong>record-triggered flow</strong> on Account, after save</li>
+<li>Use the <strong>asynchronous path</strong> and add an <strong>HTTP Callout</strong> action that sends the Account name</li>
+<li>Save the <strong>customer ID</strong> from the response into a variable</li>
+<li>Add an <strong>Update Records</strong> element to store it, add a <strong>fault path</strong>, and test in a sandbox</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>Pick a free public test API that needs no key, and check its terms of use.</li>
+<li>Go to <strong>Setup &gt; Named Credentials</strong> and create a Named Credential for its base URL (an External Credential is needed for the setup, with no authentication if the API allows it).</li>
+<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and create a <strong>screen flow</strong> with a text input.</li>
+<li>Add an <strong>HTTP Callout</strong> action, choose your Named Credential, set the method to <strong>GET</strong>, and set a sample path.</li>
+<li>Define a sample response so the flow can read the values, and save the action.</li>
+<li>Show a value from the response on a final screen.</li>
+<li>Run <strong>Debug</strong> and check the result.</li>
+<li>Clean up: delete the flow and the credentials you created.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Typing a URL, key or password directly into a flow.</li>
+<li>Forgetting to give users access to the credential, so the callout fails for them.</li>
+<li>Adding a callout before the record is saved.</li>
+<li>Skipping a fault path for API errors and timeouts.</li>
+<li>Testing against a live production system.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Named Credential</strong> = where and how to connect</li>
+<li><strong>HTTP Callout</strong> = flow action that calls an API</li>
+<li><strong>External Service</strong> = actions built from an OpenAPI file</li>
+<li><strong>Async path</strong> = where callouts belong in after-save flows</li>
+<li><strong>Fault path</strong> = handles API failure</li>
+<li><strong>Sandbox first</strong> = test safely</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Flow can call external APIs without Apex.</li>
+<li>Keep endpoints and secrets in Named Credentials.</li>
+<li>Use asynchronous paths for callouts after save, and add fault paths.</li>
+<li>Check the current documentation for availability, limits and editions.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. Which system would you connect to Salesforce first? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon EC2 Auto Scaling: Launch Templates, Scaling Policies and Self-Healing Groups]]></title><description><![CDATA[Amazon EC2 Auto Scaling keeps the right number of EC2 instances running. It adds instances when demand goes up, removes them when demand drops, and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups</guid><category><![CDATA[AWS]]></category><category><![CDATA[auto scaling]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 01 Dec 2026 15:58:25 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/78496c9d-eeaf-40b7-a75b-81f0b8d84fd8.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EC2 Auto Scaling keeps the right number of EC2 instances running. It adds instances when demand goes up, removes them when demand drops, and replaces any instance that fails its health check. Together with the load balancer from the last post, it gives you an app that scales and heals itself.</p>
 <h2>What it does</h2>
 <ul>
 <li>Keeps a group of instances between a <strong>minimum</strong> and a <strong>maximum</strong> size.</li>
@@ -1754,191 +1957,4 @@
 </ul>
 <p><strong>Next up:</strong> subflows, and how to call one flow from another.</p>
 <p><em>Part of #120DaysOfSalesforce. Do you use Roll Back Records? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS Secrets Manager and Parameter Store: Keep Secrets Out of Your Code]]></title><description><![CDATA[Systems Manager gave me a way into instances without SSH. The next question is where an application should keep its database password and settings so they…]]></description><link>https://sishodiarobin.hashnode.dev/aws-secrets-manager-and-parameter-store-keep-secrets-out-of-your-code</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-secrets-manager-and-parameter-store-keep-secrets-out-of-your-code</guid><category><![CDATA[AWS]]></category><category><![CDATA[Secrets Manager]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 19 Nov 2026 17:07:19 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/dcbe97b9-a87e-4f57-9bab-dff221ac0920.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Systems Manager gave me a way into instances without SSH. The next question is where an application should keep its <strong>database password and settings</strong> so they never end up in code. AWS has two good answers: <strong>Secrets Manager</strong> and <strong>Parameter Store</strong>.</p>
-<h2>The two services</h2>
-<ul>
-<li><strong>AWS Secrets Manager</strong> stores secrets such as database credentials and API keys, encrypts them with <strong>AWS KMS</strong>, and can <strong>rotate</strong> them automatically.</li>
-<li><strong>Systems Manager Parameter Store</strong> stores configuration values and secrets in a <strong>path-style hierarchy</strong>, such as <code>/myapp/prod/db-host</code>.</li>
-<li>Both are accessed with an API call and controlled with <strong>IAM permissions</strong>.</li>
-</ul>
-<h2>How they compare</h2>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Secrets Manager</th>
-<th>Parameter Store</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Best for</strong></td>
-<td>Credentials that need rotation</td>
-<td>App settings and simple secrets</td>
-</tr>
-<tr>
-<td><strong>Rotation</strong></td>
-<td>Built in, using Lambda</td>
-<td>Not built in</td>
-</tr>
-<tr>
-<td><strong>Encryption</strong></td>
-<td>Always, with KMS</td>
-<td>Only for the <strong>SecureString</strong> type</td>
-</tr>
-<tr>
-<td><strong>Cost</strong></td>
-<td>Billed per secret per month, plus API calls</td>
-<td>Standard parameters are free; Advanced parameters cost extra</td>
-</tr>
-<tr>
-<td><strong>Size</strong></td>
-<td>Larger values</td>
-<td>Standard parameters are up to 4 KB</td>
-</tr>
-</tbody></table>
-<p>Check the current pricing page before you rely on these numbers.</p>
-<h2>Parameter types</h2>
-<ul>
-<li><strong>String</strong> for plain text such as a hostname</li>
-<li><strong>StringList</strong> for comma-separated values</li>
-<li><strong>SecureString</strong> for values encrypted with KMS</li>
-</ul>
-<h2>Access with IAM</h2>
-<ul>
-<li>The caller needs permission such as <code>secretsmanager:GetSecretValue</code> or <code>ssm:GetParameter</code>.</li>
-<li>For encrypted values it also needs permission to use the KMS key, such as <code>kms:Decrypt</code>.</li>
-<li>Give an application role only the paths or secrets it needs.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<p>Use a fake value only. Never put a real password in a practice exercise.</p>
-<ol>
-<li>Store a plain parameter: <code>aws ssm put-parameter --name /demo/app/db-host --value mydb.example.internal --type String</code></li>
-<li>Store an encrypted one: <code>aws ssm put-parameter --name /demo/app/db-password --value FakePassw0rd --type SecureString</code></li>
-<li>Read it back: <code>aws ssm get-parameter --name /demo/app/db-password --with-decryption</code></li>
-<li>List by path: <code>aws ssm get-parameters-by-path --path /demo/app --with-decryption</code></li>
-<li>Create a secret: <code>aws secretsmanager create-secret --name demo/db-credentials --secret-string '{"username":"admin","password":"FakePassw0rd"}'</code></li>
-<li>Read it: <code>aws secretsmanager get-secret-value --secret-id demo/db-credentials</code></li>
-<li>In the console, open the secret and look at the <strong>Rotation</strong> settings.</li>
-<li>Clean up: <code>aws ssm delete-parameter --name /demo/app/db-host</code>, the same for <code>/demo/app/db-password</code>, and <code>aws secretsmanager delete-secret --secret-id demo/db-credentials --force-delete-without-recovery</code></li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Hardcoding passwords in code, in environment files or in a repository.</li>
-<li>Storing a secret as a plain <strong>String</strong> parameter.</li>
-<li>Giving a role access to every secret instead of the ones it needs.</li>
-<li>Printing secret values in logs or in screenshots.</li>
-<li>Forgetting to delete practice secrets, which keep costing money.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Keep secrets out of code, and fetch them at runtime.</li>
-<li>Use Secrets Manager when you need rotation, and Parameter Store for settings and simple secrets.</li>
-<li>Use SecureString for anything sensitive in Parameter Store.</li>
-<li>Limit access by path or secret name, and clean up after practice.</li>
-</ul>
-<p>Tomorrow I'll look at AWS KMS and how the encryption keys behind these services work.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Create and Update Records Cheat Sheet: Writing Data Back and Admin II Interview Q&A]]></title><description><![CDATA[Reading data is half of a flow. The other half is writing it back. Admin II interviews ask how Create Records and Update Records differ, and how to write…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-create-and-update-records-cheat-sheet-writing-data-back-and-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-create-and-update-records-cheat-sheet-writing-data-back-and-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 19 Nov 2026 17:05:29 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f8e4dff5-32dc-4a61-873d-20b6dda13bc9.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Reading data is half of a flow. The other half is writing it back. Admin II interviews ask how Create Records and Update Records differ, and how to write many records without hitting limits.</em></p>
-<hr />
-<h2>Create and Update at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Create Records</strong></td>
-<td>Inserts new records</td>
-<td>Can store the new record Id in a variable</td>
-</tr>
-<tr>
-<td><strong>Update Records</strong></td>
-<td>Changes existing records</td>
-<td>Find them by conditions, or use a record or collection</td>
-</tr>
-<tr>
-<td><strong>Record variable</strong></td>
-<td>Holds one record's field values</td>
-<td>Write it with one element</td>
-</tr>
-<tr>
-<td><strong>Record collection</strong></td>
-<td>Holds many records</td>
-<td>Write them all with one element</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. How do you set the fields in Create Records?</h3>
-<p>You can set fields <strong>one by one</strong> with values or resources, or use <strong>all values from a record variable</strong> that you built earlier.</p>
-<blockquote>
-<p><strong>Tip:</strong> Required fields and validation rules still apply when the record is created.</p>
-</blockquote>
-<h3>2. How do you get the Id of the new record?</h3>
-<p>Choose to <strong>store the Id</strong> of the new record in a variable. Then use that Id in later elements, such as linking a child record.</p>
-<blockquote>
-<p><strong>Tip:</strong> Create the parent first, then the children.</p>
-</blockquote>
-<h3>3. How can Update Records find the records to change?</h3>
-<p>Two ways: <strong>specify conditions</strong> and set fields directly, or <strong>use the Ids and values from a record variable or collection</strong>.</p>
-<blockquote>
-<p><strong>Tip:</strong> With conditions you do not need a Get Records first, but check your filter carefully.</p>
-</blockquote>
-<h3>4. When do you use a record variable?</h3>
-<p>When you need to change a record you already hold, such as the one from Get Records. Assign the new field values to the variable, then update with it.</p>
-<blockquote>
-<p><strong>Tip:</strong> The values in the variable are what get written, so check what it holds first.</p>
-</blockquote>
-<h3>5. How do you create or update many records?</h3>
-<p>Add each record to a <strong>collection variable</strong> with an <strong>Assignment</strong> inside the loop. After the loop, use <strong>one</strong> Create Records or Update Records on the whole collection.</p>
-<blockquote>
-<p><strong>Tip:</strong> Never put Create, Update or Delete inside the loop.</p>
-</blockquote>
-<h3>6. What if the save fails?</h3>
-<p>Add a <strong>fault path</strong> to the element. Show a clear message or log the error, so the user is not left with a vague failure.</p>
-<blockquote>
-<p><strong>Tip:</strong> Validation rules and required fields are the usual cause.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"After the rep reviews the open Opportunity, create a follow-up Task and note it on the Opportunity."</strong></p>
-<ol>
-<li><strong>Create Records</strong> for the Task, storing the new Task Id</li>
-<li><strong>Assignment</strong>: set the Opportunity variable's <strong>NextStep</strong> to a short note</li>
-<li><strong>Update Records</strong> using the Opportunity record variable</li>
-<li>Add <strong>fault paths</strong> to both, then show a confirmation screen</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Open your Screen Flow from this series and keep the Get Records element for the open Opportunity.</li>
-<li>Add <strong>Create Records</strong> for <strong>Task</strong>. Set <strong>Subject</strong> to <code>{!Default_Subject}</code> and <strong>ActivityDate</strong> to <code>{!DueDate}</code>. Link it with <strong>WhatId</strong> set to the Opportunity Id.</li>
-<li>Choose to <strong>store the Id</strong> of the new Task in a variable named <code>NewTaskId</code>.</li>
-<li>Add an <strong>Assignment</strong> that sets <code>{!Get_Open_Opportunity.NextStep}</code> to <code>Follow-up task created</code>.</li>
-<li>Add <strong>Update Records</strong> using the <strong>Ids and all values from the record variable</strong> <code>{!Get_Open_Opportunity}</code>.</li>
-<li>Add <strong>fault paths</strong> to both elements that lead to a screen with <code>{!$Flow.FaultMessage}</code>.</li>
-<li><strong>Debug</strong>, then open the Opportunity to check the Next Step and the new Task.</li>
-</ol>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Create Records</strong> = new records, can store the new Id</li>
-<li><strong>Update Records</strong> = by conditions, or by record or collection</li>
-<li><strong>Record variable</strong> = one record, <strong>collection</strong> = many</li>
-<li><strong>Loop</strong> = Assignment adds to a collection</li>
-<li><strong>After the loop</strong> = one Create or Update</li>
-<li><strong>Fault path</strong> on every element that saves</li>
-</ul>
-<h2>Key Takeaways</h2>
-<ul>
-<li>Build records in variables, then write them with one element.</li>
-<li>Store the Id of a new record when later steps need it.</li>
-<li>Never run Create, Update or Delete inside a loop.</li>
-<li>Add a fault path so errors are readable.</li>
-</ul>
-<p><strong>Next up:</strong> the Delete Records element and the Roll Back Records element: when to use each and how to stay safe.</p>
-<p><em>Part of #120DaysOfSalesforce. Do you update by conditions or by record variable? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
