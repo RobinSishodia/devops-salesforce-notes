@@ -1,4 +1,208 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Wed, 02 Dec 2026 11:47:20 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon RDS Basics: Managed Databases, Multi-AZ, Read Replicas and Backups]]></title><description><![CDATA[Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</guid><category><![CDATA[AWS]]></category><category><![CDATA[rds]]></category><category><![CDATA[database]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 02 Dec 2026 11:47:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fb8edae9-4be9-4b13-987a-ba6bdc824229.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and settings. It is the usual next step after you have an app that scales and needs a database behind it.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Thu, 03 Dec 2026 18:30:41 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon DynamoDB Basics: Tables, Keys, Queries and On-Demand Capacity]]></title><description><![CDATA[Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</guid><category><![CDATA[AWS]]></category><category><![CDATA[DynamoDB]]></category><category><![CDATA[NoSQL]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 03 Dec 2026 18:30:27 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f9a23d2d-a68a-4758-99ec-5dd79f877458.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your tables around how your app asks for data. After a relational database like RDS, it is the next database worth understanding.</p>
+<h2>What it does</h2>
+<ul>
+<li>Stores data as <strong>items</strong> (like rows) in <strong>tables</strong>, and each item is a set of <strong>attributes</strong>.</li>
+<li>Finds items quickly by their <strong>key</strong>.</li>
+<li>Scales without you managing servers.</li>
+<li>Can be billed <strong>on demand</strong> or with <strong>provisioned capacity</strong>.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Table</strong></td>
+<td>A collection of items</td>
+</tr>
+<tr>
+<td><strong>Partition key</strong></td>
+<td>The main key, used to find and spread items</td>
+</tr>
+<tr>
+<td><strong>Sort key</strong></td>
+<td>An optional second key that orders items with the same partition key</td>
+</tr>
+<tr>
+<td><strong>Item and attribute</strong></td>
+<td>One record and its fields, with no fixed schema except the key</td>
+</tr>
+<tr>
+<td><strong>Secondary index</strong></td>
+<td>A way to query by another key (global or local)</td>
+</tr>
+<tr>
+<td><strong>On-demand and provisioned</strong></td>
+<td>Pay per request, or set read and write capacity</td>
+</tr>
+<tr>
+<td><strong>TTL</strong></td>
+<td>Automatically expires items after a time you set</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Design the table from your <strong>access patterns</strong>: first decide what questions the app asks.</li>
+<li>Choose a <strong>partition key</strong> with many different values so traffic is spread evenly.</li>
+<li>Use a <strong>query</strong> with the key when you can. A <strong>scan</strong> reads the whole table and is slower and costs more.</li>
+<li><strong>On-demand</strong> mode is the simplest way to start, and you can check the current pricing before you choose.</li>
+<li>Add a <strong>secondary index</strong> only when you need a second way to look up items.</li>
+<li>Use <strong>TTL</strong> for data that should expire, such as sessions.</li>
+<li>DynamoDB is not a relational database, so it has no joins. Use RDS if you need joins and complex queries.</li>
+<li>Turn on <strong>point-in-time recovery</strong> if you need to restore the table.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>DynamoDB &gt; Tables</strong> and choose <strong>Create table</strong>.</li>
+<li>Name it <code>Orders</code>, set the partition key to <code>customerId</code> (String) and the sort key to <code>orderId</code> (String).</li>
+<li>Choose <strong>on-demand</strong> capacity and create the table.</li>
+<li>Open <strong>Explore items</strong> and create a few items with different <code>customerId</code> values.</li>
+<li>Run a <strong>query</strong> for one <code>customerId</code> and see all of that customer's orders.</li>
+<li>Run a <strong>scan</strong> and compare it with the query.</li>
+<li>Optional: turn on <strong>TTL</strong> with an attribute such as <code>expiresAt</code>.</li>
+<li>Clean up: delete the table.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using a partition key with only a few values, so one partition gets all the traffic.</li>
+<li>Using scans for everyday lookups.</li>
+<li>Designing tables like relational tables with joins in mind.</li>
+<li>Not checking the pricing and leaving a provisioned table running with too much capacity.</li>
+<li>Forgetting to delete the practice table.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>DynamoDB is a managed NoSQL database that finds items by key.</li>
+<li>Design around your access patterns.</li>
+<li>Choose a partition key with many values, and use query instead of scan.</li>
+<li>Delete the practice table when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Governor Limits: Bulkify Your Flows and Avoid Limit Errors, with Admin II Interview Q&A]]></title><description><![CDATA[Flows that work perfectly on one test record can fail when 200 records are saved at once. Admin II interviews love governor limits, and the answer is…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 03 Dec 2026 18:28:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d90d75d9-0f77-4c7d-8ff9-8d7902db78ff.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Flows that work perfectly on one test record can fail when 200 records are saved at once. Admin II interviews love governor limits, and the answer is almost always "bulkify".</em></p>
+<hr />
+<h2>Flow Limits at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>What it means</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Governor limits</strong></td>
+<td>Caps on what one transaction can do</td>
+<td>They protect the shared platform</td>
+</tr>
+<tr>
+<td><strong>Transaction</strong></td>
+<td>One save and everything it triggers</td>
+<td>Flows, triggers and rules share the limits</td>
+</tr>
+<tr>
+<td><strong>Bulkification</strong></td>
+<td>Handling many records in one go</td>
+<td>Flow does much of it for you</td>
+</tr>
+<tr>
+<td><strong>SOQL and DML</strong></td>
+<td>Queries and saves</td>
+<td>The two limits admins hit most</td>
+</tr>
+<tr>
+<td><strong>Collections</strong></td>
+<td>A group of records in a variable</td>
+<td>Use them to save once at the end</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What are governor limits?</h3>
+<p>Limits on how many queries, saves and other operations one <strong>transaction</strong> can use. Salesforce is multi-tenant, so the limits stop one process from using too many shared resources.</p>
+<blockquote>
+<p><strong>Tip:</strong> Say "multi-tenant" and you sound like you understand why.</p>
+</blockquote>
+<h3>2. What are the two limits admins hit most often in flows?</h3>
+<p>The number of <strong>queries (Get Records)</strong> and the number of <strong>saves (Create, Update, Delete)</strong> in one transaction. Check the current documentation for the exact numbers.</p>
+<blockquote>
+<p><strong>Tip:</strong> The usual cause is a Get or Update element inside a loop.</p>
+</blockquote>
+<h3>3. What does bulkification mean in a flow?</h3>
+<p>Writing the flow so it works well when <strong>many records</strong> are saved at once. Flow bulkifies much of its work automatically, but you can still break it with elements placed in the wrong spot.</p>
+<blockquote>
+<p><strong>Tip:</strong> Think "once for all the records", not "once per record".</p>
+</blockquote>
+<h3>4. How do you avoid hitting limits inside a loop?</h3>
+<p>Do <strong>not</strong> put Get Records, Create, Update or Delete <strong>inside</strong> a loop. Inside the loop, only change values and <strong>add records to a collection</strong>. After the loop, do <strong>one</strong> Update Records on the collection.</p>
+<blockquote>
+<p><strong>Tip:</strong> Loop to prepare, save once after the loop.</p>
+</blockquote>
+<h3>5. How do you reduce queries?</h3>
+<p>Get the records you need <strong>once</strong> before the loop and reuse them, filter the query so it returns only what you need, and avoid repeating the same query in several places.</p>
+<blockquote>
+<p><strong>Tip:</strong> A filtered Get Records is cheaper than a loop of queries.</p>
+</blockquote>
+<h3>6. How do you find out which limit you hit?</h3>
+<p>Read the <strong>error message or flow fault email</strong>, run a <strong>debug</strong> with a bulk of test records, and look at the debug and logs. Then move the element out of the loop or reduce the work.</p>
+<blockquote>
+<p><strong>Tip:</strong> Always test with many records, not just one.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A record-triggered flow works for one Opportunity but fails when a data load updates 200. How do you fix it?"</strong></p>
+<ol>
+<li>Find the element that fails, which is often a <strong>Get Records or Update Records inside a loop</strong></li>
+<li>Move the <strong>Get Records before the loop</strong></li>
+<li>Inside the loop, <strong>assign values and add the record to a collection</strong></li>
+<li>After the loop, use <strong>one Update Records</strong> on the collection</li>
+<li>Add a <strong>fault path</strong>, then test with <strong>200 records</strong> in a sandbox</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>Create a <strong>Number custom field</strong> on Contact called <code>Visit Count</code>.</li>
+<li>Create a <strong>record-triggered flow</strong> on Account, after save, that runs when the Account is updated.</li>
+<li>Add <strong>Get Records</strong> to get the Contacts of the Account, <strong>before</strong> any loop.</li>
+<li>Add a <strong>Loop</strong> over the Contacts. Inside it, add an <strong>Assignment</strong> that sets <code>Visit Count</code> and adds the Contact to a collection variable.</li>
+<li>After the loop, add <strong>one Update Records</strong> that uses the collection.</li>
+<li>Save and activate it, then update an Account with several Contacts and check the result.</li>
+<li>Use <strong>Debug</strong> to see how the flow runs.</li>
+<li>Clean up: deactivate the flow and delete the field and test data.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Putting Get Records or Update Records inside a loop.</li>
+<li>Testing with only one record.</li>
+<li>Running the same query several times instead of once.</li>
+<li>Skipping a fault path, so a limit error stops the whole save.</li>
+<li>Forgetting that flows, triggers and rules share one transaction and one set of limits.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Governor limits</strong> = caps per transaction</li>
+<li><strong>Bulkify</strong> = handle many records at once</li>
+<li><strong>In the loop</strong> = assign and add to a collection</li>
+<li><strong>After the loop</strong> = one save</li>
+<li><strong>Before the loop</strong> = one query</li>
+<li><strong>Test</strong> = with many records</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Governor limits protect the shared platform, so every flow must respect them.</li>
+<li>Never put queries or saves inside a loop.</li>
+<li>Collect records, then save once after the loop.</li>
+<li>Test with many records, and check the current documentation for exact limits.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. What is the biggest record count you have tested a flow with? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon RDS Basics: Managed Databases, Multi-AZ, Read Replicas and Backups]]></title><description><![CDATA[Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</guid><category><![CDATA[AWS]]></category><category><![CDATA[rds]]></category><category><![CDATA[database]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 02 Dec 2026 11:47:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fb8edae9-4be9-4b13-987a-ba6bdc824229.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and settings. It is the usual next step after you have an app that scales and needs a database behind it.</p>
 <h2>What it does</h2>
 <ul>
 <li>Runs engines such as <strong>MySQL, PostgreSQL, MariaDB, Oracle and SQL Server</strong>, and Amazon Aurora.</li>
@@ -1785,176 +1989,4 @@
 </ul>
 <p><strong>Next up:</strong> a quick recap of the Flow series so far, and what to practice for the exam.</p>
 <p><em>Part of #120DaysOfSalesforce. Do you reuse flows with subflows? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS KMS: How Encryption Keys Protect Your Data in AWS]]></title><description><![CDATA[Secrets Manager and Parameter Store both lean on one thing underneath: AWS KMS, the Key Management Service. KMS creates and controls the encryption keys…]]></description><link>https://sishodiarobin.hashnode.dev/aws-kms-how-encryption-keys-protect-your-data-in-aws</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-kms-how-encryption-keys-protect-your-data-in-aws</guid><category><![CDATA[AWS]]></category><category><![CDATA[Aws kms]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 20 Nov 2026 16:22:49 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2594b291-6f48-4412-97d1-677fa75e3830.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Secrets Manager and Parameter Store both lean on one thing underneath: <strong>AWS KMS</strong>, the Key Management Service. KMS creates and controls the encryption keys that many AWS services use to protect your data.</p>
-<h2>What KMS does</h2>
-<ul>
-<li>It creates and manages <strong>KMS keys</strong>, and these keys never leave the service in plain form.</li>
-<li>Other services, such as S3, EBS and Secrets Manager, call KMS to encrypt and decrypt data for you.</li>
-<li>Every use of a key can be controlled with permissions and recorded in <strong>CloudTrail</strong>.</li>
-<li>Keys are <strong>Regional</strong>. A key lives in the Region where you create it.</li>
-</ul>
-<h2>Types of keys</h2>
-<table>
-<thead>
-<tr>
-<th>Type</th>
-<th>Who manages it</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>AWS owned key</strong></td>
-<td>AWS</td>
-<td>Used by some services behind the scenes, and you do not see it</td>
-</tr>
-<tr>
-<td><strong>AWS managed key</strong></td>
-<td>AWS, in your account</td>
-<td>Named like <code>aws/s3</code>, rotated automatically, and you cannot change its policy</td>
-</tr>
-<tr>
-<td><strong>Customer managed key</strong></td>
-<td>You</td>
-<td>You control the key policy, aliases, rotation and deletion</td>
-</tr>
-</tbody></table>
-<h2>Key concepts</h2>
-<ul>
-<li><strong>Key policy</strong>: the main access control for a key. IAM policies can only grant access if the key policy allows it.</li>
-<li><strong>Alias</strong>: a friendly name such as <code>alias/demo-key</code>, which points to a key.</li>
-<li><strong>Symmetric key</strong>: one key for both encrypt and decrypt. It is the default type.</li>
-<li><strong>Envelope encryption</strong>: KMS encrypts a small <strong>data key</strong>, and the data key encrypts the large data. The direct Encrypt call is limited to 4 KB.</li>
-<li><strong>Key rotation</strong>: for customer managed keys you can turn on automatic rotation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Create a key: <code>aws kms create-key --description "demo key"</code> and note the <code>KeyId</code>.</li>
-<li>Add an alias: <code>aws kms create-alias --alias-name alias/demo-key --target-key-id &lt;KeyId&gt;</code></li>
-<li>Make a file: <code>echo "hello kms" &gt; hello.txt</code></li>
-<li>Encrypt it: <code>aws kms encrypt --key-id alias/demo-key --plaintext fileb://hello.txt --query CiphertextBlob --output text | base64 --decode &gt; hello.enc</code></li>
-<li>Decrypt it: <code>aws kms decrypt --ciphertext-blob fileb://hello.enc --query Plaintext --output text | base64 --decode</code></li>
-<li>Turn on rotation: <code>aws kms enable-key-rotation --key-id &lt;KeyId&gt;</code></li>
-<li>In the console, open the key and read its <strong>key policy</strong>.</li>
-<li>Clean up: <code>aws kms delete-alias --alias-name alias/demo-key</code>, then <code>aws kms schedule-key-deletion --key-id &lt;KeyId&gt; --pending-window-in-days 7</code></li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Scheduling a key for deletion while data still depends on it. Once the key is gone, that data cannot be decrypted.</li>
-<li>Using a broad permission such as <code>kms:*</code> when a role only needs to encrypt and decrypt.</li>
-<li>Forgetting that the key policy must allow access, even when the IAM policy does.</li>
-<li>Trying to encrypt large files directly instead of using envelope encryption.</li>
-<li>Leaving practice keys behind. A customer managed key is billed per month, plus requests.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>KMS creates and controls the keys that protect your data across AWS.</li>
-<li>The key policy decides who can use a key, so write it carefully.</li>
-<li>Use customer managed keys when you need control over policy, rotation and deletion.</li>
-<li>Plan before you delete a key, and clean up practice keys.</li>
-</ul>
-<p>Tomorrow I'll look at AWS Backup and how to protect your data with scheduled backups.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Delete and Roll Back Records Cheat Sheet: Removing Data Safely and Admin II Interview Q&A]]></title><description><![CDATA[After Get, Create and Update comes the last of the data elements: Delete Records. It pairs with Roll Back Records, which undoes saves when something goes…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-delete-and-roll-back-records-cheat-sheet-removing-data-safely-and-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-delete-and-roll-back-records-cheat-sheet-removing-data-safely-and-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 20 Nov 2026 16:21:32 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ddca9442-e244-4d91-bc29-11eed0a890bf.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>After Get, Create and Update comes the last of the data elements: Delete Records. It pairs with Roll Back Records, which undoes saves when something goes wrong. Admin II interviews love this pair.</em></p>
-<hr />
-<h2>Delete and Roll Back at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Delete Records</strong></td>
-<td>Deletes records</td>
-<td>By conditions, or by a record or collection</td>
-</tr>
-<tr>
-<td><strong>Roll Back Records</strong></td>
-<td>Undoes pending record changes in the transaction</td>
-<td>Used on a fault path after a failed save</td>
-</tr>
-<tr>
-<td><strong>Fault path</strong></td>
-<td>Where the flow goes when an element fails</td>
-<td>Add it to elements that save or delete</td>
-</tr>
-<tr>
-<td><strong>Transaction</strong></td>
-<td>A group of changes saved together</td>
-<td>A screen or Pause ends it</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. How does Delete Records find the records?</h3>
-<p>Two ways: <strong>specify conditions</strong> and delete every record that matches, or <strong>use the Ids stored in a record variable or collection</strong>.</p>
-<blockquote>
-<p><strong>Tip:</strong> With conditions, test the filter first. A loose filter deletes more than you expect.</p>
-</blockquote>
-<h3>2. Where do deleted records go?</h3>
-<p>Deleted records can usually be restored from the <strong>Recycle Bin</strong> for a limited time. Deleting a parent record can also affect its child records, depending on the relationship.</p>
-<blockquote>
-<p><strong>Tip:</strong> Check the relationship type before you delete a parent.</p>
-</blockquote>
-<h3>3. Should you delete inside a loop?</h3>
-<p>No. Collect the records in a <strong>collection variable</strong> with an <strong>Assignment</strong>, then use <strong>one</strong> Delete Records after the loop.</p>
-<blockquote>
-<p><strong>Tip:</strong> The same rule applies to Create and Update.</p>
-</blockquote>
-<h3>4. What does Roll Back Records do?</h3>
-<p>It <strong>reverses the record changes</strong> made earlier in the current transaction, so the data goes back to how it was before those changes.</p>
-<blockquote>
-<p><strong>Tip:</strong> It undoes record changes only, so plan what else the flow has already done.</p>
-</blockquote>
-<h3>5. When do you use it?</h3>
-<p>When the flow does <strong>several saves in a row</strong> and a later one fails. Put Roll Back Records on the <strong>fault path</strong> so a half-finished set of changes does not stay in the org.</p>
-<blockquote>
-<p><strong>Tip:</strong> Then show the user a clear message with <code>{!$Flow.FaultMessage}</code>.</p>
-</blockquote>
-<h3>6. What is a transaction in a flow?</h3>
-<p>The group of changes that are saved together. In a Screen Flow, changes are saved when the flow reaches a <strong>screen</strong> or a <strong>Pause</strong>, so rolling back only reaches back to that point.</p>
-<blockquote>
-<p><strong>Tip:</strong> Put related saves together, with no screen between them.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"The flow creates a follow-up Task and then updates the Opportunity. If the update fails, the Task must not stay behind."</strong></p>
-<ol>
-<li><strong>Create Records</strong> for the Task, then <strong>Update Records</strong> for the Opportunity, with no screen between them</li>
-<li>Add a <strong>fault path</strong> to the Update Records element</li>
-<li>On the fault path, add <strong>Roll Back Records</strong></li>
-<li>Then show a screen with <code>{!$Flow.FaultMessage}</code></li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Open your Screen Flow from this series with the Create Records (Task) and Update Records (Opportunity) elements.</li>
-<li>Make sure there is <strong>no screen</strong> between the Create and the Update.</li>
-<li>On the <strong>fault path</strong> of Update Records, add a <strong>Roll Back Records</strong> element named <code>Undo Changes</code>.</li>
-<li>After it, add a screen that shows <code>{!$Flow.FaultMessage}</code>.</li>
-<li>To test, add a validation rule on Opportunity that always fails for your test record, or temporarily set a required field to blank, then <strong>Debug</strong> the flow.</li>
-<li>Check that no new Task was left behind, then remove your test rule.</li>
-<li>Optional: add <strong>Delete Records</strong> on <strong>Task</strong> with the condition <strong>Id equals</strong> <code>{!NewTaskId}</code> to remove a test Task you created.</li>
-</ol>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Delete Records</strong> = by conditions, or by record or collection</li>
-<li><strong>Recycle Bin</strong> can restore deleted records for a limited time</li>
-<li><strong>Never delete inside a loop</strong></li>
-<li><strong>Roll Back Records</strong> = undo record changes in this transaction</li>
-<li><strong>Use it on a fault path</strong></li>
-<li><strong>A screen or Pause ends the transaction</strong></li>
-</ul>
-<h2>Key Takeaways</h2>
-<ul>
-<li>Test the conditions before you delete records.</li>
-<li>Collect records in a collection, then delete once after the loop.</li>
-<li>Roll Back Records keeps a failed multi-step save from leaving partial data.</li>
-<li>Keep related saves together, with no screen between them.</li>
-</ul>
-<p><strong>Next up:</strong> subflows, and how to call one flow from another.</p>
-<p><em>Part of #120DaysOfSalesforce. Do you use Roll Back Records? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
