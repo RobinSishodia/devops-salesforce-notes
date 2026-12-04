@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Thu, 03 Dec 2026 18:30:41 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon DynamoDB Basics: Tables, Keys, Queries and On-Demand Capacity]]></title><description><![CDATA[Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</guid><category><![CDATA[AWS]]></category><category><![CDATA[DynamoDB]]></category><category><![CDATA[NoSQL]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 03 Dec 2026 18:30:27 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f9a23d2d-a68a-4758-99ec-5dd79f877458.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your tables around how your app asks for data. After a relational database like RDS, it is the next database worth understanding.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Fri, 04 Dec 2026 09:08:14 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon SQS Basics: Queues, Visibility Timeout and Dead-Letter Queues]]></title><description><![CDATA[Amazon SQS is a managed message queue. One part of your app puts messages in the queue, and another part picks them up and works on them when it is ready…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues</guid><category><![CDATA[AWS]]></category><category><![CDATA[SQS]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 04 Dec 2026 09:08:02 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c3843803-2010-4b90-b819-228bfbbcfd19.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon SQS is a managed message queue. One part of your app puts messages in the queue, and another part picks them up and works on them when it is ready. It stops a slow or failing part from taking the rest of the system down with it.</p>
+<h2>What it does</h2>
+<ul>
+<li>Holds messages until a consumer processes them.</li>
+<li>Lets the sender and the worker run at <strong>different speeds</strong>.</li>
+<li>Is fully managed, so there are no queue servers to run.</li>
+<li>Offers <strong>Standard</strong> queues and <strong>FIFO</strong> queues.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Producer and consumer</strong></td>
+<td>The part that sends messages and the part that reads and processes them</td>
+</tr>
+<tr>
+<td><strong>Standard queue</strong></td>
+<td>Very high throughput, at-least-once delivery, order is not guaranteed</td>
+</tr>
+<tr>
+<td><strong>FIFO queue</strong></td>
+<td>Keeps order and avoids duplicates, with lower throughput</td>
+</tr>
+<tr>
+<td><strong>Visibility timeout</strong></td>
+<td>How long a message is hidden from others while one consumer works on it</td>
+</tr>
+<tr>
+<td><strong>Long polling</strong></td>
+<td>The consumer waits for messages, which reduces empty responses and cost</td>
+</tr>
+<tr>
+<td><strong>Dead-letter queue (DLQ)</strong></td>
+<td>A queue for messages that keep failing</td>
+</tr>
+<tr>
+<td><strong>Retention period</strong></td>
+<td>How long an unprocessed message is kept</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>A consumer must <strong>delete</strong> a message after it succeeds, or it will reappear after the visibility timeout.</li>
+<li>Set the <strong>visibility timeout</strong> longer than the time your consumer needs to process a message.</li>
+<li>Standard queues can deliver a message <strong>more than once</strong>, so make your processing safe to repeat.</li>
+<li>Use <strong>long polling</strong> to cut cost and empty reads.</li>
+<li>Use a <strong>dead-letter queue</strong> with a maximum receive count so bad messages do not loop forever.</li>
+<li><strong>SQS</strong> holds messages for one consumer group to pick up. <strong>SNS</strong> pushes one message to many subscribers. They are often used together.</li>
+<li>Check the current message size limit and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>SQS &gt; Create queue</strong> and choose <strong>Standard</strong>.</li>
+<li>Name it <code>practice-queue</code>, and leave the defaults.</li>
+<li>Create a second queue called <code>practice-dlq</code>.</li>
+<li>Edit <code>practice-queue</code>, turn on the <strong>dead-letter queue</strong>, choose <code>practice-dlq</code>, and set the maximum receives to 3.</li>
+<li>Open <strong>Send and receive messages</strong> and send a message with some text.</li>
+<li>Choose <strong>Poll for messages</strong>, and look at the message you get.</li>
+<li>Delete the message after you have read it, and send another.</li>
+<li>Clean up: delete both queues.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Not deleting the message after processing, so it is processed again and again.</li>
+<li>A visibility timeout shorter than the processing time, so two workers do the same job.</li>
+<li>Assuming a Standard queue keeps order.</li>
+<li>Having no dead-letter queue, so one bad message keeps failing.</li>
+<li>Forgetting to delete the practice queues.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>SQS is a managed queue that lets parts of your system work at their own pace.</li>
+<li>Delete messages after success, and set the visibility timeout above the processing time.</li>
+<li>Make processing safe to repeat, and add a dead-letter queue.</li>
+<li>Delete the practice queues when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Notifications: Custom Notifications and Email Alerts from a Flow, with Admin II Interview Q&A]]></title><description><![CDATA[A flow that does its job quietly is only half useful. People need to know when something needs them. Admin II interviews ask how a flow can tell users, and…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-notifications-custom-notifications-and-email-alerts-from-a-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-notifications-custom-notifications-and-email-alerts-from-a-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 04 Dec 2026 09:05:23 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/8a0cc1f8-ecfe-4e17-b89a-728af2ac48ac.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A flow that does its job quietly is only half useful. People need to know when something needs them. Admin II interviews ask how a flow can tell users, and which tool to pick.</em></p>
+<hr />
+<h2>Flow Notifications at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Custom notification type</strong></td>
+<td>A named kind of notification you create in Setup</td>
+<td>Needed before a flow can send one</td>
+</tr>
+<tr>
+<td><strong>Send Custom Notification action</strong></td>
+<td>A Flow action that sends the notification to users, groups or queues</td>
+<td>Shows in the bell and can open a record</td>
+</tr>
+<tr>
+<td><strong>Send Email action</strong></td>
+<td>A Flow action that sends an email</td>
+<td>Good for people outside Salesforce too</td>
+</tr>
+<tr>
+<td><strong>Email alert</strong></td>
+<td>A saved email with a template and recipients</td>
+<td>Can be called from a flow</td>
+</tr>
+<tr>
+<td><strong>Recipients</strong></td>
+<td>The people who get it</td>
+<td>Use record fields, a collection or Ids</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. How can a flow tell a user that something needs their attention?</h3>
+<p>It can send a <strong>custom notification</strong>, send an <strong>email</strong>, or call an <strong>email alert</strong>. A custom notification appears in the Salesforce notification bell and can take the user straight to a record.</p>
+<blockquote>
+<p><strong>Tip:</strong> Say "bell for in-app, email for outside".</p>
+</blockquote>
+<h3>2. What do you set up before a flow can send a custom notification?</h3>
+<p>Create a <strong>custom notification type</strong> in Setup, and choose where it is delivered, such as desktop and mobile. The flow then uses that type in the <strong>Send Custom Notification</strong> action.</p>
+<blockquote>
+<p><strong>Tip:</strong> No notification type means no action to choose.</p>
+</blockquote>
+<h3>3. Who can receive a custom notification?</h3>
+<p>You give the action a <strong>list of recipient Ids</strong>, such as users, groups, queues or the record owner. Build the list with a variable or a collection, and check the current documentation for exactly which Ids are allowed.</p>
+<blockquote>
+<p><strong>Tip:</strong> Store the recipient Id in a variable first.</p>
+</blockquote>
+<h3>4. When do you use an email alert instead of the Send Email action?</h3>
+<p>Use an <strong>email alert</strong> when you want a saved template with fixed recipients that others can reuse. Use <strong>Send Email</strong> when the subject, body or recipients change with the flow data.</p>
+<blockquote>
+<p><strong>Tip:</strong> Reuse means email alert, dynamic means Send Email.</p>
+</blockquote>
+<h3>5. How do you make the message useful?</h3>
+<p>Put the <strong>record name and the reason</strong> in the title and body, and set the <strong>target record</strong> so the user can click straight to it. Keep it short.</p>
+<blockquote>
+<p><strong>Tip:</strong> A notification without a link wastes the user's time.</p>
+</blockquote>
+<h3>6. How do you avoid annoying people?</h3>
+<p>Send only when something <strong>changes or needs action</strong>, send to the right person or queue, and avoid sending one message per record in a loop. Check the current limits for emails and notifications.</p>
+<blockquote>
+<p><strong>Tip:</strong> Fewer, clearer messages get read.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"When a Case is escalated, the Case owner's manager must be told straight away. How do you build it?"</strong></p>
+<ol>
+<li>Create a <strong>custom notification type</strong> called <code>Case Escalated</code></li>
+<li>Create a <strong>record-triggered flow</strong> on Case when the Escalated field becomes true</li>
+<li>Use <strong>Get Records</strong> or a related field to find the <strong>owner's manager Id</strong></li>
+<li>Add a <strong>Send Custom Notification</strong> action with a clear title, a short body, the manager as the recipient, and the Case as the target</li>
+<li>Add a <strong>fault path</strong>, then test in a sandbox</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>Go to <strong>Setup &gt; Notification Builder &gt; Custom Notifications</strong> and create a type called <code>Practice Alert</code>.</li>
+<li>Create a <strong>screen flow</strong> with a text input called <code>Message</code>.</li>
+<li>Add a <strong>Get Records</strong> element that gets your own User record, or use the running user's Id.</li>
+<li>Add a <strong>Send Custom Notification</strong> action that uses your <code>Practice Alert</code> type, the <code>Message</code> input as the body, and your user Id as the recipient.</li>
+<li>Save, activate and run the flow.</li>
+<li>Open the <strong>notification bell</strong> and check that the message arrived.</li>
+<li>Optional: set a target record and click the notification.</li>
+<li>Clean up: deactivate and delete the flow and the notification type.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Forgetting to create the notification type first.</li>
+<li>Sending to a user list that is empty, so nothing happens.</li>
+<li>Not setting a target record, so users cannot jump to the work.</li>
+<li>Sending one notification for every record inside a loop.</li>
+<li>Skipping a fault path, so a failed send is never noticed.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Notification type</strong> = set up in Setup first</li>
+<li><strong>Send Custom Notification</strong> = bell and mobile alert</li>
+<li><strong>Send Email</strong> = dynamic email from the flow</li>
+<li><strong>Email alert</strong> = saved, reusable email</li>
+<li><strong>Target record</strong> = where the click goes</li>
+<li><strong>Recipients</strong> = Ids in a variable or collection</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Flows can notify people with custom notifications and emails.</li>
+<li>Create the notification type before you build the flow.</li>
+<li>Add a clear title, a short body and a target record.</li>
+<li>Send fewer, clearer messages, and check the current documentation for limits.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. How do you tell your users that a flow needs them? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon DynamoDB Basics: Tables, Keys, Queries and On-Demand Capacity]]></title><description><![CDATA[Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</guid><category><![CDATA[AWS]]></category><category><![CDATA[DynamoDB]]></category><category><![CDATA[NoSQL]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 03 Dec 2026 18:30:27 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f9a23d2d-a68a-4758-99ec-5dd79f877458.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your tables around how your app asks for data. After a relational database like RDS, it is the next database worth understanding.</p>
 <h2>What it does</h2>
 <ul>
 <li>Stores data as <strong>items</strong> (like rows) in <strong>tables</strong>, and each item is a set of <strong>attributes</strong>.</li>
@@ -1807,186 +2010,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series. Tell me what you would like to see.</p>
 <p><em>Part of #120DaysOfSalesforce. Which Flow topic do you find hardest? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS Backup: Schedule and Protect Your Data Across AWS Services]]></title><description><![CDATA[KMS protects your data from being read. AWS Backup protects it from being lost. It is one place to schedule, run and keep backups for many AWS services…]]></description><link>https://sishodiarobin.hashnode.dev/aws-backup-schedule-and-protect-your-data-across-aws-services</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-backup-schedule-and-protect-your-data-across-aws-services</guid><category><![CDATA[AWS]]></category><category><![CDATA[aws backup]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 21 Nov 2026 18:25:56 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b6571ddc-5013-483a-9ff6-c57f1c4c2450.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>KMS protects your data from being read. <strong>AWS Backup</strong> protects it from being lost. It is one place to schedule, run and keep backups for many AWS services, instead of setting up each service on its own.</p>
-<h2>What AWS Backup does</h2>
-<ul>
-<li>It gives you a central place to manage backups across services such as <strong>EBS</strong>, <strong>RDS</strong>, <strong>DynamoDB</strong>, <strong>EFS</strong> and <strong>S3</strong>.</li>
-<li>You describe what you want in a <strong>backup plan</strong>, and AWS Backup runs it on a schedule.</li>
-<li>Backups are stored in a <strong>backup vault</strong>, which can be encrypted with a <strong>KMS</strong> key.</li>
-<li>Every backup job is tracked, so you can see what ran and what failed.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Backup plan</strong></td>
-<td>The rules: schedule, lifecycle and which vault to use</td>
-</tr>
-<tr>
-<td><strong>Backup rule</strong></td>
-<td>One schedule inside a plan, such as daily at 05:00 UTC</td>
-</tr>
-<tr>
-<td><strong>Resource assignment</strong></td>
-<td>Which resources the plan covers, by ID or by <strong>tag</strong></td>
-</tr>
-<tr>
-<td><strong>Backup vault</strong></td>
-<td>The container that stores recovery points</td>
-</tr>
-<tr>
-<td><strong>Recovery point</strong></td>
-<td>One saved backup that you can restore from</td>
-</tr>
-<tr>
-<td><strong>Lifecycle</strong></td>
-<td>When a backup moves to cold storage or expires</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Assign resources by <strong>tag</strong>, for example <code>Backup = daily</code>, so new resources are picked up automatically.</li>
-<li>Set a <strong>retention</strong> period so old backups do not pile up and cost money.</li>
-<li>A restore creates a <strong>new</strong> resource from the recovery point. It does not overwrite the old one.</li>
-<li><strong>Vault Lock</strong> can stop backups from being deleted too early.</li>
-<li><strong>Cross-Region</strong> and <strong>cross-account</strong> copies help with disaster recovery.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>AWS Backup</strong> in the console and choose <strong>Create backup plan</strong>.</li>
-<li>Pick <strong>Build a new plan</strong> and name it <code>demo-daily</code>.</li>
-<li>Add a rule: <strong>Daily</strong>, with retention of <strong>7 days</strong> (keep it short to limit cost).</li>
-<li>Use the <strong>Default</strong> backup vault.</li>
-<li>Create the plan, then choose <strong>Assign resources</strong>.</li>
-<li>Select <strong>Include specific resource types</strong>, pick one small resource such as an <strong>EBS volume</strong>, or assign by tag <code>Backup = daily</code>.</li>
-<li>Choose <strong>On-demand backup</strong> for the same resource to test it now, and wait for the job to finish under <strong>Jobs</strong>.</li>
-<li>Open the <strong>recovery point</strong> and look at the <strong>Restore</strong> option.</li>
-<li>Clean up: delete the recovery point, the resource assignment and the backup plan.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Making a backup plan but forgetting to assign resources, so nothing is backed up.</li>
-<li>Never testing a restore. A backup you cannot restore is not a backup.</li>
-<li>Keeping backups forever and paying for storage you do not need.</li>
-<li>Keeping backups only in one Region and one account.</li>
-<li>Forgetting that a backup vault key in KMS must stay available.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>AWS Backup gives one place to schedule and track backups across services.</li>
-<li>A plan holds the rules, a vault holds the recovery points.</li>
-<li>Assign resources by tag so new ones are covered.</li>
-<li>Test a restore, and set retention to control cost.</li>
-</ul>
-<p>Tomorrow I'll recap the AWS security and operations topics from this series.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Subflows Cheat Sheet: Reusing Logic Across Flows and Admin II Interview Q&A]]></title><description><![CDATA[Flows can get big fast. A subflow lets you build a piece of logic once and call it from other flows. Admin II interviews ask about it often. A flow that…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-subflows-cheat-sheet-reusing-logic-across-flows-and-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-subflows-cheat-sheet-reusing-logic-across-flows-and-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 21 Nov 2026 18:23:41 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/af192ad7-38b3-46fd-8cca-655fe87d1cf9.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Flows can get big fast. A subflow lets you build a piece of logic once and call it from other flows. Admin II interviews ask about it often.</em></p>
-<hr />
-<h2>Subflows at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Subflow element</strong></td>
-<td>Calls another flow from a flow</td>
-<td>The called flow must be <strong>active</strong></td>
-</tr>
-<tr>
-<td><strong>Input variable</strong></td>
-<td>Sends a value into the subflow</td>
-<td>Tick <strong>Available for input</strong></td>
-</tr>
-<tr>
-<td><strong>Output variable</strong></td>
-<td>Sends a value back</td>
-<td>Tick <strong>Available for output</strong></td>
-</tr>
-<tr>
-<td><strong>Flow type</strong></td>
-<td>Which flows can be called</td>
-<td>Autolaunched flows and Screen Flows can be subflows</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is a subflow?</h3>
-<p>A flow that another flow calls with the <strong>Subflow</strong> element. The parent flow pauses at that element, the subflow runs, and then the parent carries on.</p>
-<blockquote>
-<p><strong>Tip:</strong> Think of it like a function you can reuse.</p>
-</blockquote>
-<h3>2. Why use one?</h3>
-<p>To <strong>reuse</strong> the same logic in many flows, to keep a big flow <strong>readable</strong>, and to change the logic in <strong>one</strong> place.</p>
-<blockquote>
-<p><strong>Tip:</strong> Name subflows clearly, for example <code>Sub - Create Follow-Up Task</code>.</p>
-</blockquote>
-<h3>3. How do you pass values in and out?</h3>
-<p>Create variables in the subflow and tick <strong>Available for input</strong> or <strong>Available for output</strong>. In the Subflow element you then set each input and can store each output.</p>
-<blockquote>
-<p><strong>Tip:</strong> Pass only what the subflow needs.</p>
-</blockquote>
-<h3>4. Which flows can you call?</h3>
-<p><strong>Autolaunched flows</strong> and <strong>Screen Flows</strong>. The flow you call must be <strong>active</strong>.</p>
-<blockquote>
-<p><strong>Tip:</strong> Keep a version active before you call it from a parent.</p>
-</blockquote>
-<h3>5. How do errors behave?</h3>
-<p>If the subflow fails, the error comes back to the parent. Add a <strong>fault path</strong> on the Subflow element, so the parent can show a message or roll back.</p>
-<blockquote>
-<p><strong>Tip:</strong> Fault paths work on the Subflow element too.</p>
-</blockquote>
-<h3>6. Do subflows share limits with the parent?</h3>
-<p>Yes. A subflow that runs in the same transaction uses the <strong>same governor limits</strong> as the parent flow.</p>
-<blockquote>
-<p><strong>Tip:</strong> Do not hide a Get Records inside a loop by putting it in a subflow.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"Three flows all create a follow-up Task in the same way. How do you stop copying the same elements?"</strong></p>
-<ol>
-<li>Build one <strong>Autolaunched Flow</strong> that creates the Task</li>
-<li>Add input variables for <strong>Subject</strong> and <strong>Related Id</strong></li>
-<li>Activate it</li>
-<li>In each parent flow, add a <strong>Subflow</strong> element and set the inputs</li>
-<li>Add a <strong>fault path</strong> on the Subflow element</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Create an <strong>Autolaunched Flow</strong> named <code>Sub - Create Follow-Up Task</code>.</li>
-<li>Add a text variable <code>TaskSubject</code> and tick <strong>Available for input</strong>.</li>
-<li>Add a text variable <code>RelatedId</code> and tick <strong>Available for input</strong>.</li>
-<li>Add <strong>Create Records</strong> for <strong>Task</strong> with Subject = <code>{!TaskSubject}</code> and WhatId = <code>{!RelatedId}</code>.</li>
-<li>Save and <strong>Activate</strong> it.</li>
-<li>Open your Screen Flow from this series and add a <strong>Subflow</strong> element.</li>
-<li>Pick <code>Sub - Create Follow-Up Task</code> and set the two inputs.</li>
-<li>Add a fault path to the Subflow element, then <strong>Debug</strong> and check the new Task.</li>
-</ol>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Subflow element</strong> = call another flow</li>
-<li><strong>Called flow</strong> = must be active</li>
-<li><strong>Input / Output</strong> = Available for input / output</li>
-<li><strong>Fault path</strong> = add it on the Subflow element</li>
-<li><strong>Limits</strong> = shared with the parent in the same transaction</li>
-</ul>
-<h2>Key Takeaways</h2>
-<ul>
-<li>Build repeated logic once and call it as a subflow.</li>
-<li>Give subflows clear names and pass only what they need.</li>
-<li>Activate the subflow before you call it.</li>
-<li>Add a fault path on the Subflow element.</li>
-</ul>
-<p><strong>Next up:</strong> a quick recap of the Flow series so far, and what to practice for the exam.</p>
-<p><em>Part of #120DaysOfSalesforce. Do you reuse flows with subflows? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
