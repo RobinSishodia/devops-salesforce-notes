@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 101
+Total posts in this repo: 103
 
-## 📚 Salesforce (50 in this repo)
+## 📚 Salesforce (51 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 51 | 2026-12-04 | [Salesforce Flow Notifications: Custom Notifications and Email Alerts from a Flow, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-notifications-custom-notifications-and-email-alerts-from-a-flow-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/51-2026-12-04-salesforce-flow-notifications-custom-notifications-and-email-alerts-from-a-flow-with-admin-ii-interview-q-a.md) |
 | 50 | 2026-12-03 | [Salesforce Flow Governor Limits: Bulkify Your Flows and Avoid Limit Errors, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/50-2026-12-03-salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a.md) |
 | 49 | 2026-12-02 | [Salesforce Flow HTTP Callouts: Call an External API from a Flow, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-http-callouts-call-an-external-api-from-a-flow-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/49-2026-12-02-salesforce-flow-http-callouts-call-an-external-api-from-a-flow-with-admin-ii-interview-q-a.md) |
 | 48 | 2026-12-01 | [Salesforce Flow Orchestration: Stages, Steps and Work Items, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-orchestration-stages-steps-and-work-items-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/48-2026-12-01-salesforce-flow-orchestration-stages-steps-and-work-items-with-admin-ii-interview-q-a.md) |
@@ -70,10 +71,11 @@ Total posts in this repo: 101
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (50 in this repo)
+## 📚 DevOps & AWS (51 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 65 | 2026-12-04 | [Amazon SQS Basics: Queues, Visibility Timeout and Dead-Letter Queues](https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues) | `AWS` `SQS` `serverless` `Devops` | [Markdown](posts/devops/65-2026-12-04-amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues.md) |
 | 64 | 2026-12-03 | [Amazon DynamoDB Basics: Tables, Keys, Queries and On-Demand Capacity](https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity) | `AWS` `DynamoDB` `NoSQL` `Devops` | [Markdown](posts/devops/64-2026-12-03-amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity.md) |
 | 63 | 2026-12-02 | [Amazon RDS Basics: Managed Databases, Multi-AZ, Read Replicas and Backups](https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups) | `AWS` `rds` `database` `Devops` | [Markdown](posts/devops/63-2026-12-02-amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups.md) |
 | 62 | 2026-12-01 | [Amazon EC2 Auto Scaling: Launch Templates, Scaling Policies and Self-Healing Groups](https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups) | `AWS` `auto scaling` `Cloud Computing` `Devops` | [Markdown](posts/devops/62-2026-12-01-amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups.md) |
