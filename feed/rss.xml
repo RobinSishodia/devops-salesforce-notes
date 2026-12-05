@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Fri, 04 Dec 2026 09:08:14 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon SQS Basics: Queues, Visibility Timeout and Dead-Letter Queues]]></title><description><![CDATA[Amazon SQS is a managed message queue. One part of your app puts messages in the queue, and another part picks them up and works on them when it is ready…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues</guid><category><![CDATA[AWS]]></category><category><![CDATA[SQS]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 04 Dec 2026 09:08:02 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c3843803-2010-4b90-b819-228bfbbcfd19.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon SQS is a managed message queue. One part of your app puts messages in the queue, and another part picks them up and works on them when it is ready. It stops a slow or failing part from taking the rest of the system down with it.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 05 Dec 2026 18:10:53 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon EventBridge Basics: Event Buses, Rules and Targets]]></title><description><![CDATA[Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</guid><category><![CDATA[AWS]]></category><category><![CDATA[eventbridge]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 05 Dec 2026 18:10:39 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b7c805f5-d9c0-49aa-9264-5ee8e5ca8b70.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to things that happen in your account without writing polling code.</p>
+<h2>What it does</h2>
+<ul>
+<li>Receives <strong>events</strong>, which are small JSON messages that say something happened.</li>
+<li>Uses <strong>rules</strong> to match events and send them to a target.</li>
+<li>Can also run a rule <strong>on a schedule</strong>, like a cron job.</li>
+<li>Is fully managed, so there is no server to run.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Event</strong></td>
+<td>A JSON message that describes a change, such as an instance stopping</td>
+</tr>
+<tr>
+<td><strong>Event bus</strong></td>
+<td>The place where events arrive; the default bus receives AWS service events</td>
+</tr>
+<tr>
+<td><strong>Rule</strong></td>
+<td>A pattern that matches events and picks the targets</td>
+</tr>
+<tr>
+<td><strong>Event pattern</strong></td>
+<td>The filter a rule uses to match an event</td>
+</tr>
+<tr>
+<td><strong>Target</strong></td>
+<td>What receives a matched event, such as Lambda, SQS, SNS or Step Functions</td>
+</tr>
+<tr>
+<td><strong>Schedule</strong></td>
+<td>A rule that fires at a set time or rate instead of on an event</td>
+</tr>
+<tr>
+<td><strong>Dead-letter queue</strong></td>
+<td>An SQS queue for events a target could not take</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Many AWS services send events to the <strong>default event bus</strong> automatically.</li>
+<li>A rule matches events by their content, so you can react to <strong>one kind of change</strong> only.</li>
+<li>One rule can have <strong>several targets</strong>.</li>
+<li>Give the target the right <strong>permissions</strong>, or the event is matched but nothing happens.</li>
+<li>Add a <strong>dead-letter queue</strong> to a target so failed deliveries are not lost.</li>
+<li>Scheduled rules are a simple way to run a task <strong>every day or every hour</strong>.</li>
+<li>Check the current limits, quotas and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>Amazon SNS</strong> and create a topic called <code>practice-topic</code>, then subscribe your email and confirm it.</li>
+<li>Open <strong>Amazon EventBridge &gt; Rules &gt; Create rule</strong> and name it <code>practice-rule</code>.</li>
+<li>Keep the <strong>default</strong> event bus and choose <strong>Rule with an event pattern</strong>.</li>
+<li>Pick <strong>AWS services</strong>, choose <strong>EC2</strong> and the event type <strong>EC2 Instance State-change Notification</strong>, and choose the <strong>stopped</strong> state.</li>
+<li>Set the target to your <code>practice-topic</code> SNS topic and create the rule.</li>
+<li>Stop a small test EC2 instance and check your email for the event.</li>
+<li>Optional: create a second rule with a <strong>schedule</strong> that sends a message every hour.</li>
+<li>Clean up: delete both rules, the SNS topic and the test instance.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Writing an event pattern that is too wide, so the target fires too often.</li>
+<li>Forgetting the target permissions, so the rule matches but nothing runs.</li>
+<li>Having no dead-letter queue, so failed events are lost.</li>
+<li>Looking at the wrong Region, because rules only see events in their own Region.</li>
+<li>Forgetting to delete practice rules and the test instance.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>EventBridge routes events from AWS services and your apps to targets.</li>
+<li>A rule matches events by pattern, or fires on a schedule.</li>
+<li>Check the target permissions and add a dead-letter queue.</li>
+<li>Delete the practice rules and resources when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow and Apex Actions: Call Code from a Flow When Flow Is Not Enough, with Admin II Interview Q&A]]></title><description><![CDATA[Flow can do a lot, but sometimes the logic is too complex or needs code. An admin does not have to write that code, but should know how a flow can call it…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-and-apex-actions-call-code-from-a-flow-when-flow-is-not-enough-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-and-apex-actions-call-code-from-a-flow-when-flow-is-not-enough-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 05 Dec 2026 18:09:17 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/6335013f-76ed-4d44-8f33-a308b4710ae1.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Flow can do a lot, but sometimes the logic is too complex or needs code. An admin does not have to write that code, but should know how a flow can call it. Admin II interviews ask what an Apex action is and when to use it.</em></p>
+<hr />
+<h2>Flow and Apex Actions at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Invocable method</strong></td>
+<td>An Apex method marked so that a flow can call it</td>
+<td>Written by a developer</td>
+</tr>
+<tr>
+<td><strong>Apex action</strong></td>
+<td>The flow element that calls the invocable method</td>
+<td>Appears in the Action list</td>
+</tr>
+<tr>
+<td><strong>Inputs and outputs</strong></td>
+<td>Values passed into the code and results passed back</td>
+<td>Match the method's variables</td>
+</tr>
+<tr>
+<td><strong>Bulkification</strong></td>
+<td>The method receives a list, one item per flow interview</td>
+<td>Do not assume a single record</td>
+</tr>
+<tr>
+<td><strong>Fault path</strong></td>
+<td>What the flow does if the code throws an error</td>
+<td>Always add one</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What is an Apex action in a flow?</h3>
+<p>It is a flow element that calls an <strong>invocable Apex method</strong>. The flow passes values in, the code runs, and results can come back into flow variables.</p>
+<blockquote>
+<p><strong>Tip:</strong> Say "the flow calls the code, the code does the hard part".</p>
+</blockquote>
+<h3>2. When would you use Apex instead of building it all in Flow?</h3>
+<p>Use Apex when the logic is too complex for flow elements, needs a feature that Flow does not offer, or must be reused by code and flows alike. Try Flow first, because it is easier to maintain.</p>
+<blockquote>
+<p><strong>Tip:</strong> Declarative first, code when you must.</p>
+</blockquote>
+<h3>3. What makes an Apex method available to a flow?</h3>
+<p>The method is marked with the <strong>InvocableMethod</strong> annotation, so it shows up as an action. Variables the flow can pass are marked with <strong>InvocableVariable</strong>. An admin usually asks a developer to provide this.</p>
+<blockquote>
+<p><strong>Tip:</strong> No annotation means no action in the list.</p>
+</blockquote>
+<h3>4. Why does bulk behaviour matter?</h3>
+<p>Flows can run for many records at once, so an invocable method receives a <strong>list of inputs</strong> and should return a list of results. Code that assumes one record can hit governor limits or fail.</p>
+<blockquote>
+<p><strong>Tip:</strong> Think "list in, list out".</p>
+</blockquote>
+<h3>5. How do you handle errors from Apex?</h3>
+<p>Add a <strong>fault path</strong> from the Apex action, store the error message in a variable, and decide what to do, such as notify an admin or show a message. Test with bad data in a sandbox.</p>
+<blockquote>
+<p><strong>Tip:</strong> Code can fail, so plan the fault path.</p>
+</blockquote>
+<h3>6. Who maintains it afterwards?</h3>
+<p>Treat the flow and the Apex as <strong>one feature</strong>. Document which flow calls which method, keep tests with the code, and deploy both together, because a flow that points at a missing method will not work.</p>
+<blockquote>
+<p><strong>Tip:</strong> Deploy the flow and the code as a pair.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A flow must calculate a complex discount that Flow formulas cannot handle. How do you do it?"</strong></p>
+<ol>
+<li>Ask a developer for an <strong>invocable Apex method</strong> that takes the order details and returns the discount</li>
+<li>In the <strong>record-triggered flow</strong>, add an <strong>Apex action</strong> and pick that method</li>
+<li>Map the <strong>order values</strong> to the inputs and store the result in a variable</li>
+<li>Use the result to <strong>update the record</strong></li>
+<li>Add a <strong>fault path</strong>, then test in a sandbox with a small and a large batch</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>Go to <strong>Setup &gt; Developer Console</strong> in a Developer Edition or sandbox org.</li>
+<li>Create an Apex class with a method marked <strong>InvocableMethod</strong> that accepts a list of text values and returns a list of text values.</li>
+<li>Make the method return each text value with <code>Hello</code> added at the front, then save.</li>
+<li>Create a <strong>screen flow</strong> with a text input called <code>Name</code>.</li>
+<li>Add an <strong>Apex action</strong>, choose your method, and pass <code>Name</code> as the input.</li>
+<li>Add a screen that shows the returned text, then save, activate and run the flow.</li>
+<li>Try an empty value and see how the result changes.</li>
+<li>Clean up: deactivate and delete the flow and the practice class.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Reaching for Apex when a flow element would do.</li>
+<li>Writing a method that handles only one record at a time.</li>
+<li>Not adding a fault path to the Apex action.</li>
+<li>Changing a method signature without checking the flows that use it.</li>
+<li>Deploying the flow without the Apex class.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Invocable method</strong> = Apex a flow can call</li>
+<li><strong>Apex action</strong> = the flow element for it</li>
+<li><strong>List in, list out</strong> = bulk safe</li>
+<li><strong>Fault path</strong> = handles code errors</li>
+<li><strong>Flow first</strong> = code only when needed</li>
+<li><strong>Deploy together</strong> = flow and class</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>A flow can call Apex through an invocable method.</li>
+<li>Use Flow first, and code only when you need it.</li>
+<li>Methods must handle lists, not just one record.</li>
+<li>Add a fault path and deploy the flow and the class together.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. When do you reach for Apex from a flow? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon SQS Basics: Queues, Visibility Timeout and Dead-Letter Queues]]></title><description><![CDATA[Amazon SQS is a managed message queue. One part of your app puts messages in the queue, and another part picks them up and works on them when it is ready…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues</guid><category><![CDATA[AWS]]></category><category><![CDATA[SQS]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 04 Dec 2026 09:08:02 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c3843803-2010-4b90-b819-228bfbbcfd19.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon SQS is a managed message queue. One part of your app puts messages in the queue, and another part picks them up and works on them when it is ready. It stops a slow or failing part from taking the rest of the system down with it.</p>
 <h2>What it does</h2>
 <ul>
 <li>Holds messages until a consumer processes them.</li>
@@ -1810,204 +2013,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. Which scheduled job would you automate first? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS Security and Operations Recap: How IAM, CloudTrail, Config, KMS and Backup Fit Together]]></title><description><![CDATA[How to decide between Salesforce Flow and Apex for automation: what Flow handles well, when Apex is the better choice, and how to combine them.]]></description><link>https://sishodiarobin.hashnode.dev/aws-security-and-operations-recap-how-iam-cloudtrail-config-kms-and-backup-fit-together</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-security-and-operations-recap-how-iam-cloudtrail-config-kms-and-backup-fit-together</guid><category><![CDATA[AWS]]></category><category><![CDATA[cloud security]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 22 Nov 2026 15:16:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fdb0868b-38c8-47ac-9187-f11ead1b0f44.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Over the last few posts I covered the services that keep an AWS account safe and tidy. Today is a recap: what each one does, and how they fit together.</p>
-<h2>The series at a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Service</th>
-<th>What it answers</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>IAM Identity Center</strong></td>
-<td>Who can sign in, and to which accounts and roles</td>
-</tr>
-<tr>
-<td><strong>CloudWatch Alarms + SNS</strong></td>
-<td>Is something wrong right now, and who gets told</td>
-</tr>
-<tr>
-<td><strong>CloudTrail</strong></td>
-<td>Who did what, and when</td>
-</tr>
-<tr>
-<td><strong>AWS Config</strong></td>
-<td>What does the setup look like, and does it follow the rules</td>
-</tr>
-<tr>
-<td><strong>Systems Manager</strong></td>
-<td>How do I manage and patch my instances without logging in one by one</td>
-</tr>
-<tr>
-<td><strong>Secrets Manager and Parameter Store</strong></td>
-<td>Where do passwords and settings live, outside the code</td>
-</tr>
-<tr>
-<td><strong>AWS KMS</strong></td>
-<td>Who holds the keys that protect the data</td>
-</tr>
-<tr>
-<td><strong>AWS Backup</strong></td>
-<td>Can I get the data back if it is lost</td>
-</tr>
-</tbody></table>
-<h2>How they fit together</h2>
-<ul>
-<li><strong>Access:</strong> IAM Identity Center gives people the right access, and CloudTrail records what they do.</li>
-<li><strong>Visibility:</strong> CloudWatch Alarms tell you when something looks wrong, and SNS sends the message.</li>
-<li><strong>Rules:</strong> AWS Config checks resources against rules, so drift gets noticed.</li>
-<li><strong>Operations:</strong> Systems Manager lets you run commands and patch at scale.</li>
-<li><strong>Secrets and keys:</strong> Secrets Manager and Parameter Store keep values out of the code, and KMS protects them.</li>
-<li><strong>Recovery:</strong> AWS Backup keeps recovery points, which can be encrypted with KMS.</li>
-</ul>
-<h2>Quick questions to ask yourself</h2>
-<ol>
-<li>Who can access this account, and is it least privilege?</li>
-<li>If something changes, will I see it in CloudTrail?</li>
-<li>Will an alarm tell me before a user does?</li>
-<li>Are my secrets out of the code, and is the key policy tight?</li>
-<li>Have I tested a restore?</li>
-</ol>
-<h2>Hands-on: a simple self-check in your own account</h2>
-<ol>
-<li>In <strong>CloudTrail</strong>, confirm a trail or event history shows recent activity.</li>
-<li>In <strong>AWS Config</strong>, check whether recording is on and look at one rule.</li>
-<li>In <strong>CloudWatch</strong>, list your alarms and see who gets the SNS message.</li>
-<li>In <strong>Secrets Manager</strong> or <strong>Parameter Store</strong>, make sure no secret sits in plain text in your code.</li>
-<li>In <strong>KMS</strong>, read one key policy.</li>
-<li>In <strong>AWS Backup</strong>, check that a plan exists and that its resources are assigned.</li>
-<li>Write down one gap and fix it this week.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Turning services on once and never looking at them again.</li>
-<li>Alarms that send to an inbox nobody reads.</li>
-<li>Secrets in code or in plain environment values.</li>
-<li>Backups that were never restored.</li>
-<li>Leaving practice resources behind and paying for them.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>These services work as a set: access, visibility, rules, operations, secrets and recovery.</li>
-<li>Least privilege and logging come first.</li>
-<li>Keep secrets and keys out of the code.</li>
-<li>Test your alarms and your restores.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Recap: Rapid-Fire Interview Q&A from Screen Flows to Subflows]]></title><description><![CDATA[Eight posts into the Flow series, it is time to pull it together. Here is a rapid-fire recap you can use to revise before an Admin II interview. Add a…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-recap-rapid-fire-interview-q-a-from-screen-flows-to-subflows</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-recap-rapid-fire-interview-q-a-from-screen-flows-to-subflows</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 22 Nov 2026 15:05:24 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/339c800e-6cf8-472c-8826-33c5077fafd4.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Eight posts into the Flow series, it is time to pull it together. Here is a rapid-fire recap you can use to revise before an Admin II interview.</em></p>
-<hr />
-<h2>The Flow Series at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>The one thing to remember</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Screen Flow launch</strong></td>
-<td>A Screen Flow needs a way to start: a button, a Lightning page or a utility bar</td>
-</tr>
-<tr>
-<td><strong>Fault paths</strong></td>
-<td>Add them to elements that save or delete, and show <code>{!$Flow.FaultMessage}</code></td>
-</tr>
-<tr>
-<td><strong>Decisions and Loops</strong></td>
-<td>Decisions pick a path. Loops go through a collection one record at a time</td>
-</tr>
-<tr>
-<td><strong>Flow resources</strong></td>
-<td>Variables, collections, formulas and constants hold your data</td>
-</tr>
-<tr>
-<td><strong>Get Records</strong></td>
-<td>Query once, store the result, and check it is not empty</td>
-</tr>
-<tr>
-<td><strong>Create and Update Records</strong></td>
-<td>Use a collection and save once, never inside a loop</td>
-</tr>
-<tr>
-<td><strong>Delete and Roll Back</strong></td>
-<td>Test conditions before deleting, and roll back failed multi-step saves</td>
-</tr>
-<tr>
-<td><strong>Subflows</strong></td>
-<td>Build once, call from many flows, and activate it first</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Rapid-Fire Q&amp;A</h2>
-<h3>1. A flow fails halfway. What do you do?</h3>
-<p>Add a <strong>fault path</strong> to the element that can fail, show the message, and use <strong>Roll Back Records</strong> if earlier saves should not stay.</p>
-<blockquote>
-<p><strong>Tip:</strong> Fault paths on every save and delete.</p>
-</blockquote>
-<h3>2. Where do you keep a list of records?</h3>
-<p>In a <strong>collection variable</strong>. Build it with an <strong>Assignment</strong> inside the loop.</p>
-<blockquote>
-<p><strong>Tip:</strong> Collect first, save after.</p>
-</blockquote>
-<h3>3. How do you avoid hitting limits?</h3>
-<p>Never put <strong>Get Records</strong>, <strong>Create</strong>, <strong>Update</strong> or <strong>Delete</strong> inside a loop. Use one element after the loop.</p>
-<blockquote>
-<p><strong>Tip:</strong> One query, one save.</p>
-</blockquote>
-<h3>4. How do you reuse logic?</h3>
-<p>Put it in an <strong>Autolaunched Flow</strong> and call it with a <strong>Subflow</strong> element. Use <strong>Available for input</strong> and <strong>Available for output</strong> for values.</p>
-<blockquote>
-<p><strong>Tip:</strong> Name subflows clearly.</p>
-</blockquote>
-<h3>5. How do you know a Get Records found nothing?</h3>
-<p>Add a <strong>Decision</strong> after it and check whether the record variable or collection <strong>is empty</strong>.</p>
-<blockquote>
-<p><strong>Tip:</strong> Plan the empty case.</p>
-</blockquote>
-<h3>6. How do you test a flow?</h3>
-<p>Use <strong>Debug</strong> in Flow Builder. Test the happy path, the empty case and a forced failure.</p>
-<blockquote>
-<p><strong>Tip:</strong> Test the fault path too.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A Screen Flow updates an Opportunity and creates a Task. How do you make it safe and tidy?"</strong></p>
-<ol>
-<li>Keep the Create and Update together, with no screen between them</li>
-<li>Add a <strong>fault path</strong> to the Update</li>
-<li>Add <strong>Roll Back Records</strong> on the fault path</li>
-<li>Move repeated Task logic into a <strong>subflow</strong></li>
-<li>Show the fault message to the user</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Open your Screen Flow from this series.</li>
-<li>Check that every Create, Update and Delete element has a <strong>fault path</strong>.</li>
-<li>Check that no <strong>Get Records</strong> or save element sits inside a loop.</li>
-<li>Move any repeated elements into a <strong>subflow</strong> and activate it.</li>
-<li>Run <strong>Debug</strong> with an empty result and with a forced failure.</li>
-<li>Write down one thing you would explain differently in an interview.</li>
-</ol>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Start a Screen Flow</strong> = button, page or utility bar</li>
-<li><strong>Errors</strong> = fault paths plus Roll Back Records</li>
-<li><strong>Lists</strong> = collections, saved once</li>
-<li><strong>Reuse</strong> = subflows</li>
-<li><strong>Empty result</strong> = check with a Decision</li>
-<li><strong>Test</strong> = Debug, including failures</li>
-</ul>
-<h2>Key Takeaways</h2>
-<ul>
-<li>Plan for errors and empty results in every flow.</li>
-<li>Never query or save inside a loop.</li>
-<li>Reuse logic with subflows.</li>
-<li>Test the failure paths, not only the happy path.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series. Tell me what you would like to see.</p>
-<p><em>Part of #120DaysOfSalesforce. Which Flow topic do you find hardest? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
