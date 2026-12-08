@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 105
+Total posts in this repo: 107
 
-## 📚 Salesforce (52 in this repo)
+## 📚 Salesforce (53 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 53 | 2026-12-08 | [Salesforce Flow Collection Filter and Sort: Shape a List Without a Loop, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/53-2026-12-08-salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a.md) |
 | 52 | 2026-12-05 | [Salesforce Flow and Apex Actions: Call Code from a Flow When Flow Is Not Enough, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-and-apex-actions-call-code-from-a-flow-when-flow-is-not-enough-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/52-2026-12-05-salesforce-flow-and-apex-actions-call-code-from-a-flow-when-flow-is-not-enough-with-admin-ii-interview-q-a.md) |
 | 51 | 2026-12-04 | [Salesforce Flow Notifications: Custom Notifications and Email Alerts from a Flow, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-notifications-custom-notifications-and-email-alerts-from-a-flow-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/51-2026-12-04-salesforce-flow-notifications-custom-notifications-and-email-alerts-from-a-flow-with-admin-ii-interview-q-a.md) |
 | 50 | 2026-12-03 | [Salesforce Flow Governor Limits: Bulkify Your Flows and Avoid Limit Errors, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/50-2026-12-03-salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a.md) |
@@ -72,10 +73,11 @@ Total posts in this repo: 105
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (52 in this repo)
+## 📚 DevOps & AWS (53 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 67 | 2026-12-08 | [AWS Lambda Basics: Functions, Triggers, Execution Roles and Timeouts](https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts) | `AWS` `aws lambda` `serverless` `Devops` | [Markdown](posts/devops/67-2026-12-08-aws-lambda-basics-functions-triggers-execution-roles-and-timeouts.md) |
 | 66 | 2026-12-05 | [Amazon EventBridge Basics: Event Buses, Rules and Targets](https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets) | `AWS` `eventbridge` `serverless` `Devops` | [Markdown](posts/devops/66-2026-12-05-amazon-eventbridge-basics-event-buses-rules-and-targets.md) |
 | 65 | 2026-12-04 | [Amazon SQS Basics: Queues, Visibility Timeout and Dead-Letter Queues](https://sishodiarobin.hashnode.dev/amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues) | `AWS` `SQS` `serverless` `Devops` | [Markdown](posts/devops/65-2026-12-04-amazon-sqs-basics-queues-visibility-timeout-and-dead-letter-queues.md) |
 | 64 | 2026-12-03 | [Amazon DynamoDB Basics: Tables, Keys, Queries and On-Demand Capacity](https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity) | `AWS` `DynamoDB` `NoSQL` `Devops` | [Markdown](posts/devops/64-2026-12-03-amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity.md) |
