@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 08 Dec 2026 10:12:13 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Lambda Basics: Functions, Triggers, Execution Roles and Timeouts]]></title><description><![CDATA[AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You…]]></description><link>https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</guid><category><![CDATA[AWS]]></category><category><![CDATA[aws lambda]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:12:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/764addc4-5fe0-414e-9546-f07121d5cea5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You pay for the time the code runs, not for idle servers.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 08 Dec 2026 10:49:56 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon API Gateway Basics: Routes, Integrations and Stages]]></title><description><![CDATA[Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</guid><category><![CDATA[AWS]]></category><category><![CDATA[API Gateway]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:49:44 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/de75388d-e4d0-48b1-ae79-6168c9e72619.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a backend such as an AWS Lambda function. You do not run or patch any API servers.</p>
+<h2>What it does</h2>
+<ul>
+<li>Creates <strong>HTTP endpoints</strong> that clients can call.</li>
+<li>Routes each request to a <strong>backend</strong>, such as Lambda or another HTTP service.</li>
+<li>Can handle <strong>authorization</strong>, throttling and request checks for you.</li>
+<li>Scales with your traffic and is fully managed.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>API</strong></td>
+<td>The set of routes and settings that make up your front door</td>
+</tr>
+<tr>
+<td><strong>Route or resource</strong></td>
+<td>A path and method, such as GET /orders</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>The backend that handles the request, such as a Lambda function</td>
+</tr>
+<tr>
+<td><strong>Stage</strong></td>
+<td>A named version of your API that is deployed, such as dev or prod</td>
+</tr>
+<tr>
+<td><strong>Authorizer</strong></td>
+<td>A way to check who is calling, such as IAM or a token check</td>
+</tr>
+<tr>
+<td><strong>Throttling</strong></td>
+<td>Limits that protect your backend from too many requests</td>
+</tr>
+<tr>
+<td><strong>API types</strong></td>
+<td>HTTP APIs and REST APIs, with different features and costs</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li><strong>HTTP APIs</strong> are simpler and cheaper, and <strong>REST APIs</strong> have more features. Pick based on what you need.</li>
+<li>A change is not live until you <strong>deploy</strong> it to a <strong>stage</strong>.</li>
+<li>Give the integration permission to call the backend, for example Lambda permission for API Gateway.</li>
+<li>Add <strong>authorization</strong> so your API is not open to everyone.</li>
+<li>Use <strong>throttling</strong> to protect the backend.</li>
+<li>Turn on <strong>access logs</strong> so you can see who called what.</li>
+<li>Check the current limits, features and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>AWS Lambda</strong> and create a function called <code>practice-function</code> that returns a short message.</li>
+<li>Open <strong>API Gateway &gt; Create API</strong> and choose <strong>HTTP API</strong>.</li>
+<li>Add an <strong>integration</strong> to your Lambda function and create the route <code>GET /hello</code>.</li>
+<li>Keep the default stage and let it <strong>auto-deploy</strong>.</li>
+<li>Copy the <strong>invoke URL</strong>, add <code>/hello</code>, and open it in your browser to see the message.</li>
+<li>Open <strong>Monitoring</strong> or the logs to see the request.</li>
+<li>Optional: change the route to require an <strong>authorizer</strong> and test again.</li>
+<li>Clean up: delete the API, the Lambda function and its log group.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Leaving an API open with no authorization.</li>
+<li>Forgetting to deploy a change to the stage.</li>
+<li>Missing the permission that lets API Gateway call Lambda.</li>
+<li>Not setting throttling, so one client can flood the backend.</li>
+<li>Forgetting to delete the practice API, function and log group.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>API Gateway is a managed front door that routes requests to a backend.</li>
+<li>Routes, integrations and stages are the three pieces to learn first.</li>
+<li>Add authorization, throttling and logs from the start.</li>
+<li>Delete the practice resources when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Before-Save vs After-Save: Pick the Right Trigger for a Record-Triggered Flow, with Admin II Interview Q&A]]></title><description><![CDATA[Record-triggered flows can run before a record is saved or after. The choice changes speed, what you can do, and how many limits you use. Admin II…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-before-save-vs-after-save-pick-the-right-trigger-for-a-record-triggered-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-before-save-vs-after-save-pick-the-right-trigger-for-a-record-triggered-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:47:04 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/7102a8c5-a6ee-4862-8ec8-225df3a5dcf2.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Record-triggered flows can run before a record is saved or after. The choice changes speed, what you can do, and how many limits you use. Admin II interviews ask which one to pick, and why.</em></p>
+<hr />
+<h2>Before-Save and After-Save at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Before-save flow</strong></td>
+<td>Runs before the record is written to the database</td>
+<td>Fast, can update the triggering record without extra DML</td>
+</tr>
+<tr>
+<td><strong>After-save flow</strong></td>
+<td>Runs after the record is saved</td>
+<td>Can create or update related records and call actions</td>
+</tr>
+<tr>
+<td><strong>Entry conditions</strong></td>
+<td>Rules that decide if the flow runs at all</td>
+<td>Keep them tight to avoid needless runs</td>
+</tr>
+<tr>
+<td><strong>Run when</strong></td>
+<td>Created, updated, or created or updated</td>
+<td>Pick the one you need</td>
+</tr>
+<tr>
+<td><strong>Only when changed</strong></td>
+<td>Runs only if a field value actually changes</td>
+<td>Helps prevent repeated runs</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What is the difference between before-save and after-save flows?</h3>
+<p>A <strong>before-save</strong> flow runs before the record is saved, so it can change fields on the same record very quickly. An <strong>after-save</strong> flow runs once the record exists, so it can create or update other records, send emails and call actions.</p>
+<blockquote>
+<p><strong>Tip:</strong> Same record means before, other records means after.</p>
+</blockquote>
+<h3>2. Why are before-save flows faster?</h3>
+<p>They update the triggering record <strong>without a separate update</strong>, so there is no extra DML for that change. That is why Salesforce recommends them for simple field updates on the same record.</p>
+<blockquote>
+<p><strong>Tip:</strong> No extra update, less load.</p>
+</blockquote>
+<h3>3. When must you use an after-save flow?</h3>
+<p>When you need to <strong>create or update related records</strong>, send notifications, call Apex or subflows that need the record Id, or use the record after it has been committed.</p>
+<blockquote>
+<p><strong>Tip:</strong> Need the Id? After-save.</p>
+</blockquote>
+<h3>4. What are entry conditions?</h3>
+<p>They are the criteria a record must meet for the flow to start. Use them to run the flow only when it is <strong>really needed</strong>, such as when a Status field changes to a certain value.</p>
+<blockquote>
+<p><strong>Tip:</strong> Tight conditions, fewer runs.</p>
+</blockquote>
+<h3>5. How do you stop a flow from running again and again?</h3>
+<p>Use <strong>Only when a record is updated to meet the condition requirements</strong>, or compare the new value with the <strong>prior value</strong>, and avoid updating the same record in a way that triggers the flow again.</p>
+<blockquote>
+<p><strong>Tip:</strong> Change once, run once.</p>
+</blockquote>
+<h3>6. How do you decide in an interview answer?</h3>
+<p>Say: "If I only change fields on the same record, I use <strong>before-save</strong>. If I touch other records or need actions, I use <strong>after-save</strong>." Then mention entry conditions and testing in a sandbox.</p>
+<blockquote>
+<p><strong>Tip:</strong> Same record, before. Anything else, after.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"When an Opportunity moves to Closed Won, set a Close Note on the same record and create a follow-up Task. How do you build it?"</strong></p>
+<ol>
+<li>Build a <strong>before-save</strong> record-triggered flow on Opportunity with the entry condition Stage equals Closed Won, run when the Stage <strong>changes</strong> to that value</li>
+<li>Use an <strong>Assignment</strong> to set the Close Note field on the same record</li>
+<li>Build an <strong>after-save</strong> flow on the same object and condition to <strong>create the Task</strong></li>
+<li>Add a <strong>fault path</strong> to the after-save flow</li>
+<li>Test in a sandbox with a single record and with a bulk load</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>In a Developer Edition or sandbox org, add a text field called <code>Practice Note</code> on Account.</li>
+<li>Create a <strong>record-triggered flow</strong> on Account and choose <strong>Fast Field Updates</strong> (before-save).</li>
+<li>Set the entry condition to <strong>Rating equals Hot</strong>, and run when a record is created or updated.</li>
+<li>Add an <strong>Assignment</strong> that sets <code>Practice Note</code> to a short message.</li>
+<li>Save and activate, then edit an Account and set Rating to Hot.</li>
+<li>Check that <code>Practice Note</code> is filled in after saving.</li>
+<li>Optional: create an <strong>after-save</strong> flow that creates a Task for the Account.</li>
+<li>Clean up: deactivate and delete the flows and the practice field.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Using an after-save flow for a simple same-record update.</li>
+<li>Trying to create related records in a before-save flow.</li>
+<li>Skipping entry conditions, so the flow runs on every save.</li>
+<li>Updating the triggering record in an after-save flow without a guard, which can cause repeat runs.</li>
+<li>Not testing with bulk data.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Before-save</strong> = same record, fast</li>
+<li><strong>After-save</strong> = other records and actions</li>
+<li><strong>Entry conditions</strong> = decide if it runs</li>
+<li><strong>Only when changed</strong> = avoid repeat runs</li>
+<li><strong>Need the Id</strong> = after-save</li>
+<li><strong>Test in bulk</strong> = always</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Same-record field updates belong in before-save flows.</li>
+<li>Related records, emails and actions belong in after-save flows.</li>
+<li>Tight entry conditions save limits and avoid loops.</li>
+<li>Test with one record and with bulk data in a sandbox.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. Which do you reach for first, before-save or after-save? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS Lambda Basics: Functions, Triggers, Execution Roles and Timeouts]]></title><description><![CDATA[AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You…]]></description><link>https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</guid><category><![CDATA[AWS]]></category><category><![CDATA[aws lambda]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:12:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/764addc4-5fe0-414e-9546-f07121d5cea5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You pay for the time the code runs, not for idle servers.</p>
 <h2>What it does</h2>
 <ul>
 <li>Runs a <strong>function</strong> in response to an event, such as a file upload or a message.</li>
@@ -1831,196 +2034,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. What was your trickiest order of execution bug? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon S3 Bucket Policies and Block Public Access: Keep Your Buckets Private]]></title><description><![CDATA[An S3 bucket should never be public by accident. Two features control who can reach your data: Block Public Access and bucket policies. Together they keep…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-s3-bucket-policies-and-block-public-access-keep-your-buckets-private</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-s3-bucket-policies-and-block-public-access-keep-your-buckets-private</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon S3]]></category><category><![CDATA[cloud security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 25 Nov 2026 09:19:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fd45dc0b-3712-48a1-b689-f6df18bedcc6.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>An S3 bucket should never be public by accident. Two features control who can reach your data: <strong>Block Public Access</strong> and <strong>bucket policies</strong>. Together they keep a bucket private and say exactly who else may use it.</p>
-<h2>What they do</h2>
-<ul>
-<li><strong>Block Public Access</strong> is a safety switch that stops buckets and objects from becoming public, even if a policy or ACL tries to allow it.</li>
-<li>A <strong>bucket policy</strong> is a JSON resource policy that says which principals can do which actions on the bucket.</li>
-<li>You can set Block Public Access on the <strong>account</strong> and on each <strong>bucket</strong>.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Block Public Access</strong></td>
-<td>Four settings that block public ACLs and public policies</td>
-</tr>
-<tr>
-<td><strong>Bucket policy</strong></td>
-<td>JSON policy attached to the bucket</td>
-</tr>
-<tr>
-<td><strong>Principal</strong></td>
-<td>Who the policy applies to, such as an account, role or service</td>
-</tr>
-<tr>
-<td><strong>Action</strong></td>
-<td>What they may do, such as <code>s3:GetObject</code></td>
-</tr>
-<tr>
-<td><strong>Resource</strong></td>
-<td>The bucket or objects the rule covers</td>
-</tr>
-<tr>
-<td><strong>Condition</strong></td>
-<td>Extra limits, such as requiring HTTPS</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li><strong>Block all public access</strong> is on by default for new buckets. Leave it on unless you really need a public site.</li>
-<li>An <strong>explicit Deny</strong> always beats an Allow.</li>
-<li>Use <code>aws:SecureTransport</code> in a condition to <strong>deny HTTP</strong> requests.</li>
-<li>The bucket ARN covers the bucket, and <code>bucket/*</code> covers the objects inside it.</li>
-<li>For public websites, put <strong>CloudFront</strong> in front and keep the bucket private.</li>
-<li><strong>IAM Access Analyzer for S3</strong> can show buckets that are shared outside your account.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>S3</strong> and create a bucket such as <code>demo-policy-&lt;your-name&gt;</code>.</li>
-<li>Keep <strong>Block all public access</strong> turned on.</li>
-<li>Open the bucket's <strong>Permissions</strong> tab and look at the Block Public Access settings.</li>
-<li>Choose <strong>Bucket policy</strong> and add a statement that <strong>denies</strong> requests that do not use HTTPS, using the condition <code>aws:SecureTransport = false</code>.</li>
-<li>Save the policy.</li>
-<li>Try to add a policy that allows <code>Principal: "*"</code> and read the error, because Block Public Access stops it.</li>
-<li>Open <strong>Access Analyzer for S3</strong> and check that nothing is public.</li>
-<li>Clean up: delete the policy and the bucket.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Turning off Block Public Access to fix an unrelated error.</li>
-<li>Using <code>Principal: "*"</code> with an Allow and forgetting what it exposes.</li>
-<li>Mixing up the bucket ARN and the object ARN (<code>bucket/*</code>).</li>
-<li>Making a bucket public to host a website instead of using CloudFront.</li>
-<li>Forgetting the explicit Deny always wins when debugging access.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Keep Block Public Access on for accounts and buckets.</li>
-<li>Use a bucket policy to say exactly who can do what.</li>
-<li>Deny HTTP with <code>aws:SecureTransport</code>.</li>
-<li>Check shared buckets with Access Analyzer.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Scheduled Paths: Run Part of a Flow Later, with Admin II Interview Q&A]]></title><description><![CDATA[Sometimes a flow should not finish everything on the spot. It may need to act later, after a delay or when a condition is met. Scheduled Paths and the Wait…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-scheduled-paths-run-part-of-a-flow-later-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-scheduled-paths-run-part-of-a-flow-later-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 25 Nov 2026 09:16:42 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f17b28c2-e55c-4d99-a952-8293c14936ce.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Sometimes a flow should not finish everything on the spot. It may need to act later, after a delay or when a condition is met. Scheduled Paths and the Wait element do that, and Admin II interviews ask about both.</em></p>
-<hr />
-<h2>Scheduled Paths and Wait at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Scheduled Path</strong></td>
-<td>Runs part of a record-triggered flow at a set time after the trigger</td>
-<td>Offset from the record or a date field</td>
-</tr>
-<tr>
-<td><strong>Run Immediately path</strong></td>
-<td>The normal path that runs right away</td>
-<td>Always there, the scheduled paths are extra</td>
-</tr>
-<tr>
-<td><strong>Wait element</strong></td>
-<td>Pauses a flow until a time or event</td>
-<td>Resumes later as a new transaction</td>
-</tr>
-<tr>
-<td><strong>Paused interview</strong></td>
-<td>The saved state of a waiting flow</td>
-<td>Find it in Paused and Failed Flow Interviews</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is a Scheduled Path?</h3>
-<p>An extra path on a <strong>record-triggered flow</strong> that runs later, for example <strong>3 days after</strong> the record is created, or <strong>1 day before</strong> a date field.</p>
-<blockquote>
-<p><strong>Tip:</strong> The record-triggered flow still starts on a save. Only the path runs later.</p>
-</blockquote>
-<h3>2. When do you use it?</h3>
-<p>For follow-ups that depend on time after a change, such as a reminder Task 3 days after a Case is opened, without building a separate Scheduled Flow.</p>
-<blockquote>
-<p><strong>Tip:</strong> Use Scheduled Flow for a batch on a clock. Use a Scheduled Path for time after a record event.</p>
-</blockquote>
-<h3>3. What happens if the record changes before the path runs?</h3>
-<p>The path runs with the <strong>latest</strong> record values. If the record no longer meets the entry conditions, the scheduled path is <strong>cancelled</strong>.</p>
-<blockquote>
-<p><strong>Tip:</strong> Check the entry conditions, they decide if the path still runs.</p>
-</blockquote>
-<h3>4. What does the Wait element do?</h3>
-<p>It <strong>pauses</strong> the flow until a set time passes or an event happens. The paused interview is saved and <strong>resumes</strong> later.</p>
-<blockquote>
-<p><strong>Tip:</strong> Treat the resume as a new transaction.</p>
-</blockquote>
-<h3>5. Who does a scheduled path run as?</h3>
-<p>Like other automation that runs later, it runs as the <strong>Automated Process</strong> user, so set owners explicitly.</p>
-<blockquote>
-<p><strong>Tip:</strong> Never rely on the running user for ownership.</p>
-</blockquote>
-<h3>6. How do you check a waiting or failed flow?</h3>
-<p>Open <strong>Paused and Failed Flow Interviews</strong> in Setup. You can see waiting interviews and resume or delete them.</p>
-<blockquote>
-<p><strong>Tip:</strong> Check it when a scheduled follow-up did not happen.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"When a Case is opened, create a reminder Task if the Case is still open 3 days later. How do you build it?"</strong></p>
-<ol>
-<li>Create a <strong>record-triggered flow</strong> on Case when a record is <strong>created</strong></li>
-<li>Add a <strong>Scheduled Path</strong> set to <strong>3 days after</strong> the trigger</li>
-<li>In the path, add a <strong>Decision</strong> that checks <strong>Status is not Closed</strong></li>
-<li>Add <strong>Create Records</strong> for the Task, with the owner set</li>
-<li>Add a <strong>fault path</strong> and test in a sandbox</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and pick <strong>Record-Triggered Flow</strong>.</li>
-<li>Choose <strong>Case</strong> and trigger on <strong>A record is created</strong>.</li>
-<li>Under the Start element, choose <strong>Add Scheduled Paths</strong>.</li>
-<li>Name it <code>Check After 3 Days</code> and set it to <strong>3 Days After</strong> the Case is created. For a quick test use a few minutes if your org allows it.</li>
-<li>In the scheduled path, add a <strong>Decision</strong> that checks Status is not <strong>Closed</strong>.</li>
-<li>Add <strong>Create Records</strong> for a Task with Subject = <code>Follow up on open Case</code> and WhatId = <code>{!$Record.Id}</code>.</li>
-<li>Add a fault path, then <strong>Save</strong> and <strong>Activate</strong>.</li>
-<li>Create a test Case, then check <strong>Paused and Failed Flow Interviews</strong> to see the waiting path.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Expecting the scheduled path to run right away.</li>
-<li>Forgetting the entry conditions, so the path is cancelled.</li>
-<li>Not checking the record status again inside the path.</li>
-<li>Forgetting that scheduled paths run as the <strong>Automated Process</strong> user.</li>
-<li>Leaving test flows active after the demo.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Scheduled Path</strong> = runs later after the trigger</li>
-<li><strong>Immediate path</strong> = runs right away</li>
-<li><strong>Wait</strong> = pause until a time or event</li>
-<li><strong>Entry conditions</strong> = can cancel a path</li>
-<li><strong>Runs as</strong> = Automated Process</li>
-<li><strong>Check</strong> = Paused and Failed Flow Interviews</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Use a Scheduled Path for follow-ups that happen after a record event.</li>
-<li>The path uses the latest data, and entry conditions can cancel it.</li>
-<li>Check the record again before you act.</li>
-<li>Set owners yourself and test in a sandbox.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. Where would you use a scheduled path? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
