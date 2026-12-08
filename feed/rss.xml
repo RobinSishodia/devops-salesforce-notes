@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 08 Dec 2026 10:49:56 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon API Gateway Basics: Routes, Integrations and Stages]]></title><description><![CDATA[Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</guid><category><![CDATA[AWS]]></category><category><![CDATA[API Gateway]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:49:44 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/de75388d-e4d0-48b1-ae79-6168c9e72619.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a backend such as an AWS Lambda function. You do not run or patch any API servers.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 08 Dec 2026 11:38:39 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Step Functions Basics: States, Retries and Error Handling]]></title><description><![CDATA[AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and…]]></description><link>https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</guid><category><![CDATA[AWS]]></category><category><![CDATA[step functions]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 11:38:26 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/db5f4018-6761-4427-80e6-38396f8d582e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and errors, and shows you where each run is. It replaces long chains of code that call each other by hand.</p>
+<h2>What it does</h2>
+<ul>
+<li>Runs a <strong>workflow</strong> made of steps called <strong>states</strong>.</li>
+<li>Passes data from one state to the next.</li>
+<li>Handles <strong>retries, errors and waiting</strong> for you.</li>
+<li>Shows a visual history of every run, which makes debugging easier.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>State machine</strong></td>
+<td>The workflow definition, written in Amazon States Language</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>One step in the workflow, such as a task, a choice or a wait</td>
+</tr>
+<tr>
+<td><strong>Task state</strong></td>
+<td>A step that does work, such as calling a Lambda function</td>
+</tr>
+<tr>
+<td><strong>Choice state</strong></td>
+<td>A step that branches based on the data</td>
+</tr>
+<tr>
+<td><strong>Retry and Catch</strong></td>
+<td>Rules for trying again or handling an error</td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>One run of a state machine</td>
+</tr>
+<tr>
+<td><strong>Standard and Express</strong></td>
+<td>Two workflow types for long-running or high-volume work</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Step Functions suits workflows with <strong>several steps</strong> and decisions, not a single function call.</li>
+<li>Use <strong>Retry</strong> for temporary errors and <strong>Catch</strong> to send failures to a clean-up step.</li>
+<li>The <strong>execution role</strong> decides what the workflow can call, so keep it least privilege.</li>
+<li>Pick <strong>Standard</strong> for long, auditable workflows, and <strong>Express</strong> for short, high-volume ones.</li>
+<li>Keep each state small and focused.</li>
+<li>The console shows each execution as a <strong>graph</strong>, so you can see where it failed.</li>
+<li>Check the current limits, features and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>AWS Step Functions &gt; Create state machine</strong> and choose <strong>Design your workflow visually</strong>.</li>
+<li>Choose a <strong>Standard</strong> type and start from the blank canvas.</li>
+<li>Add a <strong>Pass</strong> state called <code>Start</code>, a <strong>Wait</strong> state of a few seconds, and a <strong>Pass</strong> state called <code>Finish</code>.</li>
+<li>Connect them in that order and keep the default execution role.</li>
+<li>Name it <code>practice-workflow</code>, create it, and choose <strong>Start execution</strong>.</li>
+<li>Watch the <strong>graph view</strong> as each state turns green, and open the state details.</li>
+<li>Optional: add a <strong>Choice</strong> state with two branches and run it with different input.</li>
+<li>Clean up: delete the state machine and the role it created.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using Step Functions for a task that one function can do.</li>
+<li>Not adding Retry and Catch, so one failure ends the whole run.</li>
+<li>Giving the execution role broad permissions.</li>
+<li>Putting large amounts of data in every state instead of passing a reference.</li>
+<li>Forgetting to delete the practice state machine and its role.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Step Functions runs multi-step workflows with built-in retries and error handling.</li>
+<li>States, tasks and choices are the pieces to learn first.</li>
+<li>Use a least-privilege role and add Retry and Catch.</li>
+<li>Delete the practice resources when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Versions and Deployment: Change a Live Flow Safely, with Admin II Interview Q&A]]></title><description><![CDATA[A flow is not finished when you click Save. It has versions, an active state and a path to production. Admin II interviews ask how you change a live flow…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-versions-and-deployment-change-a-live-flow-safely-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-versions-and-deployment-change-a-live-flow-safely-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 11:34:54 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/4cc808b3-cbef-4d53-ac9f-5c2038d29f47.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A flow is not finished when you click Save. It has versions, an active state and a path to production. Admin II interviews ask how you change a live flow safely and how you move it between orgs.</em></p>
+<hr />
+<h2>Flow Versions and Deployment at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Version</strong></td>
+<td>A saved copy of a flow at one point in time</td>
+<td>Only one version is active</td>
+</tr>
+<tr>
+<td><strong>Save As New Version</strong></td>
+<td>Keeps the old version and adds a new one</td>
+<td>Safe way to change a live flow</td>
+</tr>
+<tr>
+<td><strong>Activate and deactivate</strong></td>
+<td>Turns a version on or off</td>
+<td>Activating a new version replaces the old one</td>
+</tr>
+<tr>
+<td><strong>Sandbox testing</strong></td>
+<td>Try changes away from production</td>
+<td>Do it before you deploy</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>Move a flow with change sets or metadata tools</td>
+<td>Deploy the active version</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What is a flow version?</h3>
+<p>Each time you save changes as a new version, Salesforce keeps the earlier one. <strong>Only one version can be active</strong> at a time, and the others stay as saved history.</p>
+<blockquote>
+<p><strong>Tip:</strong> Many versions, one active.</p>
+</blockquote>
+<h3>2. How do you change a live flow safely?</h3>
+<p>Open the active flow and choose <strong>Save As New Version</strong>, make and test the change, then <strong>activate</strong> the new version. The old version stays available if you need to go back.</p>
+<blockquote>
+<p><strong>Tip:</strong> Never edit what is running without a copy.</p>
+</blockquote>
+<h3>3. How do you roll back a bad change?</h3>
+<p>Open the <strong>earlier version</strong> and <strong>activate</strong> it. That replaces the problem version straight away, and you can then fix the new one calmly.</p>
+<blockquote>
+<p><strong>Tip:</strong> Rolling back is one activation away.</p>
+</blockquote>
+<h3>4. What is the difference between Save and Save As?</h3>
+<p><strong>Save</strong> updates the current version, which is fine for a draft. <strong>Save As New Version</strong> creates another version, and <strong>Save As New Flow</strong> creates a separate flow with its own name.</p>
+<blockquote>
+<p><strong>Tip:</strong> New version for changes, new flow for a copy.</p>
+</blockquote>
+<h3>5. How do you move a flow to production?</h3>
+<p>Build and test in a <strong>sandbox</strong>, then deploy with a <strong>change set</strong> or a metadata tool. Check the current documentation for how the active status of a deployed flow is handled, and test in production after release.</p>
+<blockquote>
+<p><strong>Tip:</strong> Sandbox first, then deploy, then check.</p>
+</blockquote>
+<h3>6. What do you do about old versions?</h3>
+<p>Keep a few recent ones for rollback, and <strong>delete</strong> old inactive versions you no longer need. Add a clear <strong>description</strong> to each version so others know what changed.</p>
+<blockquote>
+<p><strong>Tip:</strong> Write what changed on every version.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A live flow has a bug that sends the wrong email. How do you fix it with the least risk?"</strong></p>
+<ol>
+<li><strong>Deactivate</strong> or <strong>roll back</strong> by activating the last good version, if the bug is causing harm</li>
+<li>Open the flow in a <strong>sandbox</strong> and reproduce the problem</li>
+<li>Use <strong>Save As New Version</strong>, fix the email logic and add a description</li>
+<li>Test with sample records, then <strong>deploy</strong> with a change set</li>
+<li><strong>Activate</strong> the new version in production and check a real record</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>In a Developer Edition or sandbox org, create a simple <strong>screen flow</strong> with one screen and save it as <code>Practice Versions</code>.</li>
+<li>Activate the flow and run it once.</li>
+<li>Open the flow, change the screen text, and choose <strong>Save As New Version</strong>.</li>
+<li>Add a <strong>description</strong> to the new version, then activate it.</li>
+<li>Go to <strong>Setup &gt; Flows</strong>, open the flow, and look at the <strong>version list</strong>.</li>
+<li>Activate the older version again to practice a rollback.</li>
+<li>Optional: add the flow to an <strong>outbound change set</strong> to see how deployment works.</li>
+<li>Clean up: deactivate and delete the flow and all of its versions.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Editing the active version in a hurry without a new version.</li>
+<li>Leaving no description, so nobody knows what changed.</li>
+<li>Deploying without testing in a sandbox first.</li>
+<li>Keeping dozens of old versions that nobody needs.</li>
+<li>Forgetting to activate the new version after deployment.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Version</strong> = a saved copy</li>
+<li><strong>Active</strong> = only one at a time</li>
+<li><strong>Save As New Version</strong> = safe change</li>
+<li><strong>Rollback</strong> = activate the older version</li>
+<li><strong>Sandbox first</strong> = then deploy</li>
+<li><strong>Description</strong> = say what changed</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>A flow can have many versions but only one is active.</li>
+<li>Change a live flow with Save As New Version, and roll back by activating an old one.</li>
+<li>Test in a sandbox, then deploy and check in production.</li>
+<li>Describe each version and clean up the ones you do not need.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. How do you roll out changes to a live flow? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon API Gateway Basics: Routes, Integrations and Stages]]></title><description><![CDATA[Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</guid><category><![CDATA[AWS]]></category><category><![CDATA[API Gateway]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:49:44 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/de75388d-e4d0-48b1-ae79-6168c9e72619.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a backend such as an AWS Lambda function. You do not run or patch any API servers.</p>
 <h2>What it does</h2>
 <ul>
 <li>Creates <strong>HTTP endpoints</strong> that clients can call.</li>
@@ -1826,212 +2029,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. Where would you use a platform event? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon Route 53 Basics: DNS Records, Alias Records and Routing Policies]]></title><description><![CDATA[Amazon Route 53 is the AWS DNS service. It turns names like app.example.com into IP addresses or AWS resources, and it can also send users to different…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-route-53-basics-dns-records-alias-records-and-routing-policies</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-route-53-basics-dns-records-alias-records-and-routing-policies</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon Route 53]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 27 Nov 2026 03:26:24 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ed564bbe-b6e8-48d9-b3ee-6f7e7f235cc5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Route 53 is the AWS DNS service. It turns names like <code>app.example.com</code> into IP addresses or AWS resources, and it can also send users to different places by rule. It is a global service and sits in front of many of the services in this series.</p>
-<h2>What it does</h2>
-<ul>
-<li><strong>Registers domains</strong> and hosts <strong>DNS zones</strong> for them.</li>
-<li>Answers DNS queries with the <strong>records</strong> you create.</li>
-<li>Can <strong>check the health</strong> of endpoints and stop sending traffic to unhealthy ones.</li>
-<li>Supports <strong>routing policies</strong> such as simple, weighted, latency-based and failover.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Hosted zone</strong></td>
-<td>The container for a domain's DNS records</td>
-</tr>
-<tr>
-<td><strong>Record</strong></td>
-<td>One DNS entry, such as A, AAAA, CNAME or MX</td>
-</tr>
-<tr>
-<td><strong>Alias record</strong></td>
-<td>A Route 53 record that points to an AWS resource, with no extra charge for queries</td>
-</tr>
-<tr>
-<td><strong>TTL</strong></td>
-<td>How long resolvers cache an answer</td>
-</tr>
-<tr>
-<td><strong>Routing policy</strong></td>
-<td>The rule that decides which answer is returned</td>
-</tr>
-<tr>
-<td><strong>Health check</strong></td>
-<td>A probe that marks an endpoint healthy or unhealthy</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Use an <strong>alias record</strong> for the root of a domain, such as <code>example.com</code>, because a CNAME is not allowed there.</li>
-<li>A <strong>low TTL</strong> makes changes spread faster, but causes more queries.</li>
-<li><strong>Simple</strong> routing returns one value or a set of values.</li>
-<li><strong>Weighted</strong> routing splits traffic, which helps with canary releases.</li>
-<li><strong>Failover</strong> routing sends traffic to a backup when the primary health check fails.</li>
-<li><strong>Latency-based</strong> routing picks the Region with the lowest latency for the user.</li>
-<li>A <strong>private hosted zone</strong> answers names only inside your VPCs.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>Route 53</strong> and choose <strong>Hosted zones</strong>. Use a domain you own, or create a <strong>private hosted zone</strong> for a practice name such as <code>demo.internal</code> linked to a VPC.</li>
-<li>Choose <strong>Create record</strong>.</li>
-<li>Create an <strong>A record</strong> named <code>app</code> with a test IP address and a TTL of <strong>60 seconds</strong>.</li>
-<li>Open the record and test it with the <strong>Test record</strong> button, or query it with <code>dig</code> or <code>nslookup</code>.</li>
-<li>Create a second record with a <strong>weighted</strong> policy and a different weight to see how answers are split.</li>
-<li>Change the value and watch the answer update after the TTL.</li>
-<li>Clean up: delete the records and the practice hosted zone, because hosted zones have a monthly charge.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Using a CNAME at the root of a domain instead of an alias record.</li>
-<li>Leaving a very high TTL and waiting hours for a change.</li>
-<li>Forgetting that a hosted zone has a monthly cost.</li>
-<li>Creating records in a public zone when the name should stay private.</li>
-<li>Setting up failover without a health check.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Route 53 turns names into answers and can route by policy.</li>
-<li>Use alias records for AWS resources and the domain root.</li>
-<li>Pick the TTL to match how often you change records.</li>
-<li>Add health checks to failover routing and clean up practice zones.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Order of Execution: Where Flows Run When a Record Is Saved, with Admin II Interview Q&A]]></title><description><![CDATA["What runs first when a record is saved?" is a classic Admin II question. Knowing where flows, validation rules and triggers sit in the order of execution…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-order-of-execution-where-flows-run-when-a-record-is-saved-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-order-of-execution-where-flows-run-when-a-record-is-saved-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 27 Nov 2026 03:24:10 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/e0fd7067-c627-4620-85f9-fce8701fa5ed.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>"What runs first when a record is saved?" is a classic Admin II question. Knowing where flows, validation rules and triggers sit in the order of execution helps you debug automation that behaves in surprising ways.</em></p>
-<hr />
-<h2>Order of Execution at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>What runs</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>1</strong></td>
-<td><strong>Before-save</strong> record-triggered flows</td>
-<td>Fast field updates on the same record</td>
-</tr>
-<tr>
-<td><strong>2</strong></td>
-<td>Before triggers (Apex)</td>
-<td>Run after before-save flows</td>
-</tr>
-<tr>
-<td><strong>3</strong></td>
-<td>System and <strong>custom validation rules</strong></td>
-<td>Run after the before-save changes</td>
-</tr>
-<tr>
-<td><strong>4</strong></td>
-<td>Record is saved, <strong>not yet committed</strong></td>
-<td>Rollback is still possible</td>
-</tr>
-<tr>
-<td><strong>5</strong></td>
-<td>After triggers (Apex)</td>
-<td>The record has an Id now</td>
-</tr>
-<tr>
-<td><strong>6</strong></td>
-<td>Workflow rules, then <strong>after-save flows</strong></td>
-<td>Flows can change the record again</td>
-</tr>
-<tr>
-<td><strong>7</strong></td>
-<td><strong>Commit</strong> to the database</td>
-<td>Post-commit work such as emails</td>
-</tr>
-</tbody></table>
-<p><em>This is a simplified view. Check the Salesforce Developer Guide for the full, current order.</em></p>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is the order of execution?</h3>
-<p>The fixed sequence Salesforce follows when a record is saved: before-save automation, validation, the save itself, after-save automation, then the commit.</p>
-<blockquote>
-<p><strong>Tip:</strong> Remember the shape: before-save, validate, save, after-save, commit.</p>
-</blockquote>
-<h3>2. Where do before-save flows run?</h3>
-<p>At the <strong>start</strong>, before before triggers and before validation rules. They update fields on the triggering record without an extra save.</p>
-<blockquote>
-<p><strong>Tip:</strong> Use them for fast field updates on the same record.</p>
-</blockquote>
-<h3>3. Do validation rules see before-save flow changes?</h3>
-<p>Yes. Validation rules run <strong>after</strong> before-save flows, so a flow can set a value that a validation rule then checks.</p>
-<blockquote>
-<p><strong>Tip:</strong> If a rule fails unexpectedly, check what a before-save flow changed.</p>
-</blockquote>
-<h3>4. When do after-save flows run?</h3>
-<p>After the record is saved but before the commit. They are used to create or update <strong>related</strong> records, send emails and call actions.</p>
-<blockquote>
-<p><strong>Tip:</strong> After-save flows can update the same record, but that causes an extra save.</p>
-</blockquote>
-<h3>5. What if an after-save flow updates the record again?</h3>
-<p>The update can fire automation again, and validation runs again. Salesforce caps the repeat so it cannot loop forever.</p>
-<blockquote>
-<p><strong>Tip:</strong> Add entry conditions so the flow only runs when needed.</p>
-</blockquote>
-<h3>6. How do you control the order of several flows?</h3>
-<p>In <strong>Flow Trigger Explorer</strong> you can see the flows on an object and set the <strong>trigger order</strong> of record-triggered flows.</p>
-<blockquote>
-<p><strong>Tip:</strong> Do not depend on the order, combine related logic where you can.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A validation rule blocks a save even though the user entered a valid value. How do you find out why?"</strong></p>
-<ol>
-<li>Check for a <strong>before-save flow</strong> that changes the field first</li>
-<li>Open <strong>Flow Trigger Explorer</strong> to list the flows on the object</li>
-<li>Run the flow in <strong>Debug</strong> with the same record</li>
-<li>Check <strong>debug logs</strong> for the order of what ran</li>
-<li>Fix the flow's entry conditions, or the validation rule, and test in a sandbox</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Create a text field <code>Order Test</code> on Account.</li>
-<li>Create a <strong>before-save</strong> record-triggered flow on Account (create or update) that sets <code>Order Test</code> to <code>Before-save</code>.</li>
-<li>Create a <strong>validation rule</strong> on Account that blocks the save when <code>Order Test</code> equals <code>Before-save</code>, with a clear message.</li>
-<li>Create or update an Account and see that the validation rule fires, which shows the flow ran first.</li>
-<li>Open <strong>Setup &gt; Flow Trigger Explorer</strong>, pick Account, and look at the flows listed.</li>
-<li>Turn on a <strong>debug log</strong> for your user and save again to see the order.</li>
-<li>Clean up: delete the validation rule, deactivate the flow and delete the field.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Assuming validation rules run before flows.</li>
-<li>Updating the same record in an after-save flow when a before-save flow would do.</li>
-<li>Building several flows on one object that depend on an order.</li>
-<li>Skipping entry conditions, so a flow runs on every save.</li>
-<li>Debugging in production instead of a sandbox.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>First</strong> = before-save flows</li>
-<li><strong>Then</strong> = before triggers, validation rules</li>
-<li><strong>Save</strong> = record saved, not committed</li>
-<li><strong>After</strong> = after triggers, after-save flows</li>
-<li><strong>Last</strong> = commit</li>
-<li><strong>Tool</strong> = Flow Trigger Explorer and debug logs</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Before-save flows run before validation rules.</li>
-<li>After-save flows run after the save but before the commit.</li>
-<li>Use entry conditions and a clear design instead of relying on order.</li>
-<li>Use Flow Trigger Explorer and debug logs when automation surprises you.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. What was your trickiest order of execution bug? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
