@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 05 Dec 2026 18:10:53 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon EventBridge Basics: Event Buses, Rules and Targets]]></title><description><![CDATA[Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</guid><category><![CDATA[AWS]]></category><category><![CDATA[eventbridge]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 05 Dec 2026 18:10:39 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b7c805f5-d9c0-49aa-9264-5ee8e5ca8b70.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to things that happen in your account without writing polling code.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 08 Dec 2026 10:12:13 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Lambda Basics: Functions, Triggers, Execution Roles and Timeouts]]></title><description><![CDATA[AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You…]]></description><link>https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</guid><category><![CDATA[AWS]]></category><category><![CDATA[aws lambda]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:12:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/764addc4-5fe0-414e-9546-f07121d5cea5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You pay for the time the code runs, not for idle servers.</p>
+<h2>What it does</h2>
+<ul>
+<li>Runs a <strong>function</strong> in response to an event, such as a file upload or a message.</li>
+<li>Scales up and down automatically as events arrive.</li>
+<li>Supports several languages, such as Python and Node.js.</li>
+<li>Removes the work of patching and running servers.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Function</strong></td>
+<td>Your code plus its settings, such as memory and timeout</td>
+</tr>
+<tr>
+<td><strong>Trigger</strong></td>
+<td>The event source that starts the function, such as S3, SQS or EventBridge</td>
+</tr>
+<tr>
+<td><strong>Handler</strong></td>
+<td>The entry point in your code that Lambda calls</td>
+</tr>
+<tr>
+<td><strong>Execution role</strong></td>
+<td>The IAM role that decides what the function can access</td>
+</tr>
+<tr>
+<td><strong>Timeout</strong></td>
+<td>The longest a single run may last before it is stopped</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>The memory you set, which also affects the CPU the function gets</td>
+</tr>
+<tr>
+<td><strong>Logs</strong></td>
+<td>Output sent to CloudWatch Logs for each run</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Give the <strong>execution role</strong> only the permissions the function needs.</li>
+<li>Set a sensible <strong>timeout</strong>, and remember that there is a maximum limit.</li>
+<li>Lambda suits <strong>short, event-driven</strong> work, not long-running servers.</li>
+<li>The first run after a quiet period can be slower, which is called a <strong>cold start</strong>.</li>
+<li>Use <strong>environment variables</strong> for settings, and keep secrets in a secrets service, not in code.</li>
+<li>A failing trigger from a queue can retry, so make the code <strong>safe to repeat</strong>.</li>
+<li>Check the current limits, runtimes and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>AWS Lambda &gt; Create function</strong> and choose <strong>Author from scratch</strong>.</li>
+<li>Name it <code>practice-function</code>, pick a current <strong>Python</strong> runtime, and keep the default new execution role.</li>
+<li>In the code editor, make the handler return a short message, then choose <strong>Deploy</strong>.</li>
+<li>Create a <strong>test event</strong> with simple JSON and choose <strong>Test</strong>.</li>
+<li>Open the <strong>Monitor</strong> tab and then <strong>View CloudWatch logs</strong> to see the output of your run.</li>
+<li>Optional: add an <strong>EventBridge schedule</strong> trigger that runs the function every hour.</li>
+<li>Change the <strong>timeout</strong> to a few seconds and test again to see how settings work.</li>
+<li>Clean up: delete the function, its trigger and the log group.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Giving the execution role broad permissions such as full access.</li>
+<li>Leaving the timeout too short, or too long for the job.</li>
+<li>Putting secrets directly in the code or environment variables.</li>
+<li>Writing code that is not safe to run twice.</li>
+<li>Forgetting to delete the practice function, trigger and log group.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Lambda runs your code on events, with no servers to manage.</li>
+<li>Use a least-privilege execution role and a sensible timeout.</li>
+<li>Make functions safe to repeat, and watch the logs.</li>
+<li>Delete the practice resources when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Collection Filter and Sort: Shape a List Without a Loop, with Admin II Interview Q&A]]></title><description><![CDATA[Not every collection needs a loop. Flow has elements that filter, sort and reshape a list for you, with less to build and less to break. Admin II…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:10:10 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/483c9308-0605-427e-b8f9-60b9ff73febf.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Not every collection needs a loop. Flow has elements that filter, sort and reshape a list for you, with less to build and less to break. Admin II interviews ask when to use them instead of a loop.</em></p>
+<hr />
+<h2>Collection Elements at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Collection Filter</strong></td>
+<td>Keeps only the records that match your conditions</td>
+<td>Returns a new collection</td>
+</tr>
+<tr>
+<td><strong>Collection Sort</strong></td>
+<td>Orders a collection by one or more fields</td>
+<td>Ascending or descending</td>
+</tr>
+<tr>
+<td><strong>Transform</strong></td>
+<td>Maps fields from one collection to another shape</td>
+<td>Good for building new records</td>
+</tr>
+<tr>
+<td><strong>Loop</strong></td>
+<td>Goes through records one at a time</td>
+<td>Use when each record needs its own logic</td>
+</tr>
+<tr>
+<td><strong>Get Records</strong></td>
+<td>Queries the database</td>
+<td>Filter there first when you can</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What does the Collection Filter element do?</h3>
+<p>It takes a collection and returns a <strong>new collection</strong> with only the records that meet your conditions. The original collection stays as it was.</p>
+<blockquote>
+<p><strong>Tip:</strong> Filter in memory, no loop needed.</p>
+</blockquote>
+<h3>2. When do you use Collection Filter instead of a Get Records filter?</h3>
+<p>Use <strong>Get Records</strong> to filter what you pull from the database. Use <strong>Collection Filter</strong> when you already hold a collection and need different slices of it, so you avoid a second query.</p>
+<blockquote>
+<p><strong>Tip:</strong> Query once, filter many times.</p>
+</blockquote>
+<h3>3. How does Collection Sort work?</h3>
+<p>You pick the collection and one or more <strong>sort fields</strong> with an order. The sorted result replaces the order of the collection, so later elements see it in that order.</p>
+<blockquote>
+<p><strong>Tip:</strong> Sort before you pick the first or top record.</p>
+</blockquote>
+<h3>4. What is the Transform element for?</h3>
+<p>It <strong>maps fields</strong> from a source collection into a target collection, often of a different object. It is useful for building the records you will create or update, without a loop and assignments.</p>
+<blockquote>
+<p><strong>Tip:</strong> Mapping many fields? Try Transform before a loop.</p>
+</blockquote>
+<h3>5. When do you still need a Loop?</h3>
+<p>When each record needs <strong>its own logic</strong>, such as a decision, a different calculation or a related lookup. If you only filter, sort or copy fields, the collection elements are simpler.</p>
+<blockquote>
+<p><strong>Tip:</strong> Same rule for every record means no loop.</p>
+</blockquote>
+<h3>6. How do these help with limits?</h3>
+<p>They run <strong>in memory</strong>, so they do not add queries or DML. Combined with one Get Records and one Create or Update at the end, they keep a flow bulk safe. Check the current governor limits in the documentation.</p>
+<blockquote>
+<p><strong>Tip:</strong> One query in, one save out.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A flow gets all open Cases for an Account. You need only the High priority ones, newest first, and a task created for each. How do you build it?"</strong></p>
+<ol>
+<li>Use <strong>Get Records</strong> to get the open Cases for the Account</li>
+<li>Add a <strong>Collection Filter</strong> where Priority equals High</li>
+<li>Add a <strong>Collection Sort</strong> by Created Date, descending</li>
+<li>Use <strong>Transform</strong> to map each Case into a new <strong>Task</strong> record</li>
+<li>Add one <strong>Create Records</strong> with the new Task collection, plus a <strong>fault path</strong>, then test with many Cases</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>Create a few test Contacts with different <strong>Mailing City</strong> values in a Developer Edition or sandbox org.</li>
+<li>Create a <strong>screen flow</strong> and add <strong>Get Records</strong> for Contacts, storing all matching records.</li>
+<li>Add a <strong>Collection Filter</strong> that keeps Contacts where Mailing City equals one city.</li>
+<li>Add a <strong>Collection Sort</strong> that sorts the filtered list by Last Name.</li>
+<li>Add a screen that shows the <strong>count</strong> of records, using the collection's size in a formula resource.</li>
+<li>Save, activate and run the flow, then change the filter value and run it again.</li>
+<li>Optional: use <strong>Transform</strong> to map the Contacts into a new collection of Tasks.</li>
+<li>Clean up: deactivate and delete the flow and the test Contacts.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Using a Loop with a Decision just to filter a list.</li>
+<li>Running a second Get Records instead of filtering the first result.</li>
+<li>Forgetting that Collection Filter returns a new collection, so the original is unchanged.</li>
+<li>Sorting after you have already picked the first record.</li>
+<li>Not checking for an empty collection before the next element.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Collection Filter</strong> = keep matching records</li>
+<li><strong>Collection Sort</strong> = set the order</li>
+<li><strong>Transform</strong> = map fields to a new shape</li>
+<li><strong>Loop</strong> = only when each record differs</li>
+<li><strong>Query once</strong> = filter many times</li>
+<li><strong>Empty check</strong> = before using results</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Filter, Sort and Transform replace many simple loops.</li>
+<li>Query once and filter in memory to save queries.</li>
+<li>Keep a Loop for logic that differs per record.</li>
+<li>Check for empty collections, and check the current limits in the documentation.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. Do you still reach for a loop first? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon EventBridge Basics: Event Buses, Rules and Targets]]></title><description><![CDATA[Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</guid><category><![CDATA[AWS]]></category><category><![CDATA[eventbridge]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 05 Dec 2026 18:10:39 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b7c805f5-d9c0-49aa-9264-5ee8e5ca8b70.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to things that happen in your account without writing polling code.</p>
 <h2>What it does</h2>
 <ul>
 <li>Receives <strong>events</strong>, which are small JSON messages that say something happened.</li>
@@ -1820,197 +2023,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. Where would you use a scheduled path? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon S3 Versioning and Lifecycle Rules: Protect Your Data and Control Storage Cost]]></title><description><![CDATA[Amazon S3 can keep every version of an object and move or delete old data on a schedule. Two features do that: versioning and lifecycle rules. Together…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-s3-versioning-and-lifecycle-rules-protect-your-data-and-control-storage-cost</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-s3-versioning-and-lifecycle-rules-protect-your-data-and-control-storage-cost</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon S3]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 24 Nov 2026 18:14:55 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b751d7ba-8913-443d-aae7-dc84550da37e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon S3 can keep every version of an object and move or delete old data on a schedule. Two features do that: <strong>versioning</strong> and <strong>lifecycle rules</strong>. Together they protect you from overwrites and keep storage costs down.</p>
-<h2>What they do</h2>
-<ul>
-<li><strong>Versioning</strong> keeps every version of an object in a bucket, so an overwrite or delete does not destroy the old data.</li>
-<li><strong>Lifecycle rules</strong> move objects to cheaper storage classes or delete them after a number of days.</li>
-<li>You can combine them: keep recent versions in standard storage and expire old ones.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Versioning</strong></td>
-<td>Setting on a bucket: Enabled or Suspended</td>
-</tr>
-<tr>
-<td><strong>Version ID</strong></td>
-<td>A unique ID for each version of an object</td>
-</tr>
-<tr>
-<td><strong>Delete marker</strong></td>
-<td>What S3 adds when you delete a versioned object. The old versions stay</td>
-</tr>
-<tr>
-<td><strong>Current vs noncurrent</strong></td>
-<td>The latest version is current, older ones are noncurrent</td>
-</tr>
-<tr>
-<td><strong>Lifecycle rule</strong></td>
-<td>Rules for transitions and expiration, by prefix or tag</td>
-</tr>
-<tr>
-<td><strong>Storage class</strong></td>
-<td>For example Standard, Standard-IA, Glacier Instant Retrieval</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Once enabled, versioning can only be <strong>suspended</strong>, never fully turned off.</li>
-<li>A normal delete only adds a <strong>delete marker</strong>. To remove data for good, delete a <strong>specific version</strong>.</li>
-<li>Every version is stored and billed, so add a rule to <strong>expire noncurrent versions</strong>.</li>
-<li>Lifecycle rules can also <strong>abort incomplete multipart uploads</strong>, which saves money.</li>
-<li>Some storage classes have <strong>minimum storage durations</strong> and retrieval costs, so check them before moving data.</li>
-<li><strong>MFA Delete</strong> adds extra protection for permanent deletes.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>S3</strong> and create a bucket such as <code>demo-versioning-&lt;your-name&gt;</code>.</li>
-<li>Keep <strong>Block all public access</strong> on.</li>
-<li>Open the bucket's <strong>Properties</strong> tab and turn on <strong>Bucket Versioning</strong>.</li>
-<li>Upload a small text file called <code>notes.txt</code>.</li>
-<li>Edit it locally and upload it again. Turn on <strong>Show versions</strong> and see two versions.</li>
-<li>Delete the object and look at the <strong>delete marker</strong>.</li>
-<li>Delete the marker and see that the old version comes back.</li>
-<li>Open <strong>Management &gt; Create lifecycle rule</strong>, apply it to all objects, and set noncurrent versions to expire after <strong>7 days</strong>.</li>
-<li>Clean up: delete all versions, then delete the bucket.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Turning on versioning and forgetting that every version costs storage.</li>
-<li>Thinking a delete removes the data when it only adds a delete marker.</li>
-<li>Making a lifecycle rule that is too broad and moves or deletes the wrong objects.</li>
-<li>Moving small objects to a colder class where the minimum size and duration cost more.</li>
-<li>Leaving test buckets and versions behind.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Versioning protects against overwrites and accidental deletes.</li>
-<li>Lifecycle rules control cost by moving and expiring data.</li>
-<li>Expire noncurrent versions, or storage keeps growing.</li>
-<li>Test a lifecycle rule on a small prefix first.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Scheduled Flows: Run Automation on a Schedule, with Admin II Interview Q&A]]></title><description><![CDATA[Not every automation starts from a record change. A Scheduled Flow runs at a set time, on a set frequency, over a batch of records. Admin II interviews…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-scheduled-flows-run-automation-on-a-schedule-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-scheduled-flows-run-automation-on-a-schedule-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 24 Nov 2026 18:11:37 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/11d26c13-c2b9-4f7a-83a5-daa66c3d5c64.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Not every automation starts from a record change. A Scheduled Flow runs at a set time, on a set frequency, over a batch of records. Admin II interviews love it for cleanup and reminder jobs.</em></p>
-<hr />
-<h2>Scheduled Flows at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Start element</strong></td>
-<td>Sets the first run date, time and frequency</td>
-<td>Once, Daily or Weekly</td>
-</tr>
-<tr>
-<td><strong>Object + filters</strong></td>
-<td>Pick which records the flow runs on</td>
-<td>Filter so it only touches what it needs</td>
-</tr>
-<tr>
-<td><strong>Run as</strong></td>
-<td>Scheduled flows run as the <strong>Automated Process</strong> user</td>
-<td>Set owner fields explicitly</td>
-</tr>
-<tr>
-<td><strong>Batch size</strong></td>
-<td>Records are processed in batches of up to 200</td>
-<td>Plan for volume</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is a Scheduled Flow?</h3>
-<p>An <strong>autolaunched flow</strong> that starts at a time you choose and repeats <strong>Once, Daily or Weekly</strong>. You can also pick an object and filters, and the flow runs once for each matching record.</p>
-<blockquote>
-<p><strong>Tip:</strong> Use it when nothing changes on a record but time passes.</p>
-</blockquote>
-<h3>2. When do you use it instead of a record-triggered flow?</h3>
-<p>When the trigger is <strong>time</strong>, such as "every night, find Opportunities with no activity for 30 days", and not a save.</p>
-<blockquote>
-<p><strong>Tip:</strong> If a record save starts it, use record-triggered. If a clock starts it, use scheduled.</p>
-</blockquote>
-<h3>3. Who does the flow run as?</h3>
-<p>The <strong>Automated Process</strong> user, not you. So fields like <strong>Owner</strong> or <strong>Created By</strong> may not be what you expect unless you set them.</p>
-<blockquote>
-<p><strong>Tip:</strong> Set the owner explicitly when you create records.</p>
-</blockquote>
-<h3>4. How do you avoid running on too many records?</h3>
-<p>Add <strong>filters</strong> on the Start element, such as Stage, Last Activity Date or Status. Then handle records in a <strong>collection</strong> and save once, as you would in any flow.</p>
-<blockquote>
-<p><strong>Tip:</strong> Filter first. Do not Get Records inside a loop.</p>
-</blockquote>
-<h3>5. How do you test it?</h3>
-<p>Use <strong>Debug</strong> on the flow, or set the start time a few minutes ahead in a <strong>sandbox</strong>. You can also check <strong>Paused and Failed Flow Interviews</strong> in Setup.</p>
-<blockquote>
-<p><strong>Tip:</strong> Never test a scheduled flow first in production.</p>
-</blockquote>
-<h3>6. What are the limits to remember?</h3>
-<p>It follows the usual <strong>governor limits</strong>, and each batch of records runs as its own transaction. Very large volumes may need a different tool.</p>
-<blockquote>
-<p><strong>Tip:</strong> For huge data jobs, ask if Batch Apex fits better.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"Every night, create a follow-up Task for Opportunities that have had no activity for 30 days. How do you build it?"</strong></p>
-<ol>
-<li>Create a <strong>Schedule-Triggered Flow</strong> that runs <strong>Daily</strong></li>
-<li>Pick <strong>Opportunity</strong> and filter on <strong>Is Closed = False</strong> and <strong>Last Activity Date</strong> older than 30 days</li>
-<li>Add an <strong>Assignment</strong> that builds a Task and adds it to a <strong>collection</strong></li>
-<li>Use one <strong>Create Records</strong> on the collection, with the owner set</li>
-<li>Add a <strong>fault path</strong> and test in a sandbox</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and choose <strong>Schedule-Triggered Flow</strong>.</li>
-<li>Set the start to a few minutes from now, with frequency <strong>Once</strong>.</li>
-<li>Choose the <strong>Opportunity</strong> object and add the filter <strong>Is Closed = False</strong>.</li>
-<li>Add an <strong>Assignment</strong> that sets a Task record variable (Subject = <code>Check in</code>, WhatId = <code>{!$Record.Id}</code>).</li>
-<li>Add the Task to a collection variable.</li>
-<li>After the Assignment, add <strong>Create Records</strong> using the collection.</li>
-<li>Add a fault path to Create Records.</li>
-<li>Save, <strong>Activate</strong>, wait for the time, then check the new Tasks.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Forgetting the filters, so the flow runs on every record.</li>
-<li>Putting a <strong>Create Records</strong> inside a loop.</li>
-<li>Forgetting that the flow runs as the <strong>Automated Process</strong> user.</li>
-<li>Testing a scheduled flow in production first.</li>
-<li>Leaving a <strong>Daily</strong> flow running after the test.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Trigger</strong> = a time, not a save</li>
-<li><strong>Frequency</strong> = Once, Daily, Weekly</li>
-<li><strong>Runs as</strong> = Automated Process</li>
-<li><strong>Filter</strong> = on the Start element</li>
-<li><strong>Save</strong> = one collection, one Create</li>
-<li><strong>Test</strong> = sandbox or Debug</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Use a Scheduled Flow when time, not a record save, starts the work.</li>
-<li>Filter on the Start element so it only touches the records you need.</li>
-<li>Set the owner yourself, because it runs as the Automated Process user.</li>
-<li>Test in a sandbox and keep saves outside the loop.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. Which scheduled job would you automate first? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
