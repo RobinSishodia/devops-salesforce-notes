@@ -1,4 +1,206 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 08 Dec 2026 11:38:39 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Step Functions Basics: States, Retries and Error Handling]]></title><description><![CDATA[AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and…]]></description><link>https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</guid><category><![CDATA[AWS]]></category><category><![CDATA[step functions]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 11:38:26 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/db5f4018-6761-4427-80e6-38396f8d582e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and errors, and shows you where each run is. It replaces long chains of code that call each other by hand.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Wed, 09 Dec 2026 14:11:04 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS CloudFormation Basics: Templates, Stacks and Change Sets]]></title><description><![CDATA[AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you…]]></description><link>https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</guid><category><![CDATA[AWS]]></category><category><![CDATA[cloudformation]]></category><category><![CDATA[Infrastructure as code]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 09 Dec 2026 14:10:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/68062629-e8b6-41b2-b287-c13933c55950.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you write down what you want, and CloudFormation builds it the same way every time. It is a core tool for infrastructure as code on AWS.</p>
+<h2>What it does</h2>
+<ul>
+<li>Reads a <strong>template</strong> that lists the resources you want.</li>
+<li>Creates, updates and deletes them together as one unit called a <strong>stack</strong>.</li>
+<li>Keeps track of what it built, so changes and clean-up are predictable.</li>
+<li>Lets you repeat the same setup in another account or Region.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Template</strong></td>
+<td>A JSON or YAML file that describes your resources</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>The group of resources created from one template</td>
+</tr>
+<tr>
+<td><strong>Parameters</strong></td>
+<td>Values you pass in, so one template can be reused</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td>Values the stack returns, such as a bucket name</td>
+</tr>
+<tr>
+<td><strong>Change set</strong></td>
+<td>A preview of what an update will change</td>
+</tr>
+<tr>
+<td><strong>Drift detection</strong></td>
+<td>A check for resources changed outside CloudFormation</td>
+</tr>
+<tr>
+<td><strong>Rollback</strong></td>
+<td>Undoing a failed create or update automatically</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Use <strong>change sets</strong> to see the effect of an update before you apply it.</li>
+<li>Keep templates in <strong>version control</strong>, such as Git, like any other code.</li>
+<li>Use <strong>parameters</strong> instead of hard-coding names and sizes.</li>
+<li>Changing resources by hand in the console causes <strong>drift</strong>, so make changes through the template.</li>
+<li>Deleting a stack deletes the resources it created, so check what it contains first.</li>
+<li>Some resources, such as a non-empty S3 bucket, can block a stack delete.</li>
+<li>Check the current documentation for supported resources, limits and features.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Create a file called <code>practice.yaml</code> with a single resource of type <code>AWS::S3::Bucket</code>. Leave the bucket name out so CloudFormation generates a unique one.</li>
+<li>Open <strong>AWS CloudFormation &gt; Create stack</strong> and choose <strong>Upload a template file</strong>.</li>
+<li>Upload <code>practice.yaml</code> and name the stack <code>practice-stack</code>.</li>
+<li>Keep the defaults, create the stack and watch the <strong>Events</strong> tab.</li>
+<li>Open the <strong>Resources</strong> tab and find the bucket that was created.</li>
+<li>Add a tag to the bucket in the template, then <strong>create a change set</strong> and review it before you execute it.</li>
+<li>Optional: run <strong>Detect drift</strong> on the stack.</li>
+<li>Clean up: delete the stack and check that the bucket is gone.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Editing resources in the console and creating drift.</li>
+<li>Applying an update without looking at a change set.</li>
+<li>Hard-coding names, so the template cannot be reused.</li>
+<li>Deleting a stack without checking what it will remove.</li>
+<li>Forgetting to delete the practice stack after the exercise.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>CloudFormation turns a template into a stack of real resources.</li>
+<li>Parameters, outputs and change sets make templates reusable and safe.</li>
+<li>Make every change through the template, and keep it in Git.</li>
+<li>Delete practice stacks when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Run Context: System Mode vs User Mode, with Admin II Interview Q&A]]></title><description><![CDATA[A flow does not always see the same data as the person who starts it. The run context decides which records, fields and permissions a flow respects. Admin…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-run-context-system-mode-vs-user-mode-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-run-context-system-mode-vs-user-mode-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 09 Dec 2026 14:09:02 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/6c92d497-3e11-4afd-ae77-519f18de3307.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A flow does not always see the same data as the person who starts it. The run context decides which records, fields and permissions a flow respects. Admin II interviews ask how it works and which setting to pick.</em></p>
+<hr />
+<h2>Flow Run Context at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>User context</strong></td>
+<td>The flow acts with the running user's access</td>
+<td>Respects what that user can see</td>
+</tr>
+<tr>
+<td><strong>System context</strong></td>
+<td>The flow acts with wide access, outside the user's own</td>
+<td>Used for automation that must always work</td>
+</tr>
+<tr>
+<td><strong>With sharing</strong></td>
+<td>System context, but sharing rules still apply</td>
+<td>A middle option</td>
+</tr>
+<tr>
+<td><strong>Without sharing</strong></td>
+<td>System context that ignores sharing rules</td>
+<td>Use with care</td>
+</tr>
+<tr>
+<td><strong>Run Flows permission</strong></td>
+<td>Lets a user start a screen flow</td>
+<td>Needed for users who launch flows</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What does run context mean for a flow?</h3>
+<p>It is the set of <strong>permissions and sharing</strong> a flow uses while it runs. Two flows with the same logic can show different records depending on how they run.</p>
+<blockquote>
+<p><strong>Tip:</strong> Same flow, different access.</p>
+</blockquote>
+<h3>2. What is the difference between user context and system context?</h3>
+<p>In <strong>user context</strong> the flow follows what the person who started it can access. In <strong>system context</strong> the flow runs with broader access so automation can finish its work no matter who triggered it.</p>
+<blockquote>
+<p><strong>Tip:</strong> User sees their own data, system sees more.</p>
+</blockquote>
+<h3>3. What are the "How to run the flow" options?</h3>
+<p>In the flow's settings you can choose a <strong>default</strong> behavior, <strong>system context with sharing</strong>, or <strong>system context without sharing</strong>. Check the current documentation for exactly how each option behaves for your flow type.</p>
+<blockquote>
+<p><strong>Tip:</strong> Pick on purpose, do not leave it to chance.</p>
+</blockquote>
+<h3>4. When would you use system context without sharing?</h3>
+<p>When a flow must update records the user cannot normally reach, such as a <strong>service flow</strong> that writes to a log or a record owned by another team. Because it ignores sharing, limit what it can change.</p>
+<blockquote>
+<p><strong>Tip:</strong> Wide access needs tight design.</p>
+</blockquote>
+<h3>5. Why can a flow work for you but fail for a colleague?</h3>
+<p>Their <strong>access differs</strong>. A flow that respects the user can return no records, or fail on a record the colleague cannot see, even though it ran fine for an admin.</p>
+<blockquote>
+<p><strong>Tip:</strong> Test as a real user, not only as an admin.</p>
+</blockquote>
+<h3>6. Who can start a screen flow?</h3>
+<p>A user needs <strong>access to the flow</strong>, which is given through a profile or permission set, along with the <strong>Run Flows</strong> permission where required. Without it, the flow will not appear or will not launch.</p>
+<blockquote>
+<p><strong>Tip:</strong> Give access with a permission set.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A screen flow works for you as admin, but sales users say it shows no records. How do you troubleshoot?"</strong></p>
+<ol>
+<li>Log in as, or test with, a <strong>sales user</strong> to reproduce the problem</li>
+<li>Check the flow's <strong>run context</strong> setting</li>
+<li>Check the users' <strong>sharing and object access</strong> for the records the flow reads</li>
+<li>Decide whether the flow should respect the user or run in system context</li>
+<li>If you change it, <strong>limit what the flow can do</strong>, then test again as the sales user</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>In a Developer Edition or sandbox org, create a <strong>screen flow</strong> that uses <strong>Get Records</strong> to show a few Accounts.</li>
+<li>Open the flow's settings and find <strong>How to Run the Flow</strong>.</li>
+<li>Save and activate the flow, and add it to a <strong>Lightning page</strong> or <strong>tab</strong>.</li>
+<li>Create a test user with limited access and a permission set for the flow.</li>
+<li>Run the flow as yourself, then as the test user, and compare the results.</li>
+<li>Change the run context and compare again.</li>
+<li>Clean up: deactivate the flow, remove the test user's permission set and delete the test data.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Testing only as an admin and missing access problems.</li>
+<li>Using system context without sharing for a flow that does not need it.</li>
+<li>Giving users broad permissions just to make a flow work.</li>
+<li>Forgetting to give users access to the flow itself.</li>
+<li>Not checking the current documentation for how each setting behaves.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>User context</strong> = the user's own access</li>
+<li><strong>System context</strong> = wide access for automation</li>
+<li><strong>With sharing</strong> = sharing rules still apply</li>
+<li><strong>Without sharing</strong> = sharing rules ignored</li>
+<li><strong>Test as a user</strong> = not only as admin</li>
+<li><strong>Permission set</strong> = give flow access</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Run context decides what a flow can see and change while it runs.</li>
+<li>Pick user or system context on purpose, and keep system access narrow.</li>
+<li>Test every flow as a real user, not only as an admin.</li>
+<li>Give users access to the flow through a permission set.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. How do you decide which context a flow should run in? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS Step Functions Basics: States, Retries and Error Handling]]></title><description><![CDATA[AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and…]]></description><link>https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</guid><category><![CDATA[AWS]]></category><category><![CDATA[step functions]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 11:38:26 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/db5f4018-6761-4427-80e6-38396f8d582e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and errors, and shows you where each run is. It replaces long chains of code that call each other by hand.</p>
 <h2>What it does</h2>
 <ul>
 <li>Runs a <strong>workflow</strong> made of steps called <strong>states</strong>.</li>
@@ -1826,207 +2028,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. How do you test your flows? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon CloudFront Basics: Serve Content Fast and Keep Your S3 Origin Private]]></title><description><![CDATA[Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cloudfront-basics-serve-content-fast-and-keep-your-s3-origin-private</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon Cloudfront]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 29 Nov 2026 05:50:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/5f767819-c199-44c9-b614-4324c5ad70f0.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon CloudFront is the AWS content delivery network (CDN). It keeps copies of your content in locations close to your users, so pages and files load faster and your origin gets fewer requests. It pairs naturally with S3 and Route 53 from the earlier posts.</p>
-<h2>What it does</h2>
-<ul>
-<li><strong>Caches content</strong> at edge locations around the world.</li>
-<li>Pulls content from an <strong>origin</strong>, such as an S3 bucket, a load balancer or any web server.</li>
-<li>Serves content over <strong>HTTPS</strong> with a certificate from AWS Certificate Manager.</li>
-<li>Lets you keep an S3 bucket <strong>private</strong> while the site stays public.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Distribution</strong></td>
-<td>The CloudFront setup that has its own domain name</td>
-</tr>
-<tr>
-<td><strong>Origin</strong></td>
-<td>Where CloudFront gets the content, such as S3 or an ALB</td>
-</tr>
-<tr>
-<td><strong>Edge location</strong></td>
-<td>A site close to users that caches content</td>
-</tr>
-<tr>
-<td><strong>Cache behavior</strong></td>
-<td>Rules for paths, caching and allowed methods</td>
-</tr>
-<tr>
-<td><strong>TTL</strong></td>
-<td>How long an object stays cached</td>
-</tr>
-<tr>
-<td><strong>Origin access control (OAC)</strong></td>
-<td>Lets CloudFront read a private S3 bucket</td>
-</tr>
-<tr>
-<td><strong>Invalidation</strong></td>
-<td>A request to remove cached objects before the TTL ends</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Use <strong>OAC</strong> to keep the S3 bucket private, and allow only CloudFront in the bucket policy.</li>
-<li>Set a <strong>default root object</strong> such as <code>index.html</code>, so the root URL works.</li>
-<li>A certificate for CloudFront must be requested in <strong>us-east-1</strong> in AWS Certificate Manager.</li>
-<li>Point your domain at the distribution with a Route 53 <strong>alias record</strong>.</li>
-<li>Use a <strong>versioned file name</strong> or an <strong>invalidation</strong> when you change a cached file.</li>
-<li>You can add <strong>AWS WAF</strong> to a distribution to filter bad requests.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Create a private S3 bucket such as <code>demo-cdn-&lt;your-name&gt;</code> with <strong>Block all public access</strong> on.</li>
-<li>Upload a simple <code>index.html</code> file.</li>
-<li>Open <strong>CloudFront</strong> and choose <strong>Create distribution</strong>.</li>
-<li>Pick the S3 bucket as the origin and choose <strong>Origin access control</strong>. Create the control.</li>
-<li>Set the <strong>default root object</strong> to <code>index.html</code> and create the distribution.</li>
-<li>Copy the bucket policy that CloudFront suggests, and add it to the bucket.</li>
-<li>When the distribution is deployed, open its <code>cloudfront.net</code> domain name in the browser.</li>
-<li>Edit the file, upload it again, and create an <strong>invalidation</strong> for <code>/index.html</code> to see the change.</li>
-<li>Clean up: <strong>disable</strong> and then delete the distribution, and delete the bucket.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Making the S3 bucket public instead of using OAC.</li>
-<li>Forgetting the default root object, then getting an error on the root URL.</li>
-<li>Requesting the certificate in the wrong Region.</li>
-<li>Waiting for the TTL after a change instead of using a new file name or an invalidation.</li>
-<li>Leaving test distributions running.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>CloudFront caches content close to users and protects your origin.</li>
-<li>Use OAC to keep S3 private.</li>
-<li>Plan for cache changes with versioned names or invalidations.</li>
-<li>Delete practice distributions and buckets when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Platform Events: Publish Once and Let Many Flows React, with Admin II Interview Q&A]]></title><description><![CDATA[Sometimes one part of your org should announce that something happened, and other parts should react on their own. Platform events do that, and Platform…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-platform-events-publish-once-and-let-many-flows-react-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-platform-events-publish-once-and-let-many-flows-react-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 29 Nov 2026 05:47:04 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d93a3533-d0e7-494d-9d82-e887250d4987.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Sometimes one part of your org should announce that something happened, and other parts should react on their own. Platform events do that, and Platform Event-Triggered Flows let an admin subscribe without writing code. Admin II interviews ask about both.</em></p>
-<hr />
-<h2>Platform Events at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Platform event</strong></td>
-<td>A custom message that says "something happened"</td>
-<td>The API name ends in <code>__e</code></td>
-</tr>
-<tr>
-<td><strong>Publisher</strong></td>
-<td>Sends the event</td>
-<td>A flow, Apex or an API call</td>
-</tr>
-<tr>
-<td><strong>Subscriber</strong></td>
-<td>Reacts to the event</td>
-<td>A flow, Apex trigger or an outside system</td>
-</tr>
-<tr>
-<td><strong>Platform Event-Triggered Flow</strong></td>
-<td>A flow that starts when an event arrives</td>
-<td>Runs asynchronously</td>
-</tr>
-<tr>
-<td><strong>Publish behavior</strong></td>
-<td>When the event is sent</td>
-<td>Immediately, or after the transaction commits</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is a platform event?</h3>
-<p>A <strong>custom event message</strong> that you define in Setup. It carries a few fields, and any number of subscribers can react to it. It is not a normal record that you edit later.</p>
-<blockquote>
-<p><strong>Tip:</strong> Think of it as a notice board, not a database table.</p>
-</blockquote>
-<h3>2. How do you publish an event?</h3>
-<p>With a <strong>Create Records</strong> element in a flow that creates the event, or with Apex or an API call from an outside system.</p>
-<blockquote>
-<p><strong>Tip:</strong> In a flow, you publish by creating a record of the event type.</p>
-</blockquote>
-<h3>3. How do you subscribe to an event?</h3>
-<p>With a <strong>Platform Event-Triggered Flow</strong>, an Apex trigger, or an outside system that listens to the event channel.</p>
-<blockquote>
-<p><strong>Tip:</strong> As an admin, the flow is your no-code way to subscribe.</p>
-</blockquote>
-<h3>4. Why not just update the record directly?</h3>
-<p>Events <strong>decouple</strong> the sender from the receivers. One event can start several flows or notify an outside system, and the publisher does not need to know who is listening.</p>
-<blockquote>
-<p><strong>Tip:</strong> Use events when more than one thing should react, or when another system is involved.</p>
-</blockquote>
-<h3>5. When does the subscriber flow run, and as whom?</h3>
-<p>It runs in its <strong>own transaction</strong>, after the event is published, and by default as the <strong>Automated Process</strong> user, so set owners yourself.</p>
-<blockquote>
-<p><strong>Tip:</strong> Do not assume the subscriber sees the same data context as the publisher.</p>
-</blockquote>
-<h3>6. How do you check what happened?</h3>
-<p>Platform events are not stored like normal records, so you cannot report on them. Use <strong>debug logs</strong>, the flow's <strong>error emails</strong> and <strong>Paused and Failed Flow Interviews</strong> in Setup.</p>
-<blockquote>
-<p><strong>Tip:</strong> Add a fault path so failures are not silent.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"When a high-priority Case is escalated, notify the on-call team and also log it for an outside system. How do you build it?"</strong></p>
-<ol>
-<li>Create a platform event <code>Case Alert</code> with fields such as <code>Case Number</code> and <code>Message</code></li>
-<li>In a <strong>record-triggered flow</strong> on Case, add <strong>Create Records</strong> to publish a <code>Case Alert</code> event</li>
-<li>Build a <strong>Platform Event-Triggered Flow</strong> that creates a Task for the on-call team</li>
-<li>Let the outside system subscribe to the same event</li>
-<li>Add fault paths and test in a sandbox</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Go to <strong>Setup &gt; Platform Events &gt; New Platform Event</strong> and create <code>Case Alert</code> with the plural label <code>Case Alerts</code>.</li>
-<li>Add a text field <code>Message</code>.</li>
-<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and pick <strong>Platform Event-Triggered Flow</strong>. Choose <code>Case Alert</code> as the event.</li>
-<li>Add <strong>Create Records</strong> for a Task with Subject = <code>Case alert received</code> and Description = <code>{!$Record.Message__c}</code>. Set the owner.</li>
-<li>Add a fault path, then <strong>Save</strong> and <strong>Activate</strong>.</li>
-<li>Create a <strong>record-triggered flow</strong> on Case (when a record is created) with <strong>Create Records</strong> that creates a <code>Case Alert</code> with Message = <code>New case: {!$Record.CaseNumber}</code>.</li>
-<li>Create a test Case and check that a Task appears.</li>
-<li>Clean up: deactivate both flows and delete the test data.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Treating a platform event like a normal record you can query or edit.</li>
-<li>Forgetting that the subscriber runs later, in its own transaction.</li>
-<li>Not setting an owner, because the flow runs as the Automated Process user.</li>
-<li>Using an event when a simple record update would do.</li>
-<li>Skipping fault paths and not noticing failed deliveries.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Event</strong> = a message that says something happened</li>
-<li><strong>Publish</strong> = Create Records, Apex or API</li>
-<li><strong>Subscribe</strong> = Platform Event-Triggered Flow, Apex or outside system</li>
-<li><strong>Runs</strong> = asynchronously, own transaction</li>
-<li><strong>Runs as</strong> = Automated Process by default</li>
-<li><strong>Check</strong> = debug logs and failed interviews</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Platform events send a message that many subscribers can react to.</li>
-<li>Admins can subscribe with a Platform Event-Triggered Flow.</li>
-<li>The subscriber runs later in its own transaction, so set owners and add fault paths.</li>
-<li>Limits apply to publishing and delivery, so check the current Platform Events Developer Guide.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. Where would you use a platform event? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
