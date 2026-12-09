@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 111
+Total posts in this repo: 113
 
-## 📚 Salesforce (55 in this repo)
+## 📚 Salesforce (56 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 56 | 2026-12-09 | [Salesforce Flow Run Context: System Mode vs User Mode, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-run-context-system-mode-vs-user-mode-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/56-2026-12-09-salesforce-flow-run-context-system-mode-vs-user-mode-with-admin-ii-interview-q-a.md) |
 | 55 | 2026-12-08 | [Salesforce Flow Versions and Deployment: Change a Live Flow Safely, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-versions-and-deployment-change-a-live-flow-safely-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/55-2026-12-08-salesforce-flow-versions-and-deployment-change-a-live-flow-safely-with-admin-ii-interview-q-a.md) |
 | 54 | 2026-12-08 | [Salesforce Flow Before-Save vs After-Save: Pick the Right Trigger for a Record-Triggered Flow, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-before-save-vs-after-save-pick-the-right-trigger-for-a-record-triggered-flow-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/54-2026-12-08-salesforce-flow-before-save-vs-after-save-pick-the-right-trigger-for-a-record-triggered-flow-with-admin-ii-interview-q-a.md) |
 | 53 | 2026-12-08 | [Salesforce Flow Collection Filter and Sort: Shape a List Without a Loop, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/53-2026-12-08-salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a.md) |
@@ -75,10 +76,11 @@ Total posts in this repo: 111
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (55 in this repo)
+## 📚 DevOps & AWS (56 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 70 | 2026-12-09 | [AWS CloudFormation Basics: Templates, Stacks and Change Sets](https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets) | `AWS` `cloudformation` `Infrastructure as code` `Devops` | [Markdown](posts/devops/70-2026-12-09-aws-cloudformation-basics-templates-stacks-and-change-sets.md) |
 | 69 | 2026-12-08 | [AWS Step Functions Basics: States, Retries and Error Handling](https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling) | `AWS` `step functions` `serverless` `Devops` | [Markdown](posts/devops/69-2026-12-08-aws-step-functions-basics-states-retries-and-error-handling.md) |
 | 68 | 2026-12-08 | [Amazon API Gateway Basics: Routes, Integrations and Stages](https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages) | `AWS` `API Gateway` `serverless` `Devops` | [Markdown](posts/devops/68-2026-12-08-amazon-api-gateway-basics-routes-integrations-and-stages.md) |
 | 67 | 2026-12-08 | [AWS Lambda Basics: Functions, Triggers, Execution Roles and Timeouts](https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts) | `AWS` `aws lambda` `serverless` `Devops` | [Markdown](posts/devops/67-2026-12-08-aws-lambda-basics-functions-triggers-execution-roles-and-timeouts.md) |
