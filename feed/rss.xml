@@ -1,4 +1,207 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Wed, 09 Dec 2026 14:11:04 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS CloudFormation Basics: Templates, Stacks and Change Sets]]></title><description><![CDATA[AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you…]]></description><link>https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</guid><category><![CDATA[AWS]]></category><category><![CDATA[cloudformation]]></category><category><![CDATA[Infrastructure as code]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 09 Dec 2026 14:10:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/68062629-e8b6-41b2-b287-c13933c55950.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you write down what you want, and CloudFormation builds it the same way every time. It is a core tool for infrastructure as code on AWS.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Thu, 10 Dec 2026 11:03:33 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon SNS Basics: Topics, Subscriptions and Fan-Out]]></title><description><![CDATA[Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</guid><category><![CDATA[AWS]]></category><category><![CDATA[sns]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 10 Dec 2026 11:03:16 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f0639ac5-cf62-426c-bfa0-2630cc18f084.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that topic gets a copy. It is a simple way to alert people, trigger other services, or fan out one event to several systems.</p>
+<h2>What it does</h2>
+<ul>
+<li>Lets a <strong>publisher</strong> send one message to a <strong>topic</strong>.</li>
+<li>Delivers a copy to every <strong>subscriber</strong> of that topic.</li>
+<li>Supports subscribers such as <strong>email, SMS, HTTP endpoints, Lambda functions and SQS queues</strong>.</li>
+<li>Is fully managed, so there are no servers to run.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Topic</strong></td>
+<td>A named channel that messages are published to</td>
+</tr>
+<tr>
+<td><strong>Publisher</strong></td>
+<td>Anything that sends a message to a topic</td>
+</tr>
+<tr>
+<td><strong>Subscription</strong></td>
+<td>A link between a topic and a receiver</td>
+</tr>
+<tr>
+<td><strong>Subscriber</strong></td>
+<td>The receiver, such as an email address, a Lambda function or a queue</td>
+</tr>
+<tr>
+<td><strong>Fan-out</strong></td>
+<td>One message delivered to many subscribers at once</td>
+</tr>
+<tr>
+<td><strong>Message filtering</strong></td>
+<td>A rule so a subscriber only gets the messages it needs</td>
+</tr>
+<tr>
+<td><strong>Standard and FIFO</strong></td>
+<td>Two topic types, one for high throughput and one for strict order</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>SNS <strong>pushes</strong> messages to subscribers, while SQS holds them until a consumer <strong>pulls</strong> them.</li>
+<li>A common pattern is <strong>SNS to several SQS queues</strong>, so each team processes the same event on its own.</li>
+<li>Email subscriptions must be <strong>confirmed</strong> by the person before they receive anything.</li>
+<li>Use <strong>filter policies</strong> so each subscriber only receives relevant messages.</li>
+<li>A <strong>topic policy</strong> controls who can publish and subscribe, so keep it least privilege.</li>
+<li>Add a <strong>dead-letter queue</strong> to a subscription to catch messages that could not be delivered.</li>
+<li>Check the current limits, features and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>Amazon SNS &gt; Topics &gt; Create topic</strong> and choose <strong>Standard</strong>.</li>
+<li>Name it <code>practice-topic</code> and create it.</li>
+<li>Choose <strong>Create subscription</strong>, set the protocol to <strong>Email</strong> and enter your own address.</li>
+<li>Open the confirmation email and <strong>confirm</strong> the subscription.</li>
+<li>Go back to the topic and choose <strong>Publish message</strong>, add a subject and a short message, then publish.</li>
+<li>Check your inbox for the message.</li>
+<li>Optional: create an <strong>SQS queue</strong>, subscribe it to the topic, publish again and look at the queue.</li>
+<li>Clean up: delete the subscriptions, the topic and the queue.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting that email subscribers must confirm first.</li>
+<li>Sending every message to every subscriber instead of using filters.</li>
+<li>Using a broad topic policy that lets anyone publish.</li>
+<li>Using SNS where messages must wait for a slow consumer, which is a job for a queue.</li>
+<li>Forgetting to delete the practice topic and subscriptions.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>SNS publishes one message to a topic, and every subscriber gets a copy.</li>
+<li>Fan-out to several queues or functions is its best-known use.</li>
+<li>Use filters and a least-privilege topic policy.</li>
+<li>Delete the practice resources when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Custom Metadata: Stop Hard-Coding Values in Your Flows, with Admin II Interview Q&A]]></title><description><![CDATA[Hard-coded values in a flow are a trap. When a threshold, a rate or an email address changes, someone has to open the flow and edit it. Custom metadata…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-custom-metadata-stop-hard-coding-values-in-your-flows-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-custom-metadata-stop-hard-coding-values-in-your-flows-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 10 Dec 2026 10:42:47 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c5a3dc32-2231-417f-ad74-43d720f31ff4.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Hard-coded values in a flow are a trap. When a threshold, a rate or an email address changes, someone has to open the flow and edit it. Custom metadata types let you keep those values outside the flow. Admin II interviews ask how and why.</em></p>
+<hr />
+<h2>Custom Metadata in Flow at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Custom metadata type</strong></td>
+<td>A custom object-like type for app configuration</td>
+<td>Its records are metadata, not normal data</td>
+</tr>
+<tr>
+<td><strong>Custom metadata record</strong></td>
+<td>One row of configuration, such as a limit or a rate</td>
+<td>Can be deployed between orgs</td>
+</tr>
+<tr>
+<td><strong>Get Records</strong></td>
+<td>Reads the records into the flow</td>
+<td>Use it instead of a hard-coded value</td>
+</tr>
+<tr>
+<td><strong>Custom label</strong></td>
+<td>A text value you can reuse and translate</td>
+<td>Good for messages and short text</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>Moves types and records between orgs</td>
+<td>Part of a change set or metadata tool</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What is a custom metadata type?</h3>
+<p>It is a type you define in Setup to hold <strong>configuration</strong>, such as thresholds, rates or mappings. Each row is a <strong>record</strong>, and the type works much like a custom object with its own fields.</p>
+<blockquote>
+<p><strong>Tip:</strong> Config in a type, not in the flow.</p>
+</blockquote>
+<h3>2. Why not hard-code values in a flow?</h3>
+<p>A hard-coded value means <strong>editing and re-testing the flow</strong> every time it changes. With custom metadata, an admin changes one record and the flow picks it up.</p>
+<blockquote>
+<p><strong>Tip:</strong> Change the data, not the flow.</p>
+</blockquote>
+<h3>3. How does a flow read custom metadata?</h3>
+<p>Use a <strong>Get Records</strong> element and choose the custom metadata type as the object. Then use the returned field in a decision, a formula or an assignment.</p>
+<blockquote>
+<p><strong>Tip:</strong> Get Records, then use the value.</p>
+</blockquote>
+<h3>4. How is custom metadata different from a custom object?</h3>
+<p>Its records are <strong>metadata</strong>, so they can be <strong>deployed</strong> with a change set or metadata tool, which keeps sandbox and production in step. A normal custom object holds data that does not travel that way.</p>
+<blockquote>
+<p><strong>Tip:</strong> Metadata moves with your deployment.</p>
+</blockquote>
+<h3>5. Can a flow create or change custom metadata records?</h3>
+<p>Not with the standard record elements. Treat the records as <strong>settings</strong> that an admin edits in Setup or deploys. Check the current documentation for what flows can and cannot do with them.</p>
+<blockquote>
+<p><strong>Tip:</strong> Flows read it, admins change it.</p>
+</blockquote>
+<h3>6. When would you use a custom label instead?</h3>
+<p>For <strong>text</strong> such as a message, a title or a short phrase that you reuse or translate. Use custom metadata for <strong>structured settings</strong> with several fields.</p>
+<blockquote>
+<p><strong>Tip:</strong> Labels for words, metadata for rules.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A flow gives a discount when an order is over a set amount, and the business changes that amount every quarter. How do you avoid editing the flow each time?"</strong></p>
+<ol>
+<li>Create a <strong>custom metadata type</strong> called something like Discount Rule</li>
+<li>Add a <strong>number field</strong> for the threshold and a field for the percentage</li>
+<li>Create one <strong>record</strong> with today's values</li>
+<li>In the flow, use <strong>Get Records</strong> on that type and read the values</li>
+<li>Use them in the <strong>decision</strong> and <strong>formula</strong>, then test, and deploy the type and record together</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>In a Developer Edition or sandbox org, go to <strong>Setup &gt; Custom Metadata Types</strong> and click <strong>New</strong>.</li>
+<li>Name it <code>Discount Rule</code> and add a <strong>Number</strong> field called <code>Threshold</code>.</li>
+<li>Click <strong>Manage Records</strong> and create a record with a threshold of 1000.</li>
+<li>Build a <strong>screen flow</strong> with a number input and a <strong>Get Records</strong> element on <code>Discount Rule</code>.</li>
+<li>Add a <strong>Decision</strong> that compares the input with the <code>Threshold</code> value, and show a message for each outcome.</li>
+<li>Run the flow, then change the record to 500 and run it again, without touching the flow.</li>
+<li>Optional: add the type and the record to an <strong>outbound change set</strong>.</li>
+<li>Clean up: deactivate and delete the flow, then delete the custom metadata type.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Hard-coding values that change often.</li>
+<li>Putting settings in a custom object and forgetting they do not deploy like metadata.</li>
+<li>Forgetting to deploy the records along with the type.</li>
+<li>Using custom metadata for data that users create every day.</li>
+<li>Not checking the current documentation for what flows can do with it.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>Type</strong> = a set of settings</li>
+<li><strong>Record</strong> = one row of config</li>
+<li><strong>Get Records</strong> = read it in a flow</li>
+<li><strong>Metadata</strong> = deploys with a change set</li>
+<li><strong>Label</strong> = reusable text</li>
+<li><strong>Hard-coded</strong> = avoid it</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Keep changing values out of the flow by storing them in custom metadata.</li>
+<li>Read them with Get Records, and change them in Setup without editing the flow.</li>
+<li>Records are metadata, so deploy them with the type.</li>
+<li>Use custom labels for text and custom metadata for structured settings.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. What values do you keep out of your flows? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS CloudFormation Basics: Templates, Stacks and Change Sets]]></title><description><![CDATA[AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you…]]></description><link>https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</guid><category><![CDATA[AWS]]></category><category><![CDATA[cloudformation]]></category><category><![CDATA[Infrastructure as code]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 09 Dec 2026 14:10:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/68062629-e8b6-41b2-b287-c13933c55950.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you write down what you want, and CloudFormation builds it the same way every time. It is a core tool for infrastructure as code on AWS.</p>
 <h2>What it does</h2>
 <ul>
 <li>Reads a <strong>template</strong> that lists the resources you want.</li>
@@ -1826,206 +2029,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. Where would you use orchestration? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Elastic Load Balancing Basics: Application Load Balancer, Target Groups and Health Checks]]></title><description><![CDATA[Elastic Load Balancing (ELB) spreads incoming traffic across several targets, such as EC2 instances, so no single server is overloaded and one failure does…]]></description><link>https://sishodiarobin.hashnode.dev/elastic-load-balancing-basics-application-load-balancer-target-groups-and-health-checks</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/elastic-load-balancing-basics-application-load-balancer-target-groups-and-health-checks</guid><category><![CDATA[AWS]]></category><category><![CDATA[Elastic Load Balancing]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 30 Nov 2026 15:10:49 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c0545cfe-b1bb-4ceb-b8a7-c88aad11aec3.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Elastic Load Balancing (ELB) spreads incoming traffic across several targets, such as EC2 instances, so no single server is overloaded and one failure does not take the app down. The most common type for web apps is the <strong>Application Load Balancer (ALB)</strong>.</p>
-<h2>What it does</h2>
-<ul>
-<li>Receives traffic on a <strong>listener</strong>, such as HTTP port 80 or HTTPS port 443.</li>
-<li>Sends each request to a healthy <strong>target</strong> in a <strong>target group</strong>.</li>
-<li>Runs <strong>health checks</strong> and stops sending traffic to unhealthy targets.</li>
-<li>Works across <strong>Availability Zones</strong>, so the app survives the loss of one.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Load balancer</strong></td>
-<td>The entry point with a DNS name</td>
-</tr>
-<tr>
-<td><strong>Listener</strong></td>
-<td>Checks for connections on a port and protocol</td>
-</tr>
-<tr>
-<td><strong>Rule</strong></td>
-<td>Decides where a request goes, for example by path or host name</td>
-</tr>
-<tr>
-<td><strong>Target group</strong></td>
-<td>The set of targets that receive traffic</td>
-</tr>
-<tr>
-<td><strong>Health check</strong></td>
-<td>A probe that marks a target healthy or unhealthy</td>
-</tr>
-<tr>
-<td><strong>Application Load Balancer</strong></td>
-<td>Works at layer 7, for HTTP and HTTPS</td>
-</tr>
-<tr>
-<td><strong>Network Load Balancer</strong></td>
-<td>Works at layer 4, for TCP and very high performance</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>An ALB needs subnets in <strong>at least two Availability Zones</strong>.</li>
-<li>Use <strong>path-based</strong> or <strong>host-based</strong> rules to send <code>/api</code> and <code>/images</code> to different target groups.</li>
-<li>Let the load balancer's security group accept internet traffic, and let the <strong>instances accept traffic only from the load balancer's security group</strong>.</li>
-<li>Put HTTPS on the listener with a certificate from AWS Certificate Manager.</li>
-<li>Point your domain at the load balancer with a Route 53 <strong>alias record</strong>.</li>
-<li>Combine it with <strong>Auto Scaling</strong> so the number of targets follows demand.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Launch <strong>two EC2 instances</strong> in different subnets and Availability Zones. In the user data, install a web server and write a page that shows the instance name.</li>
-<li>Create a <strong>security group</strong> for the load balancer that allows HTTP from anywhere.</li>
-<li>Allow HTTP on the instance security group <strong>only from the load balancer's security group</strong>.</li>
-<li>Open <strong>EC2 &gt; Target Groups</strong> and create a group for <strong>instances</strong> with HTTP port 80 and the health check path <code>/</code>. Add the two instances.</li>
-<li>Create an <strong>Application Load Balancer</strong> that is internet-facing, choose both Availability Zones, and add a listener on port 80 that forwards to the target group.</li>
-<li>Wait until the targets show <strong>healthy</strong>, then open the load balancer's DNS name and refresh a few times to see both instances answer.</li>
-<li>Stop one instance and watch its health check fail while the page keeps working.</li>
-<li>Clean up: delete the load balancer, the target group, and terminate the instances, because a load balancer has an hourly charge.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Choosing subnets in only one Availability Zone.</li>
-<li>Opening the instances to the internet instead of only to the load balancer.</li>
-<li>Using a health check path that returns an error, so every target looks unhealthy.</li>
-<li>Forgetting that the load balancer costs money while it exists.</li>
-<li>Sending HTTPS traffic to a listener that has no certificate.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>A load balancer spreads traffic and hides failed targets.</li>
-<li>Health checks and multiple Availability Zones give you resilience.</li>
-<li>Keep instances private to the load balancer's security group.</li>
-<li>Delete practice load balancers when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Testing and Debugging: Debug Runs, Flow Tests and Admin II Interview Q&A]]></title><description><![CDATA[A flow that works in your head can still fail on real data. Debug runs and Flow Tests let you check a flow before users see it, and Admin II interviews ask…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-testing-and-debugging-debug-runs-flow-tests-and-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-testing-and-debugging-debug-runs-flow-tests-and-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 30 Nov 2026 15:08:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/514403f8-2bbf-4ef6-8282-301012c2e17f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A flow that works in your head can still fail on real data. Debug runs and Flow Tests let you check a flow before users see it, and Admin II interviews ask how you would prove a flow works.</em></p>
-<hr />
-<h2>Flow Testing at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Debug</strong></td>
-<td>Runs the flow in Flow Builder with test input</td>
-<td>Shows each element and variable value</td>
-</tr>
-<tr>
-<td><strong>Rollback mode</strong></td>
-<td>Debug without saving changes</td>
-<td>Turn it on for flows that write data</td>
-</tr>
-<tr>
-<td><strong>Flow Test</strong></td>
-<td>A saved test for a record-triggered flow</td>
-<td>Can be run again after every change</td>
-</tr>
-<tr>
-<td><strong>Assertion</strong></td>
-<td>A check on the result of a test</td>
-<td>The test fails if it is not true</td>
-</tr>
-<tr>
-<td><strong>Error email</strong></td>
-<td>Tells you when a flow fails</td>
-<td>Check it after you go live</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. How do you test a flow before activating it?</h3>
-<p>Use <strong>Debug</strong> in Flow Builder. You pick a record or enter input values, run the flow, and see the path it took and the values of its variables.</p>
-<blockquote>
-<p><strong>Tip:</strong> Debug first, then activate.</p>
-</blockquote>
-<h3>2. What is rollback mode?</h3>
-<p>A debug option that runs the flow but <strong>does not save</strong> the data changes it makes. It lets you try a flow that creates, updates or deletes records without leaving test data behind.</p>
-<blockquote>
-<p><strong>Tip:</strong> Keep it on when you debug in a real org.</p>
-</blockquote>
-<h3>3. What is a Flow Test?</h3>
-<p>A <strong>saved test</strong> for a record-triggered flow. You set the record values to start with, and add <strong>assertions</strong> about what should be true after the flow runs.</p>
-<blockquote>
-<p><strong>Tip:</strong> Think of it as a unit test you can run again and again.</p>
-</blockquote>
-<h3>4. Why use Flow Tests when Debug exists?</h3>
-<p>Debug is a manual check. A <strong>Flow Test is repeatable</strong>, so after you change the flow you can run it again and see if anything broke.</p>
-<blockquote>
-<p><strong>Tip:</strong> Re-run the tests after every edit.</p>
-</blockquote>
-<h3>5. How do you find out when a live flow fails?</h3>
-<p>Check the <strong>flow error email</strong>, <strong>Paused and Failed Flow Interviews</strong> in Setup, and <strong>debug logs</strong> for the user.</p>
-<blockquote>
-<p><strong>Tip:</strong> Add a fault path so errors are handled and not silent.</p>
-</blockquote>
-<h3>6. Where should you test?</h3>
-<p>In a <strong>sandbox</strong> first. Flow Tests are metadata, so they can be deployed with the flow. Check the current Salesforce documentation for what each test type supports.</p>
-<blockquote>
-<p><strong>Tip:</strong> Never use production as your test lab.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A record-triggered flow sets the Rating on new Accounts, but some Accounts get the wrong value. How do you find the problem?"</strong></p>
-<ol>
-<li>Open the flow in <strong>Flow Builder</strong> and click <strong>Debug</strong></li>
-<li>Pick an affected record and turn on <strong>rollback mode</strong></li>
-<li>Follow the path and check the <strong>Decision</strong> and the values it used</li>
-<li>Fix the condition and debug again</li>
-<li>Add a <strong>Flow Test</strong> with assertions so the bug cannot come back silently</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and pick <strong>Record-Triggered Flow</strong>.</li>
-<li>Choose <strong>Account</strong>, trigger on <strong>A record is created</strong>, and use <strong>Fast Field Updates</strong> (before-save).</li>
-<li>Add a condition: <strong>Industry</strong> equals <strong>Technology</strong>.</li>
-<li>Add an <strong>Assignment</strong> (or Update Records for the triggering record) that sets <strong>Rating</strong> to <code>Hot</code>.</li>
-<li>Click <strong>Debug</strong>, enter an Account with Industry = Technology, keep <strong>rollback mode</strong> on, and run it. Check the path and the result.</li>
-<li>Save the flow, then choose <strong>Test</strong> and create a new test with Industry = Technology and an assertion that Rating equals <code>Hot</code>.</li>
-<li>Run the test and check that it passes. Change the assertion to a wrong value and see it fail.</li>
-<li>Clean up: delete the test, and deactivate or delete the flow.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Activating a flow without ever running Debug.</li>
-<li>Debugging a flow that writes data without rollback mode.</li>
-<li>Testing only the happy path and never a record that should be skipped.</li>
-<li>Skipping a fault path, so failures only show up in error emails.</li>
-<li>Testing in production instead of a sandbox.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Debug</strong> = run in Flow Builder and watch the path</li>
-<li><strong>Rollback mode</strong> = do not save the changes</li>
-<li><strong>Flow Test</strong> = saved test for a record-triggered flow</li>
-<li><strong>Assertion</strong> = what must be true afterwards</li>
-<li><strong>After go-live</strong> = error emails and failed interviews</li>
-<li><strong>Where</strong> = sandbox first</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Debug before you activate, with rollback mode on.</li>
-<li>Flow Tests make checks repeatable.</li>
-<li>Test the paths that should not run, not just the ones that should.</li>
-<li>Check error emails and failed interviews after go-live.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. How do you test your flows? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
