@@ -1,4 +1,173 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 07:08:06 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon ECS and Fargate Basics: Tasks, Services and Running Containers Without Servers]]></title><description><![CDATA[Amazon ECS, the Elastic Container Service, runs your containers on AWS. You describe the container in a task definition, tell ECS how many copies to run…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers</guid><category><![CDATA[AWS]]></category><category><![CDATA[ECS]]></category><category><![CDATA[containers]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:07:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2671a680-bcab-4bd5-92a1-77cb6cbaa1c4.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon ECS, the Elastic Container Service, runs your containers on AWS. You describe the container in a task definition, tell ECS how many copies to run, and it keeps them running. With AWS Fargate you do not manage any servers, because AWS provides the compute for each task.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 07:20:54 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon ECR Basics: Repositories, Image Tags and Lifecycle Policies]]></title><description><![CDATA[Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</guid><category><![CDATA[AWS]]></category><category><![CDATA[ecr]]></category><category><![CDATA[containers]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:20:45 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/039609b8-f1fb-472f-8934-7fd01e31300f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they start containers. Think of it as a private shelf for your images, with access controlled by IAM.</p>
+<h2>What it does</h2>
+<ul>
+<li>Stores <strong>Docker and OCI images</strong> in private repositories.</li>
+<li>Lets IAM decide who can push and pull.</li>
+<li>Can scan images for known vulnerabilities.</li>
+<li>Can clean up old images automatically with lifecycle policies.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Registry</strong></td>
+<td>Your account's ECR space in a Region</td>
+</tr>
+<tr>
+<td><strong>Repository</strong></td>
+<td>A named place that holds the versions of one image</td>
+</tr>
+<tr>
+<td><strong>Image tag</strong></td>
+<td>A label such as v1 or 1.4.2 that points to an image</td>
+</tr>
+<tr>
+<td><strong>Digest</strong></td>
+<td>A unique ID of the exact image content</td>
+</tr>
+<tr>
+<td><strong>Lifecycle policy</strong></td>
+<td>Rules that expire old or untagged images</td>
+</tr>
+<tr>
+<td><strong>Image scanning</strong></td>
+<td>A check for known vulnerabilities in an image</td>
+</tr>
+<tr>
+<td><strong>Authorization token</strong></td>
+<td>A short-lived login used by Docker to push and pull</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Repositories are <strong>private</strong> by default, and access is controlled with IAM and repository policies.</li>
+<li>A tag can be moved to a new image, while a <strong>digest</strong> never changes, so use digests or unique tags for repeatable deployments.</li>
+<li><strong>Tag immutability</strong> stops anyone from overwriting a tag that already exists.</li>
+<li>Lifecycle policies keep storage tidy, for example by keeping only the last ten images.</li>
+<li>Images are stored in one Region, and you can set up replication if you need copies elsewhere.</li>
+<li>Pushing needs a login with a short-lived token from the AWS CLI.</li>
+<li>Check the current features, limits and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>Amazon ECR &gt; Repositories &gt; Create repository</strong>, name it <code>practice-app</code>, keep it <strong>Private</strong>.</li>
+<li>Turn on <strong>Tag immutability</strong> and <strong>Scan on push</strong>, then create it.</li>
+<li>Open the repository and choose <strong>View push commands</strong>.</li>
+<li>On your computer, log in with the AWS CLI command it shows, then build, tag and push a small image.</li>
+<li>Refresh the repository and check the tag, the digest and the scan result.</li>
+<li>Open <strong>Lifecycle policies</strong>, add a rule that expires untagged images after a few days.</li>
+<li>Try pushing the same tag again and see that immutability blocks it.</li>
+<li>Clean up: delete the images and then the repository.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using the latest tag in production, so you cannot tell which version runs.</li>
+<li>Leaving old images forever and paying for the storage.</li>
+<li>Giving broad push permissions to too many users.</li>
+<li>Forgetting that the login token expires.</li>
+<li>Pushing to the wrong Region.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>ECR is the private home for your container images.</li>
+<li>Use unique tags or digests, and turn on tag immutability.</li>
+<li>Add a lifecycle policy to clean up old images.</li>
+<li>Delete practice repositories when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Trigger Order: Control Which Record-Triggered Flow Runs First, with Admin II Interview Q&A]]></title><description><![CDATA[When one object has several record-triggered flows, the order they run in matters. If one flow sets a field and another reads it, the wrong order gives…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:17:05 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/179b38dd-0aa1-4503-b8ba-bbd79ede27c1.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>When one object has several record-triggered flows, the order they run in matters. If one flow sets a field and another reads it, the wrong order gives wrong results. Flow Trigger Order lets you decide which flow runs first instead of leaving it to chance.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Trigger order value</strong></td>
+<td>A number on a record-triggered flow that sets when it runs</td>
+</tr>
+<tr>
+<td><strong>Before-save flow</strong></td>
+<td>Runs before the record is saved and can update its own fields</td>
+</tr>
+<tr>
+<td><strong>After-save flow</strong></td>
+<td>Runs after the record is saved and can touch related records</td>
+</tr>
+<tr>
+<td><strong>Flow Trigger Explorer</strong></td>
+<td>A Setup page that lists the flows for an object and lets you set the order</td>
+</tr>
+<tr>
+<td><strong>Lower number</strong></td>
+<td>Runs earlier</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. Why does flow order matter?</strong>
+Several flows can fire on the same save. If they depend on each other, such as one flow setting a status that another reads, the order decides the result.</p>
+<p><strong>2. What is Flow Trigger Order?</strong>
+It is a setting on a record-triggered flow that tells Salesforce when to run it compared with the other flows on the same object and trigger. Flows with a lower number run first.</p>
+<p><strong>3. Where do I set it?</strong>
+Use <strong>Flow Trigger Explorer</strong> in Setup, or the flow's properties. The explorer shows the flows for an object in the order they will run. Check the current documentation for the exact range of values and the steps.</p>
+<p><strong>4. Do before-save and after-save flows share one order?</strong>
+No. Before-save flows run before after-save flows, so the order number only sorts flows of the same type against each other.</p>
+<p><strong>5. What happens to flows with no value?</strong>
+They run after the flows that have a value in the early range, and there is no guaranteed order among them. If order matters, give each flow a number.</p>
+<p><strong>6. Is there a better fix than ordering?</strong>
+Often yes. Fewer flows per object are easier to reason about. Combine related logic into one flow when you can, and use trigger order for the cases that stay separate.</p>
+<p><strong>Tips</strong></p>
+<ul>
+<li>Leave gaps in your numbers, such as 10, 20, 30, so you can insert a flow later.</li>
+<li>Write the intended order in the flow description.</li>
+<li>Re-check the order after you add or deactivate a flow.</li>
+</ul>
+<h2>Scenario</h2>
+<p>On Opportunity, one flow sets a <strong>Priority</strong> field when the amount is large, and another flow creates a task that depends on that priority. Sometimes the task is created with the wrong priority. The fix: make the priority flow a before-save flow, give the task flow a higher number, and confirm the order in Flow Trigger Explorer.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Create a sandbox or Developer Edition org and open <strong>Setup &gt; Flows</strong>.</li>
+<li>Build a before-save record-triggered flow on <strong>Opportunity</strong> that sets a custom text field to <code>First</code>.</li>
+<li>Build a second before-save flow on the same object that sets the same field to <code>Second</code>.</li>
+<li>Save a test Opportunity and note which value ends up on the field.</li>
+<li>Open <strong>Flow Trigger Explorer</strong>, choose Opportunity and the before-save trigger.</li>
+<li>Set the order so the flow you want runs last, then save.</li>
+<li>Save a test Opportunity again and confirm the field now shows the value from the last flow.</li>
+<li>Clean up: deactivate or delete the practice flows and the test record.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Assuming flows run in the order they were created.</li>
+<li>Setting a number but forgetting that before-save and after-save are sorted separately.</li>
+<li>Leaving two flows with no value and depending on a fixed order.</li>
+<li>Using order to hide a design that should be one flow.</li>
+<li>Not testing after a new flow is activated.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li><strong>Lower number</strong> runs earlier.</li>
+<li><strong>Before-save</strong> runs before <strong>after-save</strong>.</li>
+<li><strong>No value</strong> means no guaranteed order.</li>
+<li><strong>Flow Trigger Explorer</strong> shows the real order.</li>
+<li><strong>Test</strong> by saving a record twice.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Set the order when one flow depends on another.</li>
+<li>Use gaps in the numbers and describe the plan.</li>
+<li>Prefer fewer flows per object.</li>
+<li>Always confirm the order in Flow Trigger Explorer.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon ECS and Fargate Basics: Tasks, Services and Running Containers Without Servers]]></title><description><![CDATA[Amazon ECS, the Elastic Container Service, runs your containers on AWS. You describe the container in a task definition, tell ECS how many copies to run…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers</guid><category><![CDATA[AWS]]></category><category><![CDATA[ECS]]></category><category><![CDATA[containers]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:07:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2671a680-bcab-4bd5-92a1-77cb6cbaa1c4.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon ECS, the Elastic Container Service, runs your containers on AWS. You describe the container in a task definition, tell ECS how many copies to run, and it keeps them running. With AWS Fargate you do not manage any servers, because AWS provides the compute for each task.</p>
 <h2>What it does</h2>
 <ul>
 <li>Runs <strong>Docker containers</strong> without you building your own orchestration.</li>
@@ -1824,207 +1993,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. What is the biggest record count you have tested a flow with? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon RDS Basics: Managed Databases, Multi-AZ, Read Replicas and Backups]]></title><description><![CDATA[Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-rds-basics-managed-databases-multi-az-read-replicas-and-backups</guid><category><![CDATA[AWS]]></category><category><![CDATA[rds]]></category><category><![CDATA[database]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 02 Dec 2026 11:47:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fb8edae9-4be9-4b13-987a-ba6bdc824229.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon RDS runs a managed relational database for you. AWS handles the server, patching, backups and failover, and you choose the engine, size and settings. It is the usual next step after you have an app that scales and needs a database behind it.</p>
-<h2>What it does</h2>
-<ul>
-<li>Runs engines such as <strong>MySQL, PostgreSQL, MariaDB, Oracle and SQL Server</strong>, and Amazon Aurora.</li>
-<li>Takes <strong>automated backups</strong> and lets you restore to a point in time.</li>
-<li>Can keep a standby copy in another Availability Zone with <strong>Multi-AZ</strong>.</li>
-<li>Can add <strong>read replicas</strong> to spread read traffic.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>DB instance</strong></td>
-<td>The managed database server</td>
-</tr>
-<tr>
-<td><strong>DB subnet group</strong></td>
-<td>The subnets, in at least two Availability Zones, where RDS can place the database</td>
-</tr>
-<tr>
-<td><strong>Multi-AZ</strong></td>
-<td>A standby copy in another zone for automatic failover</td>
-</tr>
-<tr>
-<td><strong>Read replica</strong></td>
-<td>A copy that serves read-only queries to take load off the main database</td>
-</tr>
-<tr>
-<td><strong>Automated backups and snapshots</strong></td>
-<td>Daily backups with a retention period, plus manual snapshots you keep</td>
-</tr>
-<tr>
-<td><strong>Parameter group</strong></td>
-<td>The engine settings you can change</td>
-</tr>
-<tr>
-<td><strong>Security group</strong></td>
-<td>Controls who can connect to the database port</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Keep the database in <strong>private subnets</strong> and do not make it publicly accessible.</li>
-<li>Allow access only from your application's <strong>security group</strong>.</li>
-<li><strong>Multi-AZ</strong> is for availability and failover. <strong>Read replicas</strong> are for read performance. They are not the same thing.</li>
-<li>Turn on <strong>automated backups</strong> and pick a retention period that fits your needs.</li>
-<li>Turn on <strong>encryption at rest</strong> when you create the database, because it is chosen at creation time.</li>
-<li>Store the database password in <strong>Secrets Manager</strong> instead of in your code.</li>
-<li>Check the current pricing and free tier rules, because a running database costs money even when idle.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>RDS &gt; Subnet groups</strong> and create a subnet group with private subnets in two Availability Zones.</li>
-<li>Create a security group that allows the database port only from your web server's security group.</li>
-<li>Choose <strong>Create database</strong>, pick <strong>MySQL or PostgreSQL</strong>, and use the <strong>Free tier</strong> template if it is available to you.</li>
-<li>Choose a small instance class, turn off <strong>public access</strong>, and select your subnet group and security group.</li>
-<li>Leave <strong>automated backups</strong> and <strong>encryption</strong> on.</li>
-<li>Wait until the status is <strong>Available</strong>, then connect from your EC2 instance with a client.</li>
-<li>Take a <strong>manual snapshot</strong> and look at the restore option.</li>
-<li>Clean up: delete the database, choose whether to keep a final snapshot, and delete the snapshots you do not need.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Making the database publicly accessible.</li>
-<li>Opening the database port to the whole internet instead of to the app's security group.</li>
-<li>Thinking Multi-AZ is a read replica, or the other way round.</li>
-<li>Forgetting that encryption must be chosen when the database is created.</li>
-<li>Leaving the database running after practice and paying for it.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>RDS is a managed relational database, so AWS does the servers and backups.</li>
-<li>Keep it private and open the port only to your app.</li>
-<li>Multi-AZ is for failover, read replicas are for reads.</li>
-<li>Delete the practice database and snapshots when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow HTTP Callouts: Call an External API from a Flow, with Admin II Interview Q&A]]></title><description><![CDATA[Admins are often asked to connect Salesforce to another system without writing Apex. Flow can now call an external API for you, and Admin II interviews ask…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-http-callouts-call-an-external-api-from-a-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-http-callouts-call-an-external-api-from-a-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 02 Dec 2026 11:45:35 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/364236cb-be26-40b7-8973-5b368c3b82c2.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Admins are often asked to connect Salesforce to another system without writing Apex. Flow can now call an external API for you, and Admin II interviews ask how you set it up safely.</em></p>
-<hr />
-<h2>Flow Callouts at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Named Credential</strong></td>
-<td>Stores the endpoint URL and how to sign in</td>
-<td>Keeps secrets out of the flow</td>
-</tr>
-<tr>
-<td><strong>External Credential</strong></td>
-<td>Holds the authentication details</td>
-<td>Linked to a Named Credential</td>
-</tr>
-<tr>
-<td><strong>HTTP Callout</strong></td>
-<td>A Flow action that sends a request to an API</td>
-<td>Built from the Named Credential</td>
-</tr>
-<tr>
-<td><strong>External Service</strong></td>
-<td>Turns an API description (OpenAPI) into flow actions</td>
-<td>Good when you have a schema</td>
-</tr>
-<tr>
-<td><strong>Response</strong></td>
-<td>The data that comes back</td>
-<td>Map it to flow variables</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. Why would you call an external API from a flow?</h3>
-<p>To get or send data in another system as part of an automation, for example to check an address, create a ticket in a support tool, or look up an order, without writing Apex.</p>
-<blockquote>
-<p><strong>Tip:</strong> Say "clicks, not code" and mention that complex cases may still need Apex.</p>
-</blockquote>
-<h3>2. What is a Named Credential?</h3>
-<p>A setup record that stores the <strong>endpoint</strong> of the external system and how Salesforce <strong>authenticates</strong> to it. The flow refers to it by name, so no URL or password is typed into the flow.</p>
-<blockquote>
-<p><strong>Tip:</strong> Never hard-code keys or passwords in a flow.</p>
-</blockquote>
-<h3>3. What is the difference between an HTTP Callout action and an External Service?</h3>
-<p>An <strong>HTTP Callout</strong> action is set up by describing the request and response yourself. An <strong>External Service</strong> is created by importing an API description (OpenAPI), and it gives you ready-made actions for each operation.</p>
-<blockquote>
-<p><strong>Tip:</strong> Have an OpenAPI file? Use External Service. Otherwise use an HTTP Callout.</p>
-</blockquote>
-<h3>4. Can you call an API from any flow at any time?</h3>
-<p>No. Callouts are not allowed in some places, and a record-triggered flow that runs before the save cannot make one. Check the current documentation for which flow types and paths allow callouts, and use an <strong>asynchronous path</strong> or a scheduled approach where needed.</p>
-<blockquote>
-<p><strong>Tip:</strong> In an after-save flow, use the asynchronous path for callouts.</p>
-</blockquote>
-<h3>5. What happens when the API fails?</h3>
-<p>The flow action fails, so add a <strong>fault path</strong> that logs the error or tells the user. Also remember the callout has limits, such as a timeout.</p>
-<blockquote>
-<p><strong>Tip:</strong> Every callout needs a fault path.</p>
-</blockquote>
-<h3>6. How do you test it safely?</h3>
-<p>Point the Named Credential at a <strong>sandbox or test endpoint</strong>, run a debug in Flow Builder, and check the response values before activating.</p>
-<blockquote>
-<p><strong>Tip:</strong> Never test against a production system with real data first.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"When an Account is created, a billing system must create a matching customer and the Account must store the returned customer ID. How do you build it?"</strong></p>
-<ol>
-<li>Create an <strong>External Credential and Named Credential</strong> for the billing system, and give users access with a permission set</li>
-<li>Create a <strong>record-triggered flow</strong> on Account, after save</li>
-<li>Use the <strong>asynchronous path</strong> and add an <strong>HTTP Callout</strong> action that sends the Account name</li>
-<li>Save the <strong>customer ID</strong> from the response into a variable</li>
-<li>Add an <strong>Update Records</strong> element to store it, add a <strong>fault path</strong>, and test in a sandbox</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Pick a free public test API that needs no key, and check its terms of use.</li>
-<li>Go to <strong>Setup &gt; Named Credentials</strong> and create a Named Credential for its base URL (an External Credential is needed for the setup, with no authentication if the API allows it).</li>
-<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and create a <strong>screen flow</strong> with a text input.</li>
-<li>Add an <strong>HTTP Callout</strong> action, choose your Named Credential, set the method to <strong>GET</strong>, and set a sample path.</li>
-<li>Define a sample response so the flow can read the values, and save the action.</li>
-<li>Show a value from the response on a final screen.</li>
-<li>Run <strong>Debug</strong> and check the result.</li>
-<li>Clean up: delete the flow and the credentials you created.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Typing a URL, key or password directly into a flow.</li>
-<li>Forgetting to give users access to the credential, so the callout fails for them.</li>
-<li>Adding a callout before the record is saved.</li>
-<li>Skipping a fault path for API errors and timeouts.</li>
-<li>Testing against a live production system.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Named Credential</strong> = where and how to connect</li>
-<li><strong>HTTP Callout</strong> = flow action that calls an API</li>
-<li><strong>External Service</strong> = actions built from an OpenAPI file</li>
-<li><strong>Async path</strong> = where callouts belong in after-save flows</li>
-<li><strong>Fault path</strong> = handles API failure</li>
-<li><strong>Sandbox first</strong> = test safely</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Flow can call external APIs without Apex.</li>
-<li>Keep endpoints and secrets in Named Credentials.</li>
-<li>Use asynchronous paths for callouts after save, and add fault paths.</li>
-<li>Check the current documentation for availability, limits and editions.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. Which system would you connect to Salesforce first? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
