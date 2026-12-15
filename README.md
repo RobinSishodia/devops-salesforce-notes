@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 119
+Total posts in this repo: 121
 
-## 📚 Salesforce (59 in this repo)
+## 📚 Salesforce (60 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 60 | 2026-12-15 | [Salesforce Flow Custom Errors: Stop a Save with a Clear Message, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/60-2026-12-15-salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a.md) |
 | 59 | 2026-12-15 | [Salesforce Flow Trigger Order: Control Which Record-Triggered Flow Runs First, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/59-2026-12-15-salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a.md) |
 | 58 | 2026-12-15 | [Salesforce Flow Prior Values: Run a Flow Only When a Field Changes, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-prior-values-run-a-flow-only-when-a-field-changes-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/58-2026-12-15-salesforce-flow-prior-values-run-a-flow-only-when-a-field-changes-with-admin-ii-interview-q-a.md) |
 | 57 | 2026-12-10 | [Salesforce Flow Custom Metadata: Stop Hard-Coding Values in Your Flows, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-custom-metadata-stop-hard-coding-values-in-your-flows-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/57-2026-12-10-salesforce-flow-custom-metadata-stop-hard-coding-values-in-your-flows-with-admin-ii-interview-q-a.md) |
@@ -79,10 +80,11 @@ Total posts in this repo: 119
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (59 in this repo)
+## 📚 DevOps & AWS (60 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 74 | 2026-12-15 | [AWS CodePipeline Basics: Stages, Actions and Artifacts](https://sishodiarobin.hashnode.dev/aws-codepipeline-basics-stages-actions-and-artifacts) | `AWS` `CodePipeline` `CICD` `Devops` | [Markdown](posts/devops/74-2026-12-15-aws-codepipeline-basics-stages-actions-and-artifacts.md) |
 | 73 | 2026-12-15 | [Amazon ECR Basics: Repositories, Image Tags and Lifecycle Policies](https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies) | `AWS` `ecr` `containers` `Devops` | [Markdown](posts/devops/73-2026-12-15-amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies.md) |
 | 72 | 2026-12-15 | [Amazon ECS and Fargate Basics: Tasks, Services and Running Containers Without Servers](https://sishodiarobin.hashnode.dev/amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers) | `AWS` `ECS` `containers` `Devops` | [Markdown](posts/devops/72-2026-12-15-amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers.md) |
 | 71 | 2026-12-10 | [Amazon SNS Basics: Topics, Subscriptions and Fan-Out](https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out) | `AWS` `sns` `serverless` `Devops` | [Markdown](posts/devops/71-2026-12-10-amazon-sns-basics-topics-subscriptions-and-fan-out.md) |
