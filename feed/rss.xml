@@ -1,4 +1,173 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 07:20:54 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon ECR Basics: Repositories, Image Tags and Lifecycle Policies]]></title><description><![CDATA[Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</guid><category><![CDATA[AWS]]></category><category><![CDATA[ecr]]></category><category><![CDATA[containers]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:20:45 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/039609b8-f1fb-472f-8934-7fd01e31300f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they start containers. Think of it as a private shelf for your images, with access controlled by IAM.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 07:29:39 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS CodePipeline Basics: Stages, Actions and Artifacts]]></title><description><![CDATA[AWS CodePipeline is a continuous delivery service. It connects the steps of getting code to production, such as pulling the source, building it, testing it…]]></description><link>https://sishodiarobin.hashnode.dev/aws-codepipeline-basics-stages-actions-and-artifacts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-codepipeline-basics-stages-actions-and-artifacts</guid><category><![CDATA[AWS]]></category><category><![CDATA[CodePipeline]]></category><category><![CDATA[CI/CD]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:29:28 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/a9cdd523-a2dd-45a3-8290-fb0ff1e14a58.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS CodePipeline is a continuous delivery service. It connects the steps of getting code to production, such as pulling the source, building it, testing it and deploying it, and runs them in order every time something changes.</p>
+<h2>What it does</h2>
+<ul>
+<li>Models your release process as a <strong>pipeline</strong> of stages.</li>
+<li>Starts automatically when the source changes.</li>
+<li>Passes the output of one step to the next as an <strong>artifact</strong>.</li>
+<li>Works with CodeBuild, CodeDeploy, CloudFormation, ECS, S3 and more.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pipeline</strong></td>
+<td>The whole release workflow</td>
+</tr>
+<tr>
+<td><strong>Stage</strong></td>
+<td>A group of actions, such as Source, Build or Deploy</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>One task inside a stage, such as running a build</td>
+</tr>
+<tr>
+<td><strong>Artifact</strong></td>
+<td>The files passed from one action to the next, stored in S3</td>
+</tr>
+<tr>
+<td><strong>Transition</strong></td>
+<td>The link between stages that can be enabled or disabled</td>
+</tr>
+<tr>
+<td><strong>Approval action</strong></td>
+<td>A pause until a person approves the release</td>
+</tr>
+<tr>
+<td><strong>Service role</strong></td>
+<td>The IAM role CodePipeline uses to do its work</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>A typical pipeline has <strong>Source, Build and Deploy</strong> stages.</li>
+<li>The source can be a repository such as GitHub, CodeCommit or an S3 bucket.</li>
+<li>Artifacts are kept in an <strong>S3 bucket</strong> that the pipeline uses.</li>
+<li>Add a <strong>manual approval</strong> before production when a person should check first.</li>
+<li>CodePipeline orchestrates the steps, while services such as <strong>CodeBuild</strong> do the actual work.</li>
+<li>Give the service role only the permissions it needs.</li>
+<li>Check the current pipeline types, limits and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>CodePipeline &gt; Create pipeline</strong> and name it <code>practice-pipeline</code>.</li>
+<li>Choose a simple source, such as an S3 bucket or a repository you own.</li>
+<li>Add a <strong>Build</strong> stage with CodeBuild, or skip it for a first try.</li>
+<li>Add a <strong>Deploy</strong> stage that copies files to an S3 bucket.</li>
+<li>Create the pipeline and watch the first run go through each stage.</li>
+<li>Change a file in the source and watch the pipeline start again.</li>
+<li>Optional: add a <strong>manual approval</strong> action before the Deploy stage.</li>
+<li>Clean up: delete the pipeline, the artifact bucket contents and the practice resources.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Giving the service role broad permissions.</li>
+<li>Leaving old artifacts in S3 forever.</li>
+<li>Skipping an approval step before production.</li>
+<li>Forgetting that a failed action stops the stages after it.</li>
+<li>Not deleting the practice pipeline.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>A pipeline is stages, and stages are actions.</li>
+<li>Artifacts carry files from one step to the next.</li>
+<li>Add an approval before production if people need to check.</li>
+<li>Delete practice pipelines and artifacts when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Custom Errors: Stop a Save with a Clear Message, with Admin II Interview Q&A]]></title><description><![CDATA[A validation rule is not the only way to stop a bad save. In a record-triggered flow you can use the Custom Error element to block the save and show the…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:28:00 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/7ef74f39-b321-4047-b387-9902d08ee48e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A validation rule is not the only way to stop a bad save. In a record-triggered flow you can use the <strong>Custom Error</strong> element to block the save and show the user a clear message. It is useful when the check needs logic that a validation rule cannot express.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Custom Error element</strong></td>
+<td>A flow element that stops the save and shows a message</td>
+</tr>
+<tr>
+<td><strong>Error message</strong></td>
+<td>The text the user sees, which you write yourself</td>
+</tr>
+<tr>
+<td><strong>Where it shows</strong></td>
+<td>At the top of the page or next to a specific field</td>
+</tr>
+<tr>
+<td><strong>Where it runs</strong></td>
+<td>In record-triggered flows, so check the current documentation for the exact types</td>
+</tr>
+<tr>
+<td><strong>Rollback</strong></td>
+<td>The record is not saved when the error is shown</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What does the Custom Error element do?</strong>
+It stops the save and shows a message to the user. The record is not saved until the problem is fixed.</p>
+<p><strong>2. How is it different from a validation rule?</strong>
+A validation rule is a single formula on one object. A flow can look up other records, use decisions and loops, and then raise an error only when the whole check fails.</p>
+<p><strong>3. Can I show the message on a field?</strong>
+Yes. You can choose to show the message at the top of the page or against a field you pick. Field-level messages are easier for the user to act on.</p>
+<p><strong>4. Which flow should I use it in?</strong>
+Use it in a record-triggered flow on the object where the save should be blocked. Before-save flows are quick for simple checks, and after-save flows can check related records. Confirm the supported cases in the current documentation.</p>
+<p><strong>5. How do I keep the message useful?</strong>
+Say what is wrong and how to fix it, for example "Close all open tasks before closing this case."</p>
+<p><strong>6. Should I still use validation rules?</strong>
+Yes, when a simple formula is enough. They are easier to read and maintain. Use the Custom Error element when you need lookups or several conditions.</p>
+<p><strong>Tips</strong></p>
+<ul>
+<li>Put the Custom Error after a Decision so it only fires when needed.</li>
+<li>Give each error a unique, readable message.</li>
+<li>Test with a record that should pass and one that should fail.</li>
+</ul>
+<h2>Scenario</h2>
+<p>A case should not be closed while it still has open tasks. A validation rule cannot count related tasks. A record-triggered flow looks up the open tasks, and a Decision checks whether any exist. If they do, the Custom Error element shows "Close all open tasks before closing this case" and stops the save.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open a sandbox or Developer Edition org and go to <strong>Setup &gt; Flows &gt; New Flow</strong>.</li>
+<li>Choose <strong>Record-Triggered Flow</strong> on <strong>Case</strong>, run when a record is updated, with the condition Status equals Closed.</li>
+<li>Add <strong>Get Records</strong> to find open <strong>Tasks</strong> related to the case.</li>
+<li>Add a <strong>Decision</strong> that checks whether the Get Records result is empty.</li>
+<li>On the not-empty path, add a <strong>Custom Error</strong> element with a clear message.</li>
+<li>Save, activate, and close a case that has an open task, then confirm the message appears and the save is blocked.</li>
+<li>Complete the task and close the case again to confirm it now saves.</li>
+<li>Clean up: deactivate the flow and delete the test records.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Putting the Custom Error where it fires on every save.</li>
+<li>Writing a vague message such as "Error".</li>
+<li>Forgetting that users who bulk load data will see the error too.</li>
+<li>Using a flow when a simple validation rule would do.</li>
+<li>Not testing the passing case as well as the failing case.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li><strong>Custom Error</strong> stops the save and shows a message.</li>
+<li><strong>Decision first</strong>, error second.</li>
+<li><strong>Field or top</strong> of the page for the message.</li>
+<li><strong>Clear text</strong> says what to fix.</li>
+<li><strong>Test</strong> both outcomes.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Use Custom Error when a validation rule is not enough.</li>
+<li>Always guard it with a Decision.</li>
+<li>Write messages that tell the user how to fix the problem.</li>
+<li>Test both paths before activating.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon ECR Basics: Repositories, Image Tags and Lifecycle Policies]]></title><description><![CDATA[Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</guid><category><![CDATA[AWS]]></category><category><![CDATA[ecr]]></category><category><![CDATA[containers]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:20:45 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/039609b8-f1fb-472f-8934-7fd01e31300f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they start containers. Think of it as a private shelf for your images, with access controlled by IAM.</p>
 <h2>What it does</h2>
 <ul>
 <li>Stores <strong>Docker and OCI images</strong> in private repositories.</li>
@@ -1789,208 +1958,4 @@ Often yes. Fewer flows per object are easier to reason about. Combine related lo
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. How do you tell your users that a flow needs them? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon DynamoDB Basics: Tables, Keys, Queries and On-Demand Capacity]]></title><description><![CDATA[Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-dynamodb-basics-tables-keys-queries-and-on-demand-capacity</guid><category><![CDATA[AWS]]></category><category><![CDATA[DynamoDB]]></category><category><![CDATA[NoSQL]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 03 Dec 2026 18:30:27 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f9a23d2d-a68a-4758-99ec-5dd79f877458.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon DynamoDB is a fully managed NoSQL database. There are no servers to run, it is built for fast reads and writes at any size, and you design your tables around how your app asks for data. After a relational database like RDS, it is the next database worth understanding.</p>
-<h2>What it does</h2>
-<ul>
-<li>Stores data as <strong>items</strong> (like rows) in <strong>tables</strong>, and each item is a set of <strong>attributes</strong>.</li>
-<li>Finds items quickly by their <strong>key</strong>.</li>
-<li>Scales without you managing servers.</li>
-<li>Can be billed <strong>on demand</strong> or with <strong>provisioned capacity</strong>.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Table</strong></td>
-<td>A collection of items</td>
-</tr>
-<tr>
-<td><strong>Partition key</strong></td>
-<td>The main key, used to find and spread items</td>
-</tr>
-<tr>
-<td><strong>Sort key</strong></td>
-<td>An optional second key that orders items with the same partition key</td>
-</tr>
-<tr>
-<td><strong>Item and attribute</strong></td>
-<td>One record and its fields, with no fixed schema except the key</td>
-</tr>
-<tr>
-<td><strong>Secondary index</strong></td>
-<td>A way to query by another key (global or local)</td>
-</tr>
-<tr>
-<td><strong>On-demand and provisioned</strong></td>
-<td>Pay per request, or set read and write capacity</td>
-</tr>
-<tr>
-<td><strong>TTL</strong></td>
-<td>Automatically expires items after a time you set</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Design the table from your <strong>access patterns</strong>: first decide what questions the app asks.</li>
-<li>Choose a <strong>partition key</strong> with many different values so traffic is spread evenly.</li>
-<li>Use a <strong>query</strong> with the key when you can. A <strong>scan</strong> reads the whole table and is slower and costs more.</li>
-<li><strong>On-demand</strong> mode is the simplest way to start, and you can check the current pricing before you choose.</li>
-<li>Add a <strong>secondary index</strong> only when you need a second way to look up items.</li>
-<li>Use <strong>TTL</strong> for data that should expire, such as sessions.</li>
-<li>DynamoDB is not a relational database, so it has no joins. Use RDS if you need joins and complex queries.</li>
-<li>Turn on <strong>point-in-time recovery</strong> if you need to restore the table.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>DynamoDB &gt; Tables</strong> and choose <strong>Create table</strong>.</li>
-<li>Name it <code>Orders</code>, set the partition key to <code>customerId</code> (String) and the sort key to <code>orderId</code> (String).</li>
-<li>Choose <strong>on-demand</strong> capacity and create the table.</li>
-<li>Open <strong>Explore items</strong> and create a few items with different <code>customerId</code> values.</li>
-<li>Run a <strong>query</strong> for one <code>customerId</code> and see all of that customer's orders.</li>
-<li>Run a <strong>scan</strong> and compare it with the query.</li>
-<li>Optional: turn on <strong>TTL</strong> with an attribute such as <code>expiresAt</code>.</li>
-<li>Clean up: delete the table.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Using a partition key with only a few values, so one partition gets all the traffic.</li>
-<li>Using scans for everyday lookups.</li>
-<li>Designing tables like relational tables with joins in mind.</li>
-<li>Not checking the pricing and leaving a provisioned table running with too much capacity.</li>
-<li>Forgetting to delete the practice table.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>DynamoDB is a managed NoSQL database that finds items by key.</li>
-<li>Design around your access patterns.</li>
-<li>Choose a partition key with many values, and use query instead of scan.</li>
-<li>Delete the practice table when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Governor Limits: Bulkify Your Flows and Avoid Limit Errors, with Admin II Interview Q&A]]></title><description><![CDATA[Flows that work perfectly on one test record can fail when 200 records are saved at once. Admin II interviews love governor limits, and the answer is…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-governor-limits-bulkify-your-flows-and-avoid-limit-errors-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 03 Dec 2026 18:28:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d90d75d9-0f77-4c7d-8ff9-8d7902db78ff.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Flows that work perfectly on one test record can fail when 200 records are saved at once. Admin II interviews love governor limits, and the answer is almost always "bulkify".</em></p>
-<hr />
-<h2>Flow Limits at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Idea</th>
-<th>What it means</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Governor limits</strong></td>
-<td>Caps on what one transaction can do</td>
-<td>They protect the shared platform</td>
-</tr>
-<tr>
-<td><strong>Transaction</strong></td>
-<td>One save and everything it triggers</td>
-<td>Flows, triggers and rules share the limits</td>
-</tr>
-<tr>
-<td><strong>Bulkification</strong></td>
-<td>Handling many records in one go</td>
-<td>Flow does much of it for you</td>
-</tr>
-<tr>
-<td><strong>SOQL and DML</strong></td>
-<td>Queries and saves</td>
-<td>The two limits admins hit most</td>
-</tr>
-<tr>
-<td><strong>Collections</strong></td>
-<td>A group of records in a variable</td>
-<td>Use them to save once at the end</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What are governor limits?</h3>
-<p>Limits on how many queries, saves and other operations one <strong>transaction</strong> can use. Salesforce is multi-tenant, so the limits stop one process from using too many shared resources.</p>
-<blockquote>
-<p><strong>Tip:</strong> Say "multi-tenant" and you sound like you understand why.</p>
-</blockquote>
-<h3>2. What are the two limits admins hit most often in flows?</h3>
-<p>The number of <strong>queries (Get Records)</strong> and the number of <strong>saves (Create, Update, Delete)</strong> in one transaction. Check the current documentation for the exact numbers.</p>
-<blockquote>
-<p><strong>Tip:</strong> The usual cause is a Get or Update element inside a loop.</p>
-</blockquote>
-<h3>3. What does bulkification mean in a flow?</h3>
-<p>Writing the flow so it works well when <strong>many records</strong> are saved at once. Flow bulkifies much of its work automatically, but you can still break it with elements placed in the wrong spot.</p>
-<blockquote>
-<p><strong>Tip:</strong> Think "once for all the records", not "once per record".</p>
-</blockquote>
-<h3>4. How do you avoid hitting limits inside a loop?</h3>
-<p>Do <strong>not</strong> put Get Records, Create, Update or Delete <strong>inside</strong> a loop. Inside the loop, only change values and <strong>add records to a collection</strong>. After the loop, do <strong>one</strong> Update Records on the collection.</p>
-<blockquote>
-<p><strong>Tip:</strong> Loop to prepare, save once after the loop.</p>
-</blockquote>
-<h3>5. How do you reduce queries?</h3>
-<p>Get the records you need <strong>once</strong> before the loop and reuse them, filter the query so it returns only what you need, and avoid repeating the same query in several places.</p>
-<blockquote>
-<p><strong>Tip:</strong> A filtered Get Records is cheaper than a loop of queries.</p>
-</blockquote>
-<h3>6. How do you find out which limit you hit?</h3>
-<p>Read the <strong>error message or flow fault email</strong>, run a <strong>debug</strong> with a bulk of test records, and look at the debug and logs. Then move the element out of the loop or reduce the work.</p>
-<blockquote>
-<p><strong>Tip:</strong> Always test with many records, not just one.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A record-triggered flow works for one Opportunity but fails when a data load updates 200. How do you fix it?"</strong></p>
-<ol>
-<li>Find the element that fails, which is often a <strong>Get Records or Update Records inside a loop</strong></li>
-<li>Move the <strong>Get Records before the loop</strong></li>
-<li>Inside the loop, <strong>assign values and add the record to a collection</strong></li>
-<li>After the loop, use <strong>one Update Records</strong> on the collection</li>
-<li>Add a <strong>fault path</strong>, then test with <strong>200 records</strong> in a sandbox</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Create a <strong>Number custom field</strong> on Contact called <code>Visit Count</code>.</li>
-<li>Create a <strong>record-triggered flow</strong> on Account, after save, that runs when the Account is updated.</li>
-<li>Add <strong>Get Records</strong> to get the Contacts of the Account, <strong>before</strong> any loop.</li>
-<li>Add a <strong>Loop</strong> over the Contacts. Inside it, add an <strong>Assignment</strong> that sets <code>Visit Count</code> and adds the Contact to a collection variable.</li>
-<li>After the loop, add <strong>one Update Records</strong> that uses the collection.</li>
-<li>Save and activate it, then update an Account with several Contacts and check the result.</li>
-<li>Use <strong>Debug</strong> to see how the flow runs.</li>
-<li>Clean up: deactivate the flow and delete the field and test data.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Putting Get Records or Update Records inside a loop.</li>
-<li>Testing with only one record.</li>
-<li>Running the same query several times instead of once.</li>
-<li>Skipping a fault path, so a limit error stops the whole save.</li>
-<li>Forgetting that flows, triggers and rules share one transaction and one set of limits.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Governor limits</strong> = caps per transaction</li>
-<li><strong>Bulkify</strong> = handle many records at once</li>
-<li><strong>In the loop</strong> = assign and add to a collection</li>
-<li><strong>After the loop</strong> = one save</li>
-<li><strong>Before the loop</strong> = one query</li>
-<li><strong>Test</strong> = with many records</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Governor limits protect the shared platform, so every flow must respect them.</li>
-<li>Never put queries or saves inside a loop.</li>
-<li>Collect records, then save once after the loop.</li>
-<li>Test with many records, and check the current documentation for exact limits.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. What is the biggest record count you have tested a flow with? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
