@@ -1,4 +1,206 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Thu, 10 Dec 2026 11:03:33 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon SNS Basics: Topics, Subscriptions and Fan-Out]]></title><description><![CDATA[Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</guid><category><![CDATA[AWS]]></category><category><![CDATA[sns]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 10 Dec 2026 11:03:16 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f0639ac5-cf62-426c-bfa0-2630cc18f084.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that topic gets a copy. It is a simple way to alert people, trigger other services, or fan out one event to several systems.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 07:08:06 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon ECS and Fargate Basics: Tasks, Services and Running Containers Without Servers]]></title><description><![CDATA[Amazon ECS, the Elastic Container Service, runs your containers on AWS. You describe the container in a task definition, tell ECS how many copies to run…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ecs-and-fargate-basics-tasks-services-and-running-containers-without-servers</guid><category><![CDATA[AWS]]></category><category><![CDATA[ECS]]></category><category><![CDATA[containers]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:07:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2671a680-bcab-4bd5-92a1-77cb6cbaa1c4.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon ECS, the Elastic Container Service, runs your containers on AWS. You describe the container in a task definition, tell ECS how many copies to run, and it keeps them running. With AWS Fargate you do not manage any servers, because AWS provides the compute for each task.</p>
+<h2>What it does</h2>
+<ul>
+<li>Runs <strong>Docker containers</strong> without you building your own orchestration.</li>
+<li>Starts, stops and replaces containers to match the number you ask for.</li>
+<li>Works with <strong>Fargate</strong>, where AWS manages the servers, or with <strong>EC2</strong>, where you manage them.</li>
+<li>Connects to load balancers, logs and IAM roles.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cluster</strong></td>
+<td>A logical group where your tasks and services run</td>
+</tr>
+<tr>
+<td><strong>Task definition</strong></td>
+<td>A blueprint that names the image, CPU, memory, ports and role</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>One running copy of a task definition</td>
+</tr>
+<tr>
+<td><strong>Service</strong></td>
+<td>Keeps a set number of tasks running and replaces failed ones</td>
+</tr>
+<tr>
+<td><strong>Fargate</strong></td>
+<td>A launch type where AWS runs the compute for you</td>
+</tr>
+<tr>
+<td><strong>Task role</strong></td>
+<td>The IAM role the containers use to call other AWS services</td>
+</tr>
+<tr>
+<td><strong>ECR</strong></td>
+<td>Amazon Elastic Container Registry, where you store container images</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>A <strong>task</strong> runs once and stops, while a <strong>service</strong> keeps tasks running.</li>
+<li>The <strong>task execution role</strong> lets ECS pull the image and write logs, and the <strong>task role</strong> is for your own code, so keep both least privilege.</li>
+<li>Put a service behind an <strong>Application Load Balancer</strong> to spread traffic across tasks.</li>
+<li>Send container logs to <strong>CloudWatch Logs</strong> so you can see what happened.</li>
+<li>Fargate is simple to start with, and EC2 gives you more control over the instances.</li>
+<li>Store images in <strong>ECR</strong> and avoid using the latest tag in production.</li>
+<li>Check the current limits, features and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>Amazon ECS &gt; Clusters &gt; Create cluster</strong>, name it <code>practice-cluster</code> and keep the <strong>Fargate</strong> option.</li>
+<li>Go to <strong>Task definitions &gt; Create new task definition</strong> and choose <strong>Fargate</strong>.</li>
+<li>Add one container that uses a public web server image, set the port, and keep the CPU and memory small.</li>
+<li>Open the cluster and <strong>Run new task</strong> with that definition, in the default VPC and a public subnet.</li>
+<li>Open the task, check that its status becomes <strong>Running</strong>, and look at the <strong>Logs</strong> tab.</li>
+<li>Optional: create a <strong>service</strong> with one task and stop the task to watch ECS replace it.</li>
+<li>Clean up: delete the service, stop any tasks, then delete the cluster and task definition.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Giving the task role broad permissions.</li>
+<li>Leaving tasks running after the exercise.</li>
+<li>Forgetting to open the port in the <strong>security group</strong>.</li>
+<li>Using the latest image tag, so deployments are not repeatable.</li>
+<li>Mixing up the task execution role and the task role.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>A task definition describes the container, and a service keeps it running.</li>
+<li>Fargate removes the need to manage servers.</li>
+<li>Use least-privilege roles and send logs to CloudWatch.</li>
+<li>Delete the practice resources when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Prior Values: Run a Flow Only When a Field Changes, with Admin II Interview Q&A]]></title><description><![CDATA[A record-triggered flow can run on every save, or only when something specific changes. Running only when it matters saves limits and prevents repeat…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-prior-values-run-a-flow-only-when-a-field-changes-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-prior-values-run-a-flow-only-when-a-field-changes-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:04:36 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d1be1fc0-0812-4a05-97ab-77ccc3026891.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A record-triggered flow can run on every save, or only when something specific changes. Running only when it matters saves limits and prevents repeat actions. Admin II interviews ask how you compare a field's new value with its old one.</em></p>
+<hr />
+<h2>Flow Prior Values at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>$Record</strong></td>
+<td>The record as it is now, after the change</td>
+<td>Use it for the new value</td>
+</tr>
+<tr>
+<td><strong>$Record__Prior</strong></td>
+<td>The record as it was before the update</td>
+<td>Use it for the old value</td>
+</tr>
+<tr>
+<td><strong>Entry conditions</strong></td>
+<td>Rules that decide if the flow runs at all</td>
+<td>Check before any element runs</td>
+</tr>
+<tr>
+<td><strong>Only when a record is updated to meet the conditions</strong></td>
+<td>Runs once when the conditions become true</td>
+<td>Stops repeat runs on later saves</td>
+</tr>
+<tr>
+<td><strong>Formula condition</strong></td>
+<td>A custom formula that must be true to run</td>
+<td>Handy for comparing new and old</td>
+</tr>
+</tbody></table>
+<hr />
+<h2>Interview Q&amp;A</h2>
+<h3>1. What is $Record__Prior?</h3>
+<p>It is a global variable in an update-triggered flow that holds the record's <strong>values before the change</strong>. You compare it with <strong>$Record</strong>, which holds the new values.</p>
+<blockquote>
+<p><strong>Tip:</strong> Prior is before, Record is after.</p>
+</blockquote>
+<h3>2. How do you run a flow only when a field changes?</h3>
+<p>Use <strong>entry conditions</strong> and add a formula that compares the field on <strong>$Record</strong> with the same field on <strong>$Record__Prior</strong>. The flow starts only when the two are different.</p>
+<blockquote>
+<p><strong>Tip:</strong> Compare new with old, not just new.</p>
+</blockquote>
+<h3>3. What does "only when a record is updated to meet the condition requirements" do?</h3>
+<p>It runs the flow <strong>once, when the record starts to meet the conditions</strong>, instead of on every later save while the conditions stay true. That helps stop the same action from repeating.</p>
+<blockquote>
+<p><strong>Tip:</strong> Once when it becomes true.</p>
+</blockquote>
+<h3>4. Why not just check the new value in a Decision?</h3>
+<p>A decision inside the flow runs <strong>after the flow has already started</strong>, so it still uses a run. Entry conditions stop the flow <strong>before</strong> it starts, which saves work and limits.</p>
+<blockquote>
+<p><strong>Tip:</strong> Filter at the door, not inside.</p>
+</blockquote>
+<h3>5. Can you use $Record__Prior in a create-triggered flow?</h3>
+<p>No, because a new record has <strong>no earlier version</strong>. Check the current documentation for which triggers support prior values.</p>
+<blockquote>
+<p><strong>Tip:</strong> No history on create.</p>
+</blockquote>
+<h3>6. What goes wrong with a status field and repeat emails?</h3>
+<p>If a flow sends an email whenever Status is "Closed", it sends again on every later save of a closed record. Use <strong>a change check</strong> so it runs only when the status <strong>becomes</strong> Closed.</p>
+<blockquote>
+<p><strong>Tip:</strong> Becomes, not is.</p>
+</blockquote>
+<hr />
+<h2>Scenario Question</h2>
+<p><strong>"A flow emails the owner whenever a case is Closed, but owners get several emails per case. How do you fix it?"</strong></p>
+<ol>
+<li>Open the flow and look at its <strong>entry conditions</strong></li>
+<li>Notice the flow runs on <strong>every save</strong> of a closed case</li>
+<li>Change it to run <strong>only when a record is updated to meet the conditions</strong>, or add a formula that checks <strong>$Record__Prior</strong> for a different status</li>
+<li>Save as a <strong>new version</strong> and test with a closed case saved twice</li>
+<li>Confirm that only <strong>one email</strong> is sent, then activate</li>
+</ol>
+<hr />
+<h2>Hands-On: Try It in Your Own Org</h2>
+<ol>
+<li>In a Developer Edition or sandbox org, create a <strong>record-triggered flow</strong> on <strong>Case</strong> that runs after save, for updates only.</li>
+<li>Set the entry condition <strong>Status equals Closed</strong>.</li>
+<li>Add a <strong>Create Records</strong> element that creates a <strong>Task</strong> with the subject <code>Case closed</code>.</li>
+<li>Activate the flow, close a case, then edit and save the same case again, and count the tasks.</li>
+<li>Open the flow, save a <strong>new version</strong>, and set it to run only when a record is updated to meet the conditions.</li>
+<li>Activate it and repeat the test, and compare the number of tasks.</li>
+<li>Optional: replace that setting with a formula that compares <strong>$Record</strong> with <strong>$Record__Prior</strong>.</li>
+<li>Clean up: deactivate the flow and delete the test tasks and case.</li>
+</ol>
+<hr />
+<h2>Common Mistakes</h2>
+<ul>
+<li>Running a flow on every save when it should run only on a change.</li>
+<li>Checking the new value only and forgetting the old one.</li>
+<li>Using a Decision inside the flow instead of entry conditions.</li>
+<li>Expecting prior values to exist on a newly created record.</li>
+<li>Not testing by saving the same record twice.</li>
+</ul>
+<hr />
+<h2>Quick Cheat Sheet</h2>
+<ul>
+<li><strong>$Record</strong> = the new values</li>
+<li><strong>$Record__Prior</strong> = the old values</li>
+<li><strong>Entry conditions</strong> = stop it early</li>
+<li><strong>Only when updated to meet</strong> = once, not every save</li>
+<li><strong>Becomes</strong> = not just is</li>
+<li><strong>Test twice</strong> = save the record two times</li>
+</ul>
+<hr />
+<h2>Key Takeaways</h2>
+<ul>
+<li>Compare $Record with $Record__Prior to react to a change.</li>
+<li>Use entry conditions so the flow does not start when it should not.</li>
+<li>Choose the run-once option to stop repeat actions.</li>
+<li>Always test by saving the same record more than once.</li>
+</ul>
+<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
+<p><em>Part of #120DaysOfSalesforce. How do you stop a flow from running twice? Tell me below.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon SNS Basics: Topics, Subscriptions and Fan-Out]]></title><description><![CDATA[Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</guid><category><![CDATA[AWS]]></category><category><![CDATA[sns]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 10 Dec 2026 11:03:16 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f0639ac5-cf62-426c-bfa0-2630cc18f084.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that topic gets a copy. It is a simple way to alert people, trigger other services, or fan out one event to several systems.</p>
 <h2>What it does</h2>
 <ul>
 <li>Lets a <strong>publisher</strong> send one message to a <strong>topic</strong>.</li>
@@ -1825,208 +2027,4 @@
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. Which system would you connect to Salesforce first? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon EC2 Auto Scaling: Launch Templates, Scaling Policies and Self-Healing Groups]]></title><description><![CDATA[Amazon EC2 Auto Scaling keeps the right number of EC2 instances running. It adds instances when demand goes up, removes them when demand drops, and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ec2-auto-scaling-launch-templates-scaling-policies-and-self-healing-groups</guid><category><![CDATA[AWS]]></category><category><![CDATA[auto scaling]]></category><category><![CDATA[Cloud Computing]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 01 Dec 2026 15:58:25 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/78496c9d-eeaf-40b7-a75b-81f0b8d84fd8.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EC2 Auto Scaling keeps the right number of EC2 instances running. It adds instances when demand goes up, removes them when demand drops, and replaces any instance that fails its health check. Together with the load balancer from the last post, it gives you an app that scales and heals itself.</p>
-<h2>What it does</h2>
-<ul>
-<li>Keeps a group of instances between a <strong>minimum</strong> and a <strong>maximum</strong> size.</li>
-<li><strong>Scales out</strong> when load rises and <strong>scales in</strong> when it falls.</li>
-<li><strong>Replaces unhealthy instances</strong> automatically.</li>
-<li>Spreads instances across <strong>Availability Zones</strong>.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Launch template</strong></td>
-<td>The recipe for an instance: AMI, type, security group, user data</td>
-</tr>
-<tr>
-<td><strong>Auto Scaling group (ASG)</strong></td>
-<td>The group of instances that Auto Scaling manages</td>
-</tr>
-<tr>
-<td><strong>Minimum, desired, maximum</strong></td>
-<td>The lowest, current and highest number of instances</td>
-</tr>
-<tr>
-<td><strong>Scaling policy</strong></td>
-<td>The rule that changes the desired number</td>
-</tr>
-<tr>
-<td><strong>Target tracking</strong></td>
-<td>A policy that keeps a metric, such as average CPU, near a target</td>
-</tr>
-<tr>
-<td><strong>Health check</strong></td>
-<td>EC2 status checks, or load balancer health checks, that decide if an instance is replaced</td>
-</tr>
-<tr>
-<td><strong>Cooldown and warm-up</strong></td>
-<td>Time to wait so the group does not react too fast</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Use a <strong>launch template</strong> because it is the current way to define instances, and it supports versions.</li>
-<li><strong>Target tracking</strong> is the simplest policy: for example, keep average CPU at 50 percent.</li>
-<li>Turn on <strong>ELB health checks</strong> so an instance that fails the load balancer's check is also replaced.</li>
-<li>Attach the group to a <strong>target group</strong> so new instances join the load balancer automatically.</li>
-<li>Use <strong>scheduled scaling</strong> when you know a busy time in advance.</li>
-<li>Set the <strong>minimum</strong> high enough to survive the loss of one instance or Availability Zone.</li>
-<li>Use an <strong>instance refresh</strong> to roll out a new launch template version.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Create a <strong>launch template</strong> with a small instance type, an Amazon Linux AMI, your web server security group, and user data that installs a simple web server.</li>
-<li>Open <strong>EC2 &gt; Auto Scaling Groups</strong> and choose <strong>Create Auto Scaling group</strong>. Select the launch template.</li>
-<li>Choose subnets in <strong>two Availability Zones</strong>.</li>
-<li>Attach the group to your load balancer's <strong>target group</strong> from the last post, and turn on <strong>ELB health checks</strong>.</li>
-<li>Set <strong>minimum 1, desired 2, maximum 3</strong>.</li>
-<li>Add a <strong>target tracking</strong> policy that keeps average CPU at 50 percent.</li>
-<li>Wait for two healthy instances, then <strong>terminate one</strong> by hand and watch the group start a replacement.</li>
-<li>Optional: raise the CPU on an instance for a few minutes and watch the group scale out.</li>
-<li>Clean up: delete the Auto Scaling group (this terminates its instances), then the load balancer, target group and launch template.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Setting minimum, desired and maximum all to the same number, so nothing can scale.</li>
-<li>Using only EC2 health checks, so an instance that fails the app check is never replaced.</li>
-<li>Putting every instance in one Availability Zone.</li>
-<li>A launch template with bad user data, so new instances never become healthy.</li>
-<li>Forgetting to delete the group, the load balancer and the instances after the practice.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Auto Scaling matches the number of instances to demand.</li>
-<li>Use a launch template, target tracking and ELB health checks.</li>
-<li>Use at least two Availability Zones and a sensible minimum.</li>
-<li>Delete the practice group, load balancer and instances when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Orchestration: Stages, Steps and Work Items, with Admin II Interview Q&A]]></title><description><![CDATA[Some business processes take days, involve several people, and need to wait for each other. A single flow is not built for that. Flow Orchestration is, and…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-orchestration-stages-steps-and-work-items-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-orchestration-stages-steps-and-work-items-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 01 Dec 2026 15:55:50 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fd1390fb-af0e-4b5c-95a9-75e52de1389d.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Some business processes take days, involve several people, and need to wait for each other. A single flow is not built for that. Flow Orchestration is, and Admin II interviews ask when you would use it instead of a normal flow or an approval process.</em></p>
-<hr />
-<h2>Flow Orchestration at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Orchestration</strong></td>
-<td>A process made of stages that run in order</td>
-<td>Built in Flow Builder</td>
-</tr>
-<tr>
-<td><strong>Stage</strong></td>
-<td>A phase of the process, such as Request or Review</td>
-<td>Stages run one after another</td>
-</tr>
-<tr>
-<td><strong>Background step</strong></td>
-<td>Runs an autolaunched flow automatically</td>
-<td>No person needed</td>
-</tr>
-<tr>
-<td><strong>Interactive step</strong></td>
-<td>Gives a person a task, usually a screen flow</td>
-<td>Creates a work item</td>
-</tr>
-<tr>
-<td><strong>Work item</strong></td>
-<td>The task a person sees and completes</td>
-<td>Shown in the Orchestration Work Guide</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is Flow Orchestration?</h3>
-<p>A way to build a <strong>multi-step, multi-person process</strong> that can run for days. It links several flows into <strong>stages</strong> and <strong>steps</strong>, and waits for each part to finish before moving on.</p>
-<blockquote>
-<p><strong>Tip:</strong> Think "a process with a timeline and several owners".</p>
-</blockquote>
-<h3>2. What is the difference between a stage and a step?</h3>
-<p>A <strong>stage</strong> is a phase of the process. A <strong>step</strong> is one piece of work inside a stage. Stages run in order, and steps inside a stage can run in order or side by side.</p>
-<blockquote>
-<p><strong>Tip:</strong> Stage = phase, step = task.</p>
-</blockquote>
-<h3>3. What are background and interactive steps?</h3>
-<p>A <strong>background step</strong> runs an autolaunched flow with no person involved. An <strong>interactive step</strong> is assigned to a <strong>user, queue or group</strong> and runs a <strong>screen flow</strong> for them.</p>
-<blockquote>
-<p><strong>Tip:</strong> Use interactive steps for human work, background steps for system work.</p>
-</blockquote>
-<h3>4. How do people see and finish their work?</h3>
-<p>Interactive steps create <strong>work items</strong>. People see them in the <strong>Orchestration Work Guide</strong> on a record page, or in their work items list, and complete them by running the screen flow.</p>
-<blockquote>
-<p><strong>Tip:</strong> Add the Work Guide component to the record page, or users will not find their tasks.</p>
-</blockquote>
-<h3>5. When do you use orchestration, a flow or an approval process?</h3>
-<p>Use a <strong>normal flow</strong> for one quick transaction. Use an <strong>approval process</strong> for a simple approve or reject. Use <strong>orchestration</strong> when several people and automated parts must work together over time.</p>
-<blockquote>
-<p><strong>Tip:</strong> Do not use orchestration for a process that one flow can do.</p>
-</blockquote>
-<h3>6. How do you keep an eye on running orchestrations?</h3>
-<p>Check the running orchestrations and their work items for steps that are waiting or stuck, and add fault handling to the flows they call. Check the current Salesforce documentation for the exact monitoring pages and for which editions include Flow Orchestration.</p>
-<blockquote>
-<p><strong>Tip:</strong> A step that waits forever usually has no owner or an unreachable user.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"When a high-priority Case is created, the system must log it, a team lead must review it, and then support must follow up. How do you build it?"</strong></p>
-<ol>
-<li>Create a <strong>record-triggered orchestration</strong> on Case for high-priority records</li>
-<li>Add a <strong>Triage stage</strong> with a <strong>background step</strong> that runs an autolaunched flow to set the fields</li>
-<li>Add a <strong>Review stage</strong> with an <strong>interactive step</strong> assigned to the team lead's queue that runs a screen flow</li>
-<li>Add a <strong>Follow-up stage</strong> with a step for the support team</li>
-<li>Add the <strong>Work Guide</strong> to the Case page, add fault handling, and test in a sandbox</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Create an <strong>autolaunched flow</strong> <code>Triage Case</code> that updates a field on the Case, and make the record Id an input variable.</li>
-<li>Create a <strong>screen flow</strong> <code>Review Case</code> with an input variable <code>recordId</code> marked <strong>Available for input</strong>, and a screen that shows the Case.</li>
-<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and choose an <strong>Orchestration</strong> type, such as a record-triggered orchestration on Case.</li>
-<li>Add a stage named <code>Triage</code> and add a <strong>background step</strong> that runs <code>Triage Case</code>.</li>
-<li>Add a second stage named <code>Review</code> and add an <strong>interactive step</strong> assigned to yourself that runs <code>Review Case</code>.</li>
-<li>Save and activate the orchestration.</li>
-<li>Create a test Case, then open it and use the <strong>Orchestration Work Guide</strong> (add the component to the Case page if needed) to finish your work item.</li>
-<li>Clean up: deactivate the orchestration and flows, and delete the test Case.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Using orchestration for something one flow could do.</li>
-<li>Forgetting to mark the screen flow's input variable <strong>Available for input</strong>.</li>
-<li>Not adding the Work Guide to the page, so users cannot find their work items.</li>
-<li>Assigning an interactive step to a user who is inactive or on leave.</li>
-<li>Skipping fault handling in the flows that steps call.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Orchestration</strong> = stages and steps for long processes</li>
-<li><strong>Stage</strong> = a phase, runs in order</li>
-<li><strong>Background step</strong> = autolaunched flow</li>
-<li><strong>Interactive step</strong> = screen flow for a person</li>
-<li><strong>Work item</strong> = the task a person sees</li>
-<li><strong>Where to see it</strong> = Orchestration Work Guide</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Orchestration is for long, multi-person processes.</li>
-<li>Background steps do system work, interactive steps do human work.</li>
-<li>Put the Work Guide on the page so people can finish their tasks.</li>
-<li>Check edition availability and keep orchestrations simple.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. Where would you use orchestration? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
