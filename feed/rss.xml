@@ -1,4 +1,178 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 07:59:11 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon EBS Basics: Volumes, Snapshots and Encryption]]></title><description><![CDATA[Amazon EBS, the Elastic Block Store, gives your EC2 instances persistent disks. The data on an EBS volume stays when the instance stops, and you can back…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ebs-basics-volumes-snapshots-and-encryption</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ebs-basics-volumes-snapshots-and-encryption</guid><category><![CDATA[AWS]]></category><category><![CDATA[ebs]]></category><category><![CDATA[ec2]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:58:59 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c6ec7049-bacc-4778-a2ba-850b1849c1c0.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EBS, the Elastic Block Store, gives your EC2 instances persistent disks. The data on an EBS volume stays when the instance stops, and you can back it up with snapshots. If an EC2 instance is the computer, EBS is its hard drive.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 08:14:20 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Cognito Basics: User Pools, Identity Pools and Tokens]]></title><description><![CDATA[Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</guid><category><![CDATA[AWS]]></category><category><![CDATA[Cognito]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 08:14:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ff6582d3-34eb-4b2b-888f-7122f9b1f668.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also give signed-in users temporary access to AWS resources.</p>
+<h2>What it does</h2>
+<ul>
+<li>Stores users and handles <strong>sign-up, sign-in and password reset</strong>.</li>
+<li>Supports <strong>multi-factor authentication</strong> and sign-in through social or enterprise providers.</li>
+<li>Issues <strong>tokens</strong> that your app and APIs can trust.</li>
+<li>Can exchange a sign-in for <strong>temporary AWS credentials</strong>.</li>
+</ul>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>User pool</strong></td>
+<td>A user directory that handles sign-up and sign-in and issues tokens</td>
+</tr>
+<tr>
+<td><strong>Identity pool</strong></td>
+<td>Gives users temporary AWS credentials through IAM roles</td>
+</tr>
+<tr>
+<td><strong>App client</strong></td>
+<td>The app's registration with a user pool</td>
+</tr>
+<tr>
+<td><strong>ID token</strong></td>
+<td>Carries information about who the user is</td>
+</tr>
+<tr>
+<td><strong>Access token</strong></td>
+<td>Used to call APIs on behalf of the user</td>
+</tr>
+<tr>
+<td><strong>Refresh token</strong></td>
+<td>Used to get new tokens without signing in again</td>
+</tr>
+<tr>
+<td><strong>Hosted UI</strong></td>
+<td>A ready-made sign-in page provided by Cognito</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Use a <strong>user pool</strong> to answer "who is this user?" and an <strong>identity pool</strong> to answer "what AWS resources can they use?"</li>
+<li>Tokens are <strong>JWTs</strong>, and your API checks their signature and expiry before it trusts them.</li>
+<li>API Gateway can use a user pool as an <strong>authorizer</strong>, so only signed-in users reach your API.</li>
+<li>Turn on <strong>MFA</strong> for sensitive apps.</li>
+<li>Keep token lifetimes short and use refresh tokens to stay signed in.</li>
+<li>Identity pool roles should be least privilege, because every signed-in user can assume them.</li>
+<li>Check the current features, limits and pricing in the documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open <strong>Amazon Cognito &gt; User pools &gt; Create user pool</strong>.</li>
+<li>Choose email as the sign-in option and keep the default password rules.</li>
+<li>Create an <strong>app client</strong> for a web app without a client secret.</li>
+<li>Set up the <strong>Hosted UI</strong> with a domain and a callback URL you control.</li>
+<li>Open the hosted sign-in page, sign up with a test email and confirm the code.</li>
+<li>Sign in and look at the tokens that come back, then decode the ID token to see its claims.</li>
+<li>Optional: create an <strong>identity pool</strong> that trusts the user pool and note the role it uses.</li>
+<li>Clean up: delete the identity pool, the user pool and the test user.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Mixing up user pools and identity pools.</li>
+<li>Trusting a token without checking its signature and expiry.</li>
+<li>Giving the identity pool role broad permissions.</li>
+<li>Creating an app client with a secret for a browser app.</li>
+<li>Leaving test pools running.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>A user pool signs people in, and an identity pool gives them AWS access.</li>
+<li>Tokens prove who the user is, and your API must verify them.</li>
+<li>Use MFA and least-privilege roles.</li>
+<li>Delete practice pools when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Wait and Pause: Pause a Flow Until a Time or Event, with Admin II Interview Q&A]]></title><description><![CDATA[Not every flow should do everything at once. Sometimes you need to wait three days before a reminder, or hold until a record reaches a certain state. Flow…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 08:11:57 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/48157e47-f3d3-4983-974f-b230ee6058fa.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Not every flow should do everything at once. Sometimes you need to wait three days before a reminder, or hold until a record reaches a certain state. Flow has elements that pause an interrupted or running flow until a time or an event, and knowing which one to choose is a common interview topic.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Wait element</strong></td>
+<td>Pauses the flow until a condition, a date or an amount of time is met</td>
+</tr>
+<tr>
+<td><strong>Wait for amount of time</strong></td>
+<td>Resumes after a set period, such as three days</td>
+</tr>
+<tr>
+<td><strong>Wait until date</strong></td>
+<td>Resumes at a specific date or time</td>
+</tr>
+<tr>
+<td><strong>Wait for conditions</strong></td>
+<td>Resumes when an event happens, such as a platform event arriving</td>
+</tr>
+<tr>
+<td><strong>Pause element</strong></td>
+<td>Pauses a flow until a resume event or condition so it can continue later</td>
+</tr>
+<tr>
+<td><strong>Scheduled path</strong></td>
+<td>A record-triggered flow option that runs a path at a set time after the trigger</td>
+</tr>
+</tbody></table>
+<p>Which of these are available depends on the flow type, so check the current documentation.</p>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. Why would a flow need to wait?</strong>
+Because some actions should happen later, such as sending a follow-up after three days or checking a status after a delay.</p>
+<p><strong>2. What is the difference between waiting for a time and waiting for conditions?</strong>
+Waiting for time resumes on a clock, either after an amount of time or at a date. Waiting for conditions resumes when an event happens.</p>
+<p><strong>3. How is a Wait different from a scheduled path?</strong>
+A scheduled path belongs to a record-triggered flow and runs a branch at a set time after the trigger. A Wait element pauses inside a flow that is already running. For simple delayed actions on a record, a scheduled path is often the simpler choice.</p>
+<p><strong>4. What happens to a paused flow?</strong>
+Salesforce stores the paused interview and resumes it when the event or time arrives. You can see paused interviews in Setup and manage them there.</p>
+<p><strong>5. Does the record change while the flow is waiting?</strong>
+It can. The record may be edited or even deleted during the wait, so look up the record again after resuming and check that it still matches.</p>
+<p><strong>6. What should I watch for with limits?</strong>
+Paused interviews count against limits and need monitoring, so check the current limits in the documentation and avoid creating many long waits you do not need.</p>
+<p><strong>Tips</strong></p>
+<ul>
+<li>Re-check the record after the wait ends.</li>
+<li>Use a scheduled path first for simple "do this later" cases.</li>
+<li>Name your wait outcomes so the flow is easy to read.</li>
+</ul>
+<h2>Scenario</h2>
+<p>When a case is escalated, the owner should get a reminder if nothing has happened in two days. A record-triggered flow starts on escalation, waits two days, looks the case up again, and sends the reminder only if the case is still open and unchanged.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open a sandbox or Developer Edition org and go to <strong>Setup &gt; Flows &gt; New Flow</strong>.</li>
+<li>Choose a flow type that supports the Wait or scheduled path option, and check the documentation for the one you pick.</li>
+<li>Add an element that fits your test, such as a <strong>Wait for Amount of Time</strong> set to a short period, or a scheduled path with a short delay.</li>
+<li>After the wait, add <strong>Get Records</strong> to find the record again.</li>
+<li>Add a <strong>Decision</strong> that checks the record is still in the state you expect.</li>
+<li>Add a simple action, such as creating a task, on the path where it is.</li>
+<li>Activate, trigger the flow with a test record, and watch the paused interview in Setup, then confirm the task is created after the wait.</li>
+<li>Clean up: deactivate the flow, delete any paused interviews and the test records.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using a Wait when a scheduled path would be simpler.</li>
+<li>Assuming the record is unchanged after the wait.</li>
+<li>Creating very long waits without monitoring them.</li>
+<li>Forgetting that deactivating a flow does not clear paused interviews on its own.</li>
+<li>Not testing with a short wait first.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li><strong>Time wait</strong> resumes on a clock.</li>
+<li><strong>Condition wait</strong> resumes on an event.</li>
+<li><strong>Scheduled path</strong> is the simple option for record-triggered flows.</li>
+<li><strong>Re-check</strong> the record after resuming.</li>
+<li><strong>Test short</strong> first.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Choose the simplest delay that does the job.</li>
+<li>Always re-check data after a wait.</li>
+<li>Monitor paused interviews.</li>
+<li>Confirm availability for your flow type in the documentation.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon EBS Basics: Volumes, Snapshots and Encryption]]></title><description><![CDATA[Amazon EBS, the Elastic Block Store, gives your EC2 instances persistent disks. The data on an EBS volume stays when the instance stops, and you can back…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ebs-basics-volumes-snapshots-and-encryption</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ebs-basics-volumes-snapshots-and-encryption</guid><category><![CDATA[AWS]]></category><category><![CDATA[ebs]]></category><category><![CDATA[ec2]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:58:59 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c6ec7049-bacc-4778-a2ba-850b1849c1c0.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EBS, the Elastic Block Store, gives your EC2 instances persistent disks. The data on an EBS volume stays when the instance stops, and you can back it up with snapshots. If an EC2 instance is the computer, EBS is its hard drive.</p>
 <h2>What it does</h2>
 <ul>
 <li>Provides <strong>block storage</strong> that attaches to an EC2 instance.</li>
@@ -1721,207 +1895,4 @@ Often yes. Fewer flows per object are easier to reason about. Combine related lo
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. Do you still reach for a loop first? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon EventBridge Basics: Event Buses, Rules and Targets]]></title><description><![CDATA[Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-eventbridge-basics-event-buses-rules-and-targets</guid><category><![CDATA[AWS]]></category><category><![CDATA[eventbridge]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 05 Dec 2026 18:10:39 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b7c805f5-d9c0-49aa-9264-5ee8e5ca8b70.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EventBridge is a serverless event bus. Services and apps send events to it, and rules decide which events go to which target. It lets you react to things that happen in your account without writing polling code.</p>
-<h2>What it does</h2>
-<ul>
-<li>Receives <strong>events</strong>, which are small JSON messages that say something happened.</li>
-<li>Uses <strong>rules</strong> to match events and send them to a target.</li>
-<li>Can also run a rule <strong>on a schedule</strong>, like a cron job.</li>
-<li>Is fully managed, so there is no server to run.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Event</strong></td>
-<td>A JSON message that describes a change, such as an instance stopping</td>
-</tr>
-<tr>
-<td><strong>Event bus</strong></td>
-<td>The place where events arrive; the default bus receives AWS service events</td>
-</tr>
-<tr>
-<td><strong>Rule</strong></td>
-<td>A pattern that matches events and picks the targets</td>
-</tr>
-<tr>
-<td><strong>Event pattern</strong></td>
-<td>The filter a rule uses to match an event</td>
-</tr>
-<tr>
-<td><strong>Target</strong></td>
-<td>What receives a matched event, such as Lambda, SQS, SNS or Step Functions</td>
-</tr>
-<tr>
-<td><strong>Schedule</strong></td>
-<td>A rule that fires at a set time or rate instead of on an event</td>
-</tr>
-<tr>
-<td><strong>Dead-letter queue</strong></td>
-<td>An SQS queue for events a target could not take</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Many AWS services send events to the <strong>default event bus</strong> automatically.</li>
-<li>A rule matches events by their content, so you can react to <strong>one kind of change</strong> only.</li>
-<li>One rule can have <strong>several targets</strong>.</li>
-<li>Give the target the right <strong>permissions</strong>, or the event is matched but nothing happens.</li>
-<li>Add a <strong>dead-letter queue</strong> to a target so failed deliveries are not lost.</li>
-<li>Scheduled rules are a simple way to run a task <strong>every day or every hour</strong>.</li>
-<li>Check the current limits, quotas and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>Amazon SNS</strong> and create a topic called <code>practice-topic</code>, then subscribe your email and confirm it.</li>
-<li>Open <strong>Amazon EventBridge &gt; Rules &gt; Create rule</strong> and name it <code>practice-rule</code>.</li>
-<li>Keep the <strong>default</strong> event bus and choose <strong>Rule with an event pattern</strong>.</li>
-<li>Pick <strong>AWS services</strong>, choose <strong>EC2</strong> and the event type <strong>EC2 Instance State-change Notification</strong>, and choose the <strong>stopped</strong> state.</li>
-<li>Set the target to your <code>practice-topic</code> SNS topic and create the rule.</li>
-<li>Stop a small test EC2 instance and check your email for the event.</li>
-<li>Optional: create a second rule with a <strong>schedule</strong> that sends a message every hour.</li>
-<li>Clean up: delete both rules, the SNS topic and the test instance.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Writing an event pattern that is too wide, so the target fires too often.</li>
-<li>Forgetting the target permissions, so the rule matches but nothing runs.</li>
-<li>Having no dead-letter queue, so failed events are lost.</li>
-<li>Looking at the wrong Region, because rules only see events in their own Region.</li>
-<li>Forgetting to delete practice rules and the test instance.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>EventBridge routes events from AWS services and your apps to targets.</li>
-<li>A rule matches events by pattern, or fires on a schedule.</li>
-<li>Check the target permissions and add a dead-letter queue.</li>
-<li>Delete the practice rules and resources when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow and Apex Actions: Call Code from a Flow When Flow Is Not Enough, with Admin II Interview Q&A]]></title><description><![CDATA[Flow can do a lot, but sometimes the logic is too complex or needs code. An admin does not have to write that code, but should know how a flow can call it…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-and-apex-actions-call-code-from-a-flow-when-flow-is-not-enough-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-and-apex-actions-call-code-from-a-flow-when-flow-is-not-enough-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 05 Dec 2026 18:09:17 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/6335013f-76ed-4d44-8f33-a308b4710ae1.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Flow can do a lot, but sometimes the logic is too complex or needs code. An admin does not have to write that code, but should know how a flow can call it. Admin II interviews ask what an Apex action is and when to use it.</em></p>
-<hr />
-<h2>Flow and Apex Actions at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Invocable method</strong></td>
-<td>An Apex method marked so that a flow can call it</td>
-<td>Written by a developer</td>
-</tr>
-<tr>
-<td><strong>Apex action</strong></td>
-<td>The flow element that calls the invocable method</td>
-<td>Appears in the Action list</td>
-</tr>
-<tr>
-<td><strong>Inputs and outputs</strong></td>
-<td>Values passed into the code and results passed back</td>
-<td>Match the method's variables</td>
-</tr>
-<tr>
-<td><strong>Bulkification</strong></td>
-<td>The method receives a list, one item per flow interview</td>
-<td>Do not assume a single record</td>
-</tr>
-<tr>
-<td><strong>Fault path</strong></td>
-<td>What the flow does if the code throws an error</td>
-<td>Always add one</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is an Apex action in a flow?</h3>
-<p>It is a flow element that calls an <strong>invocable Apex method</strong>. The flow passes values in, the code runs, and results can come back into flow variables.</p>
-<blockquote>
-<p><strong>Tip:</strong> Say "the flow calls the code, the code does the hard part".</p>
-</blockquote>
-<h3>2. When would you use Apex instead of building it all in Flow?</h3>
-<p>Use Apex when the logic is too complex for flow elements, needs a feature that Flow does not offer, or must be reused by code and flows alike. Try Flow first, because it is easier to maintain.</p>
-<blockquote>
-<p><strong>Tip:</strong> Declarative first, code when you must.</p>
-</blockquote>
-<h3>3. What makes an Apex method available to a flow?</h3>
-<p>The method is marked with the <strong>InvocableMethod</strong> annotation, so it shows up as an action. Variables the flow can pass are marked with <strong>InvocableVariable</strong>. An admin usually asks a developer to provide this.</p>
-<blockquote>
-<p><strong>Tip:</strong> No annotation means no action in the list.</p>
-</blockquote>
-<h3>4. Why does bulk behaviour matter?</h3>
-<p>Flows can run for many records at once, so an invocable method receives a <strong>list of inputs</strong> and should return a list of results. Code that assumes one record can hit governor limits or fail.</p>
-<blockquote>
-<p><strong>Tip:</strong> Think "list in, list out".</p>
-</blockquote>
-<h3>5. How do you handle errors from Apex?</h3>
-<p>Add a <strong>fault path</strong> from the Apex action, store the error message in a variable, and decide what to do, such as notify an admin or show a message. Test with bad data in a sandbox.</p>
-<blockquote>
-<p><strong>Tip:</strong> Code can fail, so plan the fault path.</p>
-</blockquote>
-<h3>6. Who maintains it afterwards?</h3>
-<p>Treat the flow and the Apex as <strong>one feature</strong>. Document which flow calls which method, keep tests with the code, and deploy both together, because a flow that points at a missing method will not work.</p>
-<blockquote>
-<p><strong>Tip:</strong> Deploy the flow and the code as a pair.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A flow must calculate a complex discount that Flow formulas cannot handle. How do you do it?"</strong></p>
-<ol>
-<li>Ask a developer for an <strong>invocable Apex method</strong> that takes the order details and returns the discount</li>
-<li>In the <strong>record-triggered flow</strong>, add an <strong>Apex action</strong> and pick that method</li>
-<li>Map the <strong>order values</strong> to the inputs and store the result in a variable</li>
-<li>Use the result to <strong>update the record</strong></li>
-<li>Add a <strong>fault path</strong>, then test in a sandbox with a small and a large batch</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Go to <strong>Setup &gt; Developer Console</strong> in a Developer Edition or sandbox org.</li>
-<li>Create an Apex class with a method marked <strong>InvocableMethod</strong> that accepts a list of text values and returns a list of text values.</li>
-<li>Make the method return each text value with <code>Hello</code> added at the front, then save.</li>
-<li>Create a <strong>screen flow</strong> with a text input called <code>Name</code>.</li>
-<li>Add an <strong>Apex action</strong>, choose your method, and pass <code>Name</code> as the input.</li>
-<li>Add a screen that shows the returned text, then save, activate and run the flow.</li>
-<li>Try an empty value and see how the result changes.</li>
-<li>Clean up: deactivate and delete the flow and the practice class.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Reaching for Apex when a flow element would do.</li>
-<li>Writing a method that handles only one record at a time.</li>
-<li>Not adding a fault path to the Apex action.</li>
-<li>Changing a method signature without checking the flows that use it.</li>
-<li>Deploying the flow without the Apex class.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Invocable method</strong> = Apex a flow can call</li>
-<li><strong>Apex action</strong> = the flow element for it</li>
-<li><strong>List in, list out</strong> = bulk safe</li>
-<li><strong>Fault path</strong> = handles code errors</li>
-<li><strong>Flow first</strong> = code only when needed</li>
-<li><strong>Deploy together</strong> = flow and class</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>A flow can call Apex through an invocable method.</li>
-<li>Use Flow first, and code only when you need it.</li>
-<li>Methods must handle lists, not just one record.</li>
-<li>Add a fault path and deploy the flow and the class together.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. When do you reach for Apex from a flow? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
