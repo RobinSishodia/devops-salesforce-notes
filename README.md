@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 123
+Total posts in this repo: 125
 
-## 📚 Salesforce (61 in this repo)
+## 📚 Salesforce (62 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 62 | 2026-12-15 | [Salesforce Flow Wait and Pause: Pause a Flow Until a Time or Event, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/62-2026-12-15-salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a.md) |
 | 61 | 2026-12-15 | [Salesforce Flow Related Fields: Read Parent Fields Without Another Query, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-related-fields-read-parent-fields-without-another-query-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/61-2026-12-15-salesforce-flow-related-fields-read-parent-fields-without-another-query-with-admin-ii-interview-q-a.md) |
 | 60 | 2026-12-15 | [Salesforce Flow Custom Errors: Stop a Save with a Clear Message, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/60-2026-12-15-salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a.md) |
 | 59 | 2026-12-15 | [Salesforce Flow Trigger Order: Control Which Record-Triggered Flow Runs First, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/59-2026-12-15-salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a.md) |
@@ -81,10 +82,11 @@ Total posts in this repo: 123
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (61 in this repo)
+## 📚 DevOps & AWS (62 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 76 | 2026-12-15 | [Amazon Cognito Basics: User Pools, Identity Pools and Tokens](https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens) | `AWS` `Cognito` `Security` `Devops` | [Markdown](posts/devops/76-2026-12-15-amazon-cognito-basics-user-pools-identity-pools-and-tokens.md) |
 | 75 | 2026-12-15 | [Amazon EBS Basics: Volumes, Snapshots and Encryption](https://sishodiarobin.hashnode.dev/amazon-ebs-basics-volumes-snapshots-and-encryption) | `AWS` `ebs` `ec2` `Devops` | [Markdown](posts/devops/75-2026-12-15-amazon-ebs-basics-volumes-snapshots-and-encryption.md) |
 | 74 | 2026-12-15 | [AWS CodePipeline Basics: Stages, Actions and Artifacts](https://sishodiarobin.hashnode.dev/aws-codepipeline-basics-stages-actions-and-artifacts) | `AWS` `CodePipeline` `CICD` `Devops` | [Markdown](posts/devops/74-2026-12-15-aws-codepipeline-basics-stages-actions-and-artifacts.md) |
 | 73 | 2026-12-15 | [Amazon ECR Basics: Repositories, Image Tags and Lifecycle Policies](https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies) | `AWS` `ecr` `containers` `Devops` | [Markdown](posts/devops/73-2026-12-15-amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies.md) |
