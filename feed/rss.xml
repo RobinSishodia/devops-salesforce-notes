@@ -1,4 +1,169 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 17:50:34 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS CodeBuild Basics: Build Projects, buildspec and Artifacts]]></title><description><![CDATA[Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS…]]></description><link>https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</guid><category><![CDATA[AWS]]></category><category><![CDATA[codebuild]]></category><category><![CDATA[CI/CD]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 17:50:21 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/481adf53-bc3f-4f1b-b25c-3839ab286284.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS CodeBuild removes that job. It is a managed build service: you describe the build, it runs it in a fresh container and then goes away.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 18:02:07 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon EFS Basics: Shared File Storage, Mount Targets and Lifecycle]]></title><description><![CDATA[EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</guid><category><![CDATA[AWS]]></category><category><![CDATA[EFS]]></category><category><![CDATA[storage]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:01:55 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2930017b-7888-49d4-94e5-55900b473980.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer. Amazon Elastic File System (EFS) is a managed, shared file system that many instances can mount at the same time.</p>
+<h2>What it does</h2>
+<p>EFS gives you a file system you mount over NFS, like a network drive. You do not set a size. It grows as you add files and shrinks as you remove them, and you pay for what you store. Instances in several Availability Zones can use it together.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>File system</td>
+<td>The shared storage itself</td>
+</tr>
+<tr>
+<td>Mount target</td>
+<td>A network entry point in one Availability Zone</td>
+</tr>
+<tr>
+<td>NFS</td>
+<td>The protocol instances use to mount it</td>
+</tr>
+<tr>
+<td>Storage class</td>
+<td>Standard for hot files, cheaper classes for cold files</td>
+</tr>
+<tr>
+<td>Lifecycle policy</td>
+<td>A rule that moves files to a cheaper class after a time</td>
+</tr>
+<tr>
+<td>Access point</td>
+<td>An application entry with its own path and permissions</td>
+</tr>
+</tbody></table>
+<p>Each mount target has a security group. The security group must allow NFS traffic from your instances.</p>
+<h2>Good to know</h2>
+<ul>
+<li>EFS is for Linux instances over NFS. Check the current documentation for other client support.</li>
+<li>Create one mount target per Availability Zone you use, so instances reach it locally.</li>
+<li>Lifecycle rules save money for files that are rarely read. Check the documentation for the current storage classes and options.</li>
+<li>Data can be encrypted at rest and in transit. Decide at creation time, because encryption at rest cannot be added later.</li>
+<li>Check the pricing page for current costs and throughput modes.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open the EFS console and choose Create file system.</li>
+<li>Pick a VPC and accept the default mount targets.</li>
+<li>Create a security group rule that allows NFS (port 2049) from your instance's security group.</li>
+<li>Launch two small EC2 instances in the same VPC.</li>
+<li>Install the NFS or EFS mount helper on both and mount the file system to a folder such as /mnt/shared.</li>
+<li>Write a file on the first instance.</li>
+<li>Read the same file on the second instance.</li>
+<li>Clean up: unmount, terminate the instances, delete the file system and remove the security group rules.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting the NFS rule in the security group, so the mount hangs.</li>
+<li>Using EFS when a single instance only needs EBS.</li>
+<li>Having no mount target in the Availability Zone the instance runs in.</li>
+<li>Keeping rarely used files in the Standard class with no lifecycle rule.</li>
+<li>Leaving the file system running after a test and paying for stored data.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>EFS is shared storage for many instances.</li>
+<li>It grows and shrinks on its own.</li>
+<li>Lifecycle rules move cold files to cheaper tiers.</li>
+<li>Lock down the mount with security groups, IAM and encryption.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Choice Sets: Build Dynamic Picklists on a Screen, with Admin II Interview Q&A]]></title><description><![CDATA[A screen field is only as good as its options. Hard-coding a list of choices means you must edit the flow whenever the list changes. Choice sets solve…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-choice-sets-build-dynamic-picklists-on-a-screen-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-choice-sets-build-dynamic-picklists-on-a-screen-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:00:25 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/52018740-1556-42d0-83ef-768927f6af4c.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A screen field is only as good as its options. Hard-coding a list of choices means you must edit the flow whenever the list changes. Choice sets solve this. They build the options for a screen component from a picklist field, from records, or from a collection.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Resource</td>
+<td>Choice set</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Picklist, Record, Collection, Manual</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>Screen components such as radio buttons and dropdowns</td>
+</tr>
+<tr>
+<td>Stores</td>
+<td>The value or record the user picked</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Options that change over time</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is a choice set?</strong>
+A reusable set of options for a screen component. You create it once and use it on any screen.
+<em>Tip: reuse it.</em></p>
+<p><strong>2. What is a picklist choice set?</strong>
+It uses the values of a picklist field on an object, so the screen stays in sync when the field changes.
+<em>Tip: stays in sync.</em></p>
+<p><strong>3. What is a record choice set?</strong>
+It builds options from the records that match a filter. You choose which field is shown and which is stored.
+<em>Tip: filter and sort.</em></p>
+<p><strong>4. What is a collection choice set?</strong>
+It builds options from a collection that already exists in the flow, for example the output of an earlier Get Records.
+<em>Tip: use a collection.</em></p>
+<p><strong>5. What does it return?</strong>
+The value or the record the user picked, held in a variable you can use later.
+<em>Tip: store the pick.</em></p>
+<p><strong>6. What about dependent picklists?</strong>
+How they behave on screens depends on the setup, so check the current documentation before you rely on it.
+<em>Tip: verify first.</em></p>
+<h2>Scenario</h2>
+<p>A rep needs to pick one open contract for an account.</p>
+<ol>
+<li>Create a record choice set for contracts with an open status.</li>
+<li>Add a radio buttons or dropdown component to a screen.</li>
+<li>Point the component at the choice set so the contracts show as options.</li>
+<li>Use the selected value in the next element.</li>
+</ol>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open Setup and go to Flows, then create a new Screen Flow.</li>
+<li>Create a new resource of type Choice, and pick Record Choice Set.</li>
+<li>Choose the Contract object and add a filter for the status you want.</li>
+<li>Choose which field to show as the label and which to store as the value.</li>
+<li>Add a Screen element with a Dropdown component.</li>
+<li>Select your choice set as the source of the options.</li>
+<li>Save, debug, and check which contract is stored in the variable after you pick.</li>
+<li>Clean up: delete the test flow when you are done.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Typing manual choices that a picklist choice set could supply.</li>
+<li>Forgetting to filter, so the list shows every record.</li>
+<li>Storing the label when you needed the ID.</li>
+<li>Not handling the case where the choice set returns nothing.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Picklist = field values</li>
+<li>Record = from a query</li>
+<li>Collection = from a list</li>
+<li>Manual = fixed</li>
+<li>Value = what is stored</li>
+<li>Label = what is shown</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Choices stay in sync.</li>
+<li>Filter record choices.</li>
+<li>Store the selection.</li>
+<li>Reuse the set.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS CodeBuild Basics: Build Projects, buildspec and Artifacts]]></title><description><![CDATA[Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS…]]></description><link>https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</guid><category><![CDATA[AWS]]></category><category><![CDATA[codebuild]]></category><category><![CDATA[CI/CD]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 17:50:21 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/481adf53-bc3f-4f1b-b25c-3839ab286284.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS CodeBuild removes that job. It is a managed build service: you describe the build, it runs it in a fresh container and then goes away.</p>
 <h2>What it does</h2>
 <p>CodeBuild takes your source code, runs the commands you list, and saves the result. It can compile, run unit tests, build a container image or package a deployment bundle. You pay for the build time you use. There is no server to look after.</p>
 <h2>Key concepts</h2>
@@ -1653,207 +1818,4 @@ Often yes. Fewer flows per object are easier to reason about. Combine related lo
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. How do you roll out changes to a live flow? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon API Gateway Basics: Routes, Integrations and Stages]]></title><description><![CDATA[Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-api-gateway-basics-routes-integrations-and-stages</guid><category><![CDATA[AWS]]></category><category><![CDATA[API Gateway]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:49:44 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/de75388d-e4d0-48b1-ae79-6168c9e72619.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon API Gateway is a managed service that gives your application a public front door for APIs. Clients send HTTP requests to it, and it passes them to a backend such as an AWS Lambda function. You do not run or patch any API servers.</p>
-<h2>What it does</h2>
-<ul>
-<li>Creates <strong>HTTP endpoints</strong> that clients can call.</li>
-<li>Routes each request to a <strong>backend</strong>, such as Lambda or another HTTP service.</li>
-<li>Can handle <strong>authorization</strong>, throttling and request checks for you.</li>
-<li>Scales with your traffic and is fully managed.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>API</strong></td>
-<td>The set of routes and settings that make up your front door</td>
-</tr>
-<tr>
-<td><strong>Route or resource</strong></td>
-<td>A path and method, such as GET /orders</td>
-</tr>
-<tr>
-<td><strong>Integration</strong></td>
-<td>The backend that handles the request, such as a Lambda function</td>
-</tr>
-<tr>
-<td><strong>Stage</strong></td>
-<td>A named version of your API that is deployed, such as dev or prod</td>
-</tr>
-<tr>
-<td><strong>Authorizer</strong></td>
-<td>A way to check who is calling, such as IAM or a token check</td>
-</tr>
-<tr>
-<td><strong>Throttling</strong></td>
-<td>Limits that protect your backend from too many requests</td>
-</tr>
-<tr>
-<td><strong>API types</strong></td>
-<td>HTTP APIs and REST APIs, with different features and costs</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li><strong>HTTP APIs</strong> are simpler and cheaper, and <strong>REST APIs</strong> have more features. Pick based on what you need.</li>
-<li>A change is not live until you <strong>deploy</strong> it to a <strong>stage</strong>.</li>
-<li>Give the integration permission to call the backend, for example Lambda permission for API Gateway.</li>
-<li>Add <strong>authorization</strong> so your API is not open to everyone.</li>
-<li>Use <strong>throttling</strong> to protect the backend.</li>
-<li>Turn on <strong>access logs</strong> so you can see who called what.</li>
-<li>Check the current limits, features and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>AWS Lambda</strong> and create a function called <code>practice-function</code> that returns a short message.</li>
-<li>Open <strong>API Gateway &gt; Create API</strong> and choose <strong>HTTP API</strong>.</li>
-<li>Add an <strong>integration</strong> to your Lambda function and create the route <code>GET /hello</code>.</li>
-<li>Keep the default stage and let it <strong>auto-deploy</strong>.</li>
-<li>Copy the <strong>invoke URL</strong>, add <code>/hello</code>, and open it in your browser to see the message.</li>
-<li>Open <strong>Monitoring</strong> or the logs to see the request.</li>
-<li>Optional: change the route to require an <strong>authorizer</strong> and test again.</li>
-<li>Clean up: delete the API, the Lambda function and its log group.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Leaving an API open with no authorization.</li>
-<li>Forgetting to deploy a change to the stage.</li>
-<li>Missing the permission that lets API Gateway call Lambda.</li>
-<li>Not setting throttling, so one client can flood the backend.</li>
-<li>Forgetting to delete the practice API, function and log group.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>API Gateway is a managed front door that routes requests to a backend.</li>
-<li>Routes, integrations and stages are the three pieces to learn first.</li>
-<li>Add authorization, throttling and logs from the start.</li>
-<li>Delete the practice resources when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Before-Save vs After-Save: Pick the Right Trigger for a Record-Triggered Flow, with Admin II Interview Q&A]]></title><description><![CDATA[Record-triggered flows can run before a record is saved or after. The choice changes speed, what you can do, and how many limits you use. Admin II…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-before-save-vs-after-save-pick-the-right-trigger-for-a-record-triggered-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-before-save-vs-after-save-pick-the-right-trigger-for-a-record-triggered-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:47:04 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/7102a8c5-a6ee-4862-8ec8-225df3a5dcf2.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Record-triggered flows can run before a record is saved or after. The choice changes speed, what you can do, and how many limits you use. Admin II interviews ask which one to pick, and why.</em></p>
-<hr />
-<h2>Before-Save and After-Save at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Before-save flow</strong></td>
-<td>Runs before the record is written to the database</td>
-<td>Fast, can update the triggering record without extra DML</td>
-</tr>
-<tr>
-<td><strong>After-save flow</strong></td>
-<td>Runs after the record is saved</td>
-<td>Can create or update related records and call actions</td>
-</tr>
-<tr>
-<td><strong>Entry conditions</strong></td>
-<td>Rules that decide if the flow runs at all</td>
-<td>Keep them tight to avoid needless runs</td>
-</tr>
-<tr>
-<td><strong>Run when</strong></td>
-<td>Created, updated, or created or updated</td>
-<td>Pick the one you need</td>
-</tr>
-<tr>
-<td><strong>Only when changed</strong></td>
-<td>Runs only if a field value actually changes</td>
-<td>Helps prevent repeated runs</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is the difference between before-save and after-save flows?</h3>
-<p>A <strong>before-save</strong> flow runs before the record is saved, so it can change fields on the same record very quickly. An <strong>after-save</strong> flow runs once the record exists, so it can create or update other records, send emails and call actions.</p>
-<blockquote>
-<p><strong>Tip:</strong> Same record means before, other records means after.</p>
-</blockquote>
-<h3>2. Why are before-save flows faster?</h3>
-<p>They update the triggering record <strong>without a separate update</strong>, so there is no extra DML for that change. That is why Salesforce recommends them for simple field updates on the same record.</p>
-<blockquote>
-<p><strong>Tip:</strong> No extra update, less load.</p>
-</blockquote>
-<h3>3. When must you use an after-save flow?</h3>
-<p>When you need to <strong>create or update related records</strong>, send notifications, call Apex or subflows that need the record Id, or use the record after it has been committed.</p>
-<blockquote>
-<p><strong>Tip:</strong> Need the Id? After-save.</p>
-</blockquote>
-<h3>4. What are entry conditions?</h3>
-<p>They are the criteria a record must meet for the flow to start. Use them to run the flow only when it is <strong>really needed</strong>, such as when a Status field changes to a certain value.</p>
-<blockquote>
-<p><strong>Tip:</strong> Tight conditions, fewer runs.</p>
-</blockquote>
-<h3>5. How do you stop a flow from running again and again?</h3>
-<p>Use <strong>Only when a record is updated to meet the condition requirements</strong>, or compare the new value with the <strong>prior value</strong>, and avoid updating the same record in a way that triggers the flow again.</p>
-<blockquote>
-<p><strong>Tip:</strong> Change once, run once.</p>
-</blockquote>
-<h3>6. How do you decide in an interview answer?</h3>
-<p>Say: "If I only change fields on the same record, I use <strong>before-save</strong>. If I touch other records or need actions, I use <strong>after-save</strong>." Then mention entry conditions and testing in a sandbox.</p>
-<blockquote>
-<p><strong>Tip:</strong> Same record, before. Anything else, after.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"When an Opportunity moves to Closed Won, set a Close Note on the same record and create a follow-up Task. How do you build it?"</strong></p>
-<ol>
-<li>Build a <strong>before-save</strong> record-triggered flow on Opportunity with the entry condition Stage equals Closed Won, run when the Stage <strong>changes</strong> to that value</li>
-<li>Use an <strong>Assignment</strong> to set the Close Note field on the same record</li>
-<li>Build an <strong>after-save</strong> flow on the same object and condition to <strong>create the Task</strong></li>
-<li>Add a <strong>fault path</strong> to the after-save flow</li>
-<li>Test in a sandbox with a single record and with a bulk load</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>In a Developer Edition or sandbox org, add a text field called <code>Practice Note</code> on Account.</li>
-<li>Create a <strong>record-triggered flow</strong> on Account and choose <strong>Fast Field Updates</strong> (before-save).</li>
-<li>Set the entry condition to <strong>Rating equals Hot</strong>, and run when a record is created or updated.</li>
-<li>Add an <strong>Assignment</strong> that sets <code>Practice Note</code> to a short message.</li>
-<li>Save and activate, then edit an Account and set Rating to Hot.</li>
-<li>Check that <code>Practice Note</code> is filled in after saving.</li>
-<li>Optional: create an <strong>after-save</strong> flow that creates a Task for the Account.</li>
-<li>Clean up: deactivate and delete the flows and the practice field.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Using an after-save flow for a simple same-record update.</li>
-<li>Trying to create related records in a before-save flow.</li>
-<li>Skipping entry conditions, so the flow runs on every save.</li>
-<li>Updating the triggering record in an after-save flow without a guard, which can cause repeat runs.</li>
-<li>Not testing with bulk data.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Before-save</strong> = same record, fast</li>
-<li><strong>After-save</strong> = other records and actions</li>
-<li><strong>Entry conditions</strong> = decide if it runs</li>
-<li><strong>Only when changed</strong> = avoid repeat runs</li>
-<li><strong>Need the Id</strong> = after-save</li>
-<li><strong>Test in bulk</strong> = always</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Same-record field updates belong in before-save flows.</li>
-<li>Related records, emails and actions belong in after-save flows.</li>
-<li>Tight entry conditions save limits and avoid loops.</li>
-<li>Test with one record and with bulk data in a sandbox.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. Which do you reach for first, before-save or after-save? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
