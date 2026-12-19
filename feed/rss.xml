@@ -1,4 +1,168 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 18:02:07 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon EFS Basics: Shared File Storage, Mount Targets and Lifecycle]]></title><description><![CDATA[EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</guid><category><![CDATA[AWS]]></category><category><![CDATA[EFS]]></category><category><![CDATA[storage]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:01:55 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2930017b-7888-49d4-94e5-55900b473980.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer. Amazon Elastic File System (EFS) is a managed, shared file system that many instances can mount at the same time.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 18:11:12 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon GuardDuty Basics: Findings, Data Sources and Responding to Threats]]></title><description><![CDATA[Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</guid><category><![CDATA[AWS]]></category><category><![CDATA[#GuardDuty ]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:10:42 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/873f469a-c006-4528-8212-c975fb5fb5d5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses activity in your account and raises a finding when something looks suspicious, such as API calls from an unusual place.</p>
+<h2>What it does</h2>
+<p>GuardDuty looks at several streams of data, builds a picture of normal behaviour and compares new activity with known threat patterns. When it spots something, it creates a finding with a severity. There is nothing to install for its core data sources. You turn it on and it starts watching.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Detector</td>
+<td>The switch that turns GuardDuty on in a Region</td>
+</tr>
+<tr>
+<td>Finding</td>
+<td>A possible threat, with a type, severity and details</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>A rating that helps you decide what to look at first</td>
+</tr>
+<tr>
+<td>Data sources</td>
+<td>Logs it reads, such as CloudTrail events, VPC flow logs and DNS logs</td>
+</tr>
+<tr>
+<td>EventBridge</td>
+<td>Where findings are sent so you can alert or automate</td>
+</tr>
+<tr>
+<td>Delegated admin</td>
+<td>One account that manages GuardDuty for an AWS Organization</td>
+</tr>
+</tbody></table>
+<p>GuardDuty is turned on per Region. A finding is not proof of a breach. It is a signal that you should look.</p>
+<h2>Good to know</h2>
+<ul>
+<li>For the core data sources you do not install agents or change your logging. Some protection plans are optional extras, so check the current documentation.</li>
+<li>Findings can go to EventBridge, which can notify a person through SNS or start an automated response with Lambda.</li>
+<li>With AWS Organizations, a delegated admin can enable and view GuardDuty across member accounts.</li>
+<li>There is a free trial and usage-based pricing. Check the pricing page for current details.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open the GuardDuty console in your chosen Region.</li>
+<li>Choose Get started, then Enable GuardDuty.</li>
+<li>Open the Findings page and look at the severity column.</li>
+<li>Generate sample findings from the Settings page.</li>
+<li>Open one sample finding and read its type, affected resource and details.</li>
+<li>Create an EventBridge rule that matches GuardDuty findings.</li>
+<li>Send the rule to an SNS topic with your email and generate samples again.</li>
+<li>Clean up: delete the rule and topic, archive the sample findings and suspend or disable GuardDuty if you do not want to keep it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Enabling it in one Region only and forgetting the rest.</li>
+<li>Reading findings in the console but never routing them to a person.</li>
+<li>Treating every finding as an emergency, or ignoring the low ones for good.</li>
+<li>Running many accounts with no delegated admin, so each is managed alone.</li>
+<li>Not checking the cost after enabling optional protection plans.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Turn it on everywhere.</li>
+<li>Triage by severity.</li>
+<li>Route findings so someone sees them.</li>
+<li>Use a central admin account for many accounts.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Reactive Screens: Show and Hide Fields Without Clicking Next, with Admin II Interview Q&A]]></title><description><![CDATA[Screen flows used to need a new screen every time a choice changed what the user should see. That meant extra Next clicks and extra screens to build…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:09:10 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/54f25047-29c8-4f08-8495-a45f96f3eb82.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Screen flows used to need a new screen every time a choice changed what the user should see. That meant extra Next clicks and extra screens to build. Reactive screens let one screen respond to what the user has just entered, so fields can appear, disappear or update on the same screen.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Feature</td>
+<td>Reactive screen components</td>
+</tr>
+<tr>
+<td>Works on</td>
+<td>A single screen in a screen flow</td>
+</tr>
+<tr>
+<td>Reacts to</td>
+<td>Values of other components on the screen</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Show or hide a field, or update a value</td>
+</tr>
+<tr>
+<td>Benefit</td>
+<td>Fewer screens and fewer clicks</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is a reactive screen?</strong>
+A screen that responds to changes without moving on. When the user changes one input, other components can react.
+<em>Tip: react live.</em></p>
+<p><strong>2. What can components react to?</strong>
+The values of other components on the same screen. They can show or hide, or update their own value.
+<em>Tip: check supported ones.</em></p>
+<p><strong>3. How do you set it up?</strong>
+You reference another component's value in a condition, for example in the visibility rule of a field.
+<em>Tip: reference it.</em></p>
+<p><strong>4. Why use it?</strong>
+It saves extra screens and Next clicks, and the flow is shorter to build and to use.
+<em>Tip: fewer screens.</em></p>
+<p><strong>5. Are there catches?</strong>
+Not every component supports every reactive behaviour, so check the current documentation.
+<em>Tip: verify first.</em></p>
+<p><strong>6. How do you test it?</strong>
+Change each input and watch the screen update. Test every combination, not just the happy path.
+<em>Tip: click through.</em></p>
+<h2>Scenario</h2>
+<p>A support agent closes a case in a screen flow. A reason field should appear only when the status is Closed.</p>
+<ol>
+<li>Add the status and reason fields to one screen.</li>
+<li>Set the visibility of the reason field with a condition.</li>
+<li>Reference the value of the status field in that condition.</li>
+<li>Test every status value.</li>
+</ol>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open Setup and go to Flows, then create a new Screen Flow.</li>
+<li>Add a Screen element with a Picklist or Dropdown component called Status, with a few choices.</li>
+<li>Add a Text component called Reason.</li>
+<li>Select the Reason component and open its visibility settings.</li>
+<li>Add a condition: the Status component's value equals Closed.</li>
+<li>Save and debug the flow.</li>
+<li>Switch the status between values and confirm that the Reason field appears and disappears.</li>
+<li>Clean up: delete the test flow when you are done.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Building a second screen when a visibility rule would do.</li>
+<li>Referencing the wrong component in the condition.</li>
+<li>Forgetting that a hidden required field may still affect the flow. Test it.</li>
+<li>Assuming every component can react. Check the current documentation.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Reactive = live updates</li>
+<li>Visibility = show or hide</li>
+<li>Reference = another field's value</li>
+<li>One screen = fewer clicks</li>
+<li>Docs = supported components</li>
+<li>Test = every input</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>One screen, fewer clicks.</li>
+<li>Reference other values.</li>
+<li>Check supported components.</li>
+<li>Test each path.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon EFS Basics: Shared File Storage, Mount Targets and Lifecycle]]></title><description><![CDATA[EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</guid><category><![CDATA[AWS]]></category><category><![CDATA[EFS]]></category><category><![CDATA[storage]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:01:55 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2930017b-7888-49d4-94e5-55900b473980.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer. Amazon Elastic File System (EFS) is a managed, shared file system that many instances can mount at the same time.</p>
 <h2>What it does</h2>
 <p>EFS gives you a file system you mount over NFS, like a network drive. You do not set a size. It grows as you add files and shrinks as you remove them, and you pay for what you store. Instances in several Availability Zones can use it together.</p>
 <h2>Key concepts</h2>
@@ -1615,207 +1779,4 @@ Often yes. Fewer flows per object are easier to reason about. Combine related lo
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. How do you decide which context a flow should run in? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS Step Functions Basics: States, Retries and Error Handling]]></title><description><![CDATA[AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and…]]></description><link>https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-step-functions-basics-states-retries-and-error-handling</guid><category><![CDATA[AWS]]></category><category><![CDATA[step functions]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 11:38:26 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/db5f4018-6761-4427-80e6-38396f8d582e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Step Functions lets you build a workflow out of steps, such as Lambda functions and other AWS services. It runs the steps in order, handles retries and errors, and shows you where each run is. It replaces long chains of code that call each other by hand.</p>
-<h2>What it does</h2>
-<ul>
-<li>Runs a <strong>workflow</strong> made of steps called <strong>states</strong>.</li>
-<li>Passes data from one state to the next.</li>
-<li>Handles <strong>retries, errors and waiting</strong> for you.</li>
-<li>Shows a visual history of every run, which makes debugging easier.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>State machine</strong></td>
-<td>The workflow definition, written in Amazon States Language</td>
-</tr>
-<tr>
-<td><strong>State</strong></td>
-<td>One step in the workflow, such as a task, a choice or a wait</td>
-</tr>
-<tr>
-<td><strong>Task state</strong></td>
-<td>A step that does work, such as calling a Lambda function</td>
-</tr>
-<tr>
-<td><strong>Choice state</strong></td>
-<td>A step that branches based on the data</td>
-</tr>
-<tr>
-<td><strong>Retry and Catch</strong></td>
-<td>Rules for trying again or handling an error</td>
-</tr>
-<tr>
-<td><strong>Execution</strong></td>
-<td>One run of a state machine</td>
-</tr>
-<tr>
-<td><strong>Standard and Express</strong></td>
-<td>Two workflow types for long-running or high-volume work</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Step Functions suits workflows with <strong>several steps</strong> and decisions, not a single function call.</li>
-<li>Use <strong>Retry</strong> for temporary errors and <strong>Catch</strong> to send failures to a clean-up step.</li>
-<li>The <strong>execution role</strong> decides what the workflow can call, so keep it least privilege.</li>
-<li>Pick <strong>Standard</strong> for long, auditable workflows, and <strong>Express</strong> for short, high-volume ones.</li>
-<li>Keep each state small and focused.</li>
-<li>The console shows each execution as a <strong>graph</strong>, so you can see where it failed.</li>
-<li>Check the current limits, features and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>AWS Step Functions &gt; Create state machine</strong> and choose <strong>Design your workflow visually</strong>.</li>
-<li>Choose a <strong>Standard</strong> type and start from the blank canvas.</li>
-<li>Add a <strong>Pass</strong> state called <code>Start</code>, a <strong>Wait</strong> state of a few seconds, and a <strong>Pass</strong> state called <code>Finish</code>.</li>
-<li>Connect them in that order and keep the default execution role.</li>
-<li>Name it <code>practice-workflow</code>, create it, and choose <strong>Start execution</strong>.</li>
-<li>Watch the <strong>graph view</strong> as each state turns green, and open the state details.</li>
-<li>Optional: add a <strong>Choice</strong> state with two branches and run it with different input.</li>
-<li>Clean up: delete the state machine and the role it created.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Using Step Functions for a task that one function can do.</li>
-<li>Not adding Retry and Catch, so one failure ends the whole run.</li>
-<li>Giving the execution role broad permissions.</li>
-<li>Putting large amounts of data in every state instead of passing a reference.</li>
-<li>Forgetting to delete the practice state machine and its role.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Step Functions runs multi-step workflows with built-in retries and error handling.</li>
-<li>States, tasks and choices are the pieces to learn first.</li>
-<li>Use a least-privilege role and add Retry and Catch.</li>
-<li>Delete the practice resources when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Versions and Deployment: Change a Live Flow Safely, with Admin II Interview Q&A]]></title><description><![CDATA[A flow is not finished when you click Save. It has versions, an active state and a path to production. Admin II interviews ask how you change a live flow…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-versions-and-deployment-change-a-live-flow-safely-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-versions-and-deployment-change-a-live-flow-safely-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 11:34:54 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/4cc808b3-cbef-4d53-ac9f-5c2038d29f47.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A flow is not finished when you click Save. It has versions, an active state and a path to production. Admin II interviews ask how you change a live flow safely and how you move it between orgs.</em></p>
-<hr />
-<h2>Flow Versions and Deployment at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Version</strong></td>
-<td>A saved copy of a flow at one point in time</td>
-<td>Only one version is active</td>
-</tr>
-<tr>
-<td><strong>Save As New Version</strong></td>
-<td>Keeps the old version and adds a new one</td>
-<td>Safe way to change a live flow</td>
-</tr>
-<tr>
-<td><strong>Activate and deactivate</strong></td>
-<td>Turns a version on or off</td>
-<td>Activating a new version replaces the old one</td>
-</tr>
-<tr>
-<td><strong>Sandbox testing</strong></td>
-<td>Try changes away from production</td>
-<td>Do it before you deploy</td>
-</tr>
-<tr>
-<td><strong>Deployment</strong></td>
-<td>Move a flow with change sets or metadata tools</td>
-<td>Deploy the active version</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is a flow version?</h3>
-<p>Each time you save changes as a new version, Salesforce keeps the earlier one. <strong>Only one version can be active</strong> at a time, and the others stay as saved history.</p>
-<blockquote>
-<p><strong>Tip:</strong> Many versions, one active.</p>
-</blockquote>
-<h3>2. How do you change a live flow safely?</h3>
-<p>Open the active flow and choose <strong>Save As New Version</strong>, make and test the change, then <strong>activate</strong> the new version. The old version stays available if you need to go back.</p>
-<blockquote>
-<p><strong>Tip:</strong> Never edit what is running without a copy.</p>
-</blockquote>
-<h3>3. How do you roll back a bad change?</h3>
-<p>Open the <strong>earlier version</strong> and <strong>activate</strong> it. That replaces the problem version straight away, and you can then fix the new one calmly.</p>
-<blockquote>
-<p><strong>Tip:</strong> Rolling back is one activation away.</p>
-</blockquote>
-<h3>4. What is the difference between Save and Save As?</h3>
-<p><strong>Save</strong> updates the current version, which is fine for a draft. <strong>Save As New Version</strong> creates another version, and <strong>Save As New Flow</strong> creates a separate flow with its own name.</p>
-<blockquote>
-<p><strong>Tip:</strong> New version for changes, new flow for a copy.</p>
-</blockquote>
-<h3>5. How do you move a flow to production?</h3>
-<p>Build and test in a <strong>sandbox</strong>, then deploy with a <strong>change set</strong> or a metadata tool. Check the current documentation for how the active status of a deployed flow is handled, and test in production after release.</p>
-<blockquote>
-<p><strong>Tip:</strong> Sandbox first, then deploy, then check.</p>
-</blockquote>
-<h3>6. What do you do about old versions?</h3>
-<p>Keep a few recent ones for rollback, and <strong>delete</strong> old inactive versions you no longer need. Add a clear <strong>description</strong> to each version so others know what changed.</p>
-<blockquote>
-<p><strong>Tip:</strong> Write what changed on every version.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A live flow has a bug that sends the wrong email. How do you fix it with the least risk?"</strong></p>
-<ol>
-<li><strong>Deactivate</strong> or <strong>roll back</strong> by activating the last good version, if the bug is causing harm</li>
-<li>Open the flow in a <strong>sandbox</strong> and reproduce the problem</li>
-<li>Use <strong>Save As New Version</strong>, fix the email logic and add a description</li>
-<li>Test with sample records, then <strong>deploy</strong> with a change set</li>
-<li><strong>Activate</strong> the new version in production and check a real record</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>In a Developer Edition or sandbox org, create a simple <strong>screen flow</strong> with one screen and save it as <code>Practice Versions</code>.</li>
-<li>Activate the flow and run it once.</li>
-<li>Open the flow, change the screen text, and choose <strong>Save As New Version</strong>.</li>
-<li>Add a <strong>description</strong> to the new version, then activate it.</li>
-<li>Go to <strong>Setup &gt; Flows</strong>, open the flow, and look at the <strong>version list</strong>.</li>
-<li>Activate the older version again to practice a rollback.</li>
-<li>Optional: add the flow to an <strong>outbound change set</strong> to see how deployment works.</li>
-<li>Clean up: deactivate and delete the flow and all of its versions.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Editing the active version in a hurry without a new version.</li>
-<li>Leaving no description, so nobody knows what changed.</li>
-<li>Deploying without testing in a sandbox first.</li>
-<li>Keeping dozens of old versions that nobody needs.</li>
-<li>Forgetting to activate the new version after deployment.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Version</strong> = a saved copy</li>
-<li><strong>Active</strong> = only one at a time</li>
-<li><strong>Save As New Version</strong> = safe change</li>
-<li><strong>Rollback</strong> = activate the older version</li>
-<li><strong>Sandbox first</strong> = then deploy</li>
-<li><strong>Description</strong> = say what changed</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>A flow can have many versions but only one is active.</li>
-<li>Change a live flow with Save As New Version, and roll back by activating an old one.</li>
-<li>Test in a sandbox, then deploy and check in production.</li>
-<li>Describe each version and clean up the ones you do not need.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. How do you roll out changes to a live flow? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
