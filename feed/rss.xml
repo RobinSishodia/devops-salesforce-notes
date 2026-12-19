@@ -1,4 +1,170 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 18:11:12 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon GuardDuty Basics: Findings, Data Sources and Responding to Threats]]></title><description><![CDATA[Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</guid><category><![CDATA[AWS]]></category><category><![CDATA[#GuardDuty ]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:10:42 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/873f469a-c006-4528-8212-c975fb5fb5d5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses activity in your account and raises a finding when something looks suspicious, such as API calls from an unusual place.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 18:23:17 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS WAF Basics: Web ACLs, Rules and Rate Limiting]]></title><description><![CDATA[Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF…]]></description><link>https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</guid><category><![CDATA[AWS]]></category><category><![CDATA[waf]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:23:00 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/dcbb0bb1-0a48-472c-ae40-caea2c6f3b33.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF is a web application firewall that checks each HTTP request against rules you choose and decides whether to allow it, block it or just count it.</p>
+<h2>What it does</h2>
+<p>AWS WAF works at the web layer. It looks inside requests, at things like the path, headers, query string, body and source IP, and acts before the request reaches your app. You attach it to a resource such as CloudFront, an Application Load Balancer or API Gateway.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web ACL</td>
+<td>A set of rules attached to a resource</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>A condition plus an action</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Allow, block or count</td>
+</tr>
+<tr>
+<td>Managed rule group</td>
+<td>A ready-made set of rules kept up to date by AWS or a vendor</td>
+</tr>
+<tr>
+<td>Rate-based rule</td>
+<td>Blocks IPs that send too many requests in a time window</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Request records sent to a destination such as S3 or CloudWatch Logs</td>
+</tr>
+</tbody></table>
+<p>Rules are checked in priority order. If a request matches a rule that allows or blocks it, evaluation stops there. A web ACL also has a default action for requests that match nothing.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Start with managed rule groups. They cover common attacks without you writing every rule. Check the current documentation for the list.</li>
+<li>Count mode records what a rule would have blocked without blocking it. Use it to test.</li>
+<li>A rate-based rule is a simple defence against floods and brute force on a login page.</li>
+<li>WAF is not a replacement for fixing application bugs. It is one layer.</li>
+<li>Pricing depends on the number of web ACLs, rules and requests. Check the pricing page.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open the WAF console and choose Create web ACL.</li>
+<li>Pick the resource type, for example a CloudFront distribution or an Application Load Balancer, and name the web ACL.</li>
+<li>Add a managed rule group.</li>
+<li>Set the managed rule action to Count for now.</li>
+<li>Add a rate-based rule for a low limit, such as a test path, in count mode.</li>
+<li>Set the default action to Allow and create the web ACL.</li>
+<li>Send a few requests to your resource and open the sampled requests or logs to see what matched.</li>
+<li>Clean up: remove the web ACL association, delete the web ACL and any log destination you created.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Switching a new rule straight to Block and blocking real users.</li>
+<li>Forgetting to turn on logging, so you cannot see what was matched.</li>
+<li>Setting a rate limit so low that normal traffic trips it.</li>
+<li>Putting rules in the wrong priority order.</li>
+<li>Attaching the web ACL in the wrong Region for the resource.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Start with managed rules.</li>
+<li>Test in count mode first.</li>
+<li>Add a rate-based rule for abuse.</li>
+<li>Log it and review the logs.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Approvals: Submit a Record for Approval from a Flow, with Admin II Interview Q&A]]></title><description><![CDATA[Approvals and flows often belong together. A record is created or changed in a flow, and if it meets a rule, it needs a manager's sign-off. A flow does not…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-approvals-submit-a-record-for-approval-from-a-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-approvals-submit-a-record-for-approval-from-a-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:21:15 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b2431c77-c606-4298-9ae3-263710e7f5bd.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Approvals and flows often belong together. A record is created or changed in a flow, and if it meets a rule, it needs a manager's sign-off. A flow does not do the approving itself. It starts an approval process by using the Submit for Approval action, and the process takes over from there.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Action</td>
+<td>Submit for Approval</td>
+</tr>
+<tr>
+<td>Needs</td>
+<td>An approval process built for the object</td>
+</tr>
+<tr>
+<td>Flow's job</td>
+<td>Start the approval</td>
+</tr>
+<tr>
+<td>Process's job</td>
+<td>Decide who approves and what happens next</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Records that need a sign-off, such as a discount</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. Can a flow start an approval?</strong>
+Yes. Use the Submit for Approval action to send a record into an approval process.
+<em>Tip: submit from a flow.</em></p>
+<p><strong>2. What does it need?</strong>
+An approval process that already exists for that object, with entry criteria that the record meets.
+<em>Tip: build it first.</em></p>
+<p><strong>3. Who approves?</strong>
+The approval process defines the approvers, not the flow.
+<em>Tip: set it in the process.</em></p>
+<p><strong>4. What if the criteria are not met?</strong>
+The submit fails, so handle that case with a fault path.
+<em>Tip: use a fault path.</em></p>
+<p><strong>5. Flow Approvals or Orchestrator?</strong>
+Orchestrator suits multi-step work with several stages. For a simple sign-off, check the current documentation and pick the simpler tool.
+<em>Tip: pick the simpler one.</em></p>
+<p><strong>6. How do you test it?</strong>
+Submit a record and check the approval history on it to see who is asked and what the status is.
+<em>Tip: check the history.</em></p>
+<h2>Scenario</h2>
+<p>A sales rep creates a quote with a discount above a set amount, and a manager must approve it.</p>
+<ol>
+<li>Build the approval process with entry criteria for the discount amount.</li>
+<li>Add a Decision element to check the amount in the flow.</li>
+<li>Add the Submit for Approval action when the amount is over the limit.</li>
+<li>Check the approval history after a test run.</li>
+</ol>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open Setup and go to Approval Processes, then create a process for an object such as Opportunity.</li>
+<li>Set entry criteria, for example Amount greater than a value you choose.</li>
+<li>Choose an approver, such as yourself, for the test.</li>
+<li>Activate the process.</li>
+<li>Open Flow Builder and create a Record-Triggered Flow or Screen Flow on the same object.</li>
+<li>Add a Decision, then the Submit for Approval action, passing the record ID.</li>
+<li>Add a fault path, save, activate, then test with a record that meets the criteria and open its approval history.</li>
+<li>Clean up: deactivate and delete the test flow and approval process, and remove the test records.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Calling the action when no approval process exists for the object.</li>
+<li>Testing with a record that does not meet the entry criteria.</li>
+<li>Forgetting a fault path, so a failed submit is silent.</li>
+<li>Expecting the flow to choose the approver. The process does that.</li>
+<li>Submitting the same record twice while it is already pending.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Submit = the action</li>
+<li>Process = the rules</li>
+<li>Criteria = entry test</li>
+<li>Fault = handle failure</li>
+<li>History = see the steps</li>
+<li>Orchestrator = bigger jobs</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>The process defines approvers.</li>
+<li>The flow only submits.</li>
+<li>Handle failed submits.</li>
+<li>Test with real records.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon GuardDuty Basics: Findings, Data Sources and Responding to Threats]]></title><description><![CDATA[Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</guid><category><![CDATA[AWS]]></category><category><![CDATA[#GuardDuty ]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:10:42 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/873f469a-c006-4528-8212-c975fb5fb5d5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses activity in your account and raises a finding when something looks suspicious, such as API calls from an unusual place.</p>
 <h2>What it does</h2>
 <p>GuardDuty looks at several streams of data, builds a picture of normal behaviour and compares new activity with known threat patterns. When it spots something, it creates a finding with a severity. There is nothing to install for its core data sources. You turn it on and it starts watching.</p>
 <h2>Key concepts</h2>
@@ -1577,206 +1743,4 @@ Often yes. Fewer flows per object are easier to reason about. Combine related lo
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. What values do you keep out of your flows? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS CloudFormation Basics: Templates, Stacks and Change Sets]]></title><description><![CDATA[AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you…]]></description><link>https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-cloudformation-basics-templates-stacks-and-change-sets</guid><category><![CDATA[AWS]]></category><category><![CDATA[cloudformation]]></category><category><![CDATA[Infrastructure as code]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 09 Dec 2026 14:10:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/68062629-e8b6-41b2-b287-c13933c55950.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS CloudFormation lets you describe your AWS resources in a template file and then creates them for you. Instead of clicking through the console, you write down what you want, and CloudFormation builds it the same way every time. It is a core tool for infrastructure as code on AWS.</p>
-<h2>What it does</h2>
-<ul>
-<li>Reads a <strong>template</strong> that lists the resources you want.</li>
-<li>Creates, updates and deletes them together as one unit called a <strong>stack</strong>.</li>
-<li>Keeps track of what it built, so changes and clean-up are predictable.</li>
-<li>Lets you repeat the same setup in another account or Region.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Template</strong></td>
-<td>A JSON or YAML file that describes your resources</td>
-</tr>
-<tr>
-<td><strong>Stack</strong></td>
-<td>The group of resources created from one template</td>
-</tr>
-<tr>
-<td><strong>Parameters</strong></td>
-<td>Values you pass in, so one template can be reused</td>
-</tr>
-<tr>
-<td><strong>Outputs</strong></td>
-<td>Values the stack returns, such as a bucket name</td>
-</tr>
-<tr>
-<td><strong>Change set</strong></td>
-<td>A preview of what an update will change</td>
-</tr>
-<tr>
-<td><strong>Drift detection</strong></td>
-<td>A check for resources changed outside CloudFormation</td>
-</tr>
-<tr>
-<td><strong>Rollback</strong></td>
-<td>Undoing a failed create or update automatically</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Use <strong>change sets</strong> to see the effect of an update before you apply it.</li>
-<li>Keep templates in <strong>version control</strong>, such as Git, like any other code.</li>
-<li>Use <strong>parameters</strong> instead of hard-coding names and sizes.</li>
-<li>Changing resources by hand in the console causes <strong>drift</strong>, so make changes through the template.</li>
-<li>Deleting a stack deletes the resources it created, so check what it contains first.</li>
-<li>Some resources, such as a non-empty S3 bucket, can block a stack delete.</li>
-<li>Check the current documentation for supported resources, limits and features.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Create a file called <code>practice.yaml</code> with a single resource of type <code>AWS::S3::Bucket</code>. Leave the bucket name out so CloudFormation generates a unique one.</li>
-<li>Open <strong>AWS CloudFormation &gt; Create stack</strong> and choose <strong>Upload a template file</strong>.</li>
-<li>Upload <code>practice.yaml</code> and name the stack <code>practice-stack</code>.</li>
-<li>Keep the defaults, create the stack and watch the <strong>Events</strong> tab.</li>
-<li>Open the <strong>Resources</strong> tab and find the bucket that was created.</li>
-<li>Add a tag to the bucket in the template, then <strong>create a change set</strong> and review it before you execute it.</li>
-<li>Optional: run <strong>Detect drift</strong> on the stack.</li>
-<li>Clean up: delete the stack and check that the bucket is gone.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Editing resources in the console and creating drift.</li>
-<li>Applying an update without looking at a change set.</li>
-<li>Hard-coding names, so the template cannot be reused.</li>
-<li>Deleting a stack without checking what it will remove.</li>
-<li>Forgetting to delete the practice stack after the exercise.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>CloudFormation turns a template into a stack of real resources.</li>
-<li>Parameters, outputs and change sets make templates reusable and safe.</li>
-<li>Make every change through the template, and keep it in Git.</li>
-<li>Delete practice stacks when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Run Context: System Mode vs User Mode, with Admin II Interview Q&A]]></title><description><![CDATA[A flow does not always see the same data as the person who starts it. The run context decides which records, fields and permissions a flow respects. Admin…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-run-context-system-mode-vs-user-mode-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-run-context-system-mode-vs-user-mode-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 09 Dec 2026 14:09:02 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/6c92d497-3e11-4afd-ae77-519f18de3307.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>A flow does not always see the same data as the person who starts it. The run context decides which records, fields and permissions a flow respects. Admin II interviews ask how it works and which setting to pick.</em></p>
-<hr />
-<h2>Flow Run Context at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>User context</strong></td>
-<td>The flow acts with the running user's access</td>
-<td>Respects what that user can see</td>
-</tr>
-<tr>
-<td><strong>System context</strong></td>
-<td>The flow acts with wide access, outside the user's own</td>
-<td>Used for automation that must always work</td>
-</tr>
-<tr>
-<td><strong>With sharing</strong></td>
-<td>System context, but sharing rules still apply</td>
-<td>A middle option</td>
-</tr>
-<tr>
-<td><strong>Without sharing</strong></td>
-<td>System context that ignores sharing rules</td>
-<td>Use with care</td>
-</tr>
-<tr>
-<td><strong>Run Flows permission</strong></td>
-<td>Lets a user start a screen flow</td>
-<td>Needed for users who launch flows</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What does run context mean for a flow?</h3>
-<p>It is the set of <strong>permissions and sharing</strong> a flow uses while it runs. Two flows with the same logic can show different records depending on how they run.</p>
-<blockquote>
-<p><strong>Tip:</strong> Same flow, different access.</p>
-</blockquote>
-<h3>2. What is the difference between user context and system context?</h3>
-<p>In <strong>user context</strong> the flow follows what the person who started it can access. In <strong>system context</strong> the flow runs with broader access so automation can finish its work no matter who triggered it.</p>
-<blockquote>
-<p><strong>Tip:</strong> User sees their own data, system sees more.</p>
-</blockquote>
-<h3>3. What are the "How to run the flow" options?</h3>
-<p>In the flow's settings you can choose a <strong>default</strong> behavior, <strong>system context with sharing</strong>, or <strong>system context without sharing</strong>. Check the current documentation for exactly how each option behaves for your flow type.</p>
-<blockquote>
-<p><strong>Tip:</strong> Pick on purpose, do not leave it to chance.</p>
-</blockquote>
-<h3>4. When would you use system context without sharing?</h3>
-<p>When a flow must update records the user cannot normally reach, such as a <strong>service flow</strong> that writes to a log or a record owned by another team. Because it ignores sharing, limit what it can change.</p>
-<blockquote>
-<p><strong>Tip:</strong> Wide access needs tight design.</p>
-</blockquote>
-<h3>5. Why can a flow work for you but fail for a colleague?</h3>
-<p>Their <strong>access differs</strong>. A flow that respects the user can return no records, or fail on a record the colleague cannot see, even though it ran fine for an admin.</p>
-<blockquote>
-<p><strong>Tip:</strong> Test as a real user, not only as an admin.</p>
-</blockquote>
-<h3>6. Who can start a screen flow?</h3>
-<p>A user needs <strong>access to the flow</strong>, which is given through a profile or permission set, along with the <strong>Run Flows</strong> permission where required. Without it, the flow will not appear or will not launch.</p>
-<blockquote>
-<p><strong>Tip:</strong> Give access with a permission set.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A screen flow works for you as admin, but sales users say it shows no records. How do you troubleshoot?"</strong></p>
-<ol>
-<li>Log in as, or test with, a <strong>sales user</strong> to reproduce the problem</li>
-<li>Check the flow's <strong>run context</strong> setting</li>
-<li>Check the users' <strong>sharing and object access</strong> for the records the flow reads</li>
-<li>Decide whether the flow should respect the user or run in system context</li>
-<li>If you change it, <strong>limit what the flow can do</strong>, then test again as the sales user</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>In a Developer Edition or sandbox org, create a <strong>screen flow</strong> that uses <strong>Get Records</strong> to show a few Accounts.</li>
-<li>Open the flow's settings and find <strong>How to Run the Flow</strong>.</li>
-<li>Save and activate the flow, and add it to a <strong>Lightning page</strong> or <strong>tab</strong>.</li>
-<li>Create a test user with limited access and a permission set for the flow.</li>
-<li>Run the flow as yourself, then as the test user, and compare the results.</li>
-<li>Change the run context and compare again.</li>
-<li>Clean up: deactivate the flow, remove the test user's permission set and delete the test data.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Testing only as an admin and missing access problems.</li>
-<li>Using system context without sharing for a flow that does not need it.</li>
-<li>Giving users broad permissions just to make a flow work.</li>
-<li>Forgetting to give users access to the flow itself.</li>
-<li>Not checking the current documentation for how each setting behaves.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>User context</strong> = the user's own access</li>
-<li><strong>System context</strong> = wide access for automation</li>
-<li><strong>With sharing</strong> = sharing rules still apply</li>
-<li><strong>Without sharing</strong> = sharing rules ignored</li>
-<li><strong>Test as a user</strong> = not only as admin</li>
-<li><strong>Permission set</strong> = give flow access</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Run context decides what a flow can see and change while it runs.</li>
-<li>Pick user or system context on purpose, and keep system access narrow.</li>
-<li>Test every flow as a real user, not only as an admin.</li>
-<li>Give users access to the flow through a permission set.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. How do you decide which context a flow should run in? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
