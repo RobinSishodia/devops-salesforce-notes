@@ -1,4 +1,168 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 15 Dec 2026 08:14:20 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Cognito Basics: User Pools, Identity Pools and Tokens]]></title><description><![CDATA[Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</guid><category><![CDATA[AWS]]></category><category><![CDATA[Cognito]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 08:14:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ff6582d3-34eb-4b2b-888f-7122f9b1f668.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also give signed-in users temporary access to AWS resources.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 17:50:34 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS CodeBuild Basics: Build Projects, buildspec and Artifacts]]></title><description><![CDATA[Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS…]]></description><link>https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</guid><category><![CDATA[AWS]]></category><category><![CDATA[codebuild]]></category><category><![CDATA[CI/CD]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 17:50:21 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/481adf53-bc3f-4f1b-b25c-3839ab286284.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS CodeBuild removes that job. It is a managed build service: you describe the build, it runs it in a fresh container and then goes away.</p>
+<h2>What it does</h2>
+<p>CodeBuild takes your source code, runs the commands you list, and saves the result. It can compile, run unit tests, build a container image or package a deployment bundle. You pay for the build time you use. There is no server to look after.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Build project</td>
+<td>The settings: source, environment, service role and output</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>The container image and compute size the build runs in</td>
+</tr>
+<tr>
+<td>buildspec</td>
+<td>A YAML file that lists the phases and commands</td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td>The build output, saved to S3</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>Build output sent to CloudWatch Logs</td>
+</tr>
+<tr>
+<td>Service role</td>
+<td>The IAM role the build uses to reach other services</td>
+</tr>
+</tbody></table>
+<p>A buildspec file is usually named buildspec.yml and sits at the root of the repository. It has phases such as install, pre_build, build and post_build, plus an artifacts section that says which files to keep.</p>
+<h2>Good to know</h2>
+<ul>
+<li>CodePipeline can call CodeBuild as the build step, so it fits naturally into a pipeline.</li>
+<li>Caching can speed up repeat builds. Check the current documentation for the cache types on offer.</li>
+<li>The source can come from CodeCommit, GitHub, S3 and others. Check the documentation for the current list.</li>
+<li>Pricing depends on the compute size and the build minutes. Check the pricing page before you plan a large workload.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Create a small repository with a file called app.py and a simple test.</li>
+<li>Add a buildspec.yml at the root with an install phase and a build phase that runs your test.</li>
+<li>Open the CodeBuild console and choose Create build project.</li>
+<li>Pick your repository as the source.</li>
+<li>Choose a managed image and let the console create a service role.</li>
+<li>Turn on S3 artifacts if you want to keep the output, and leave CloudWatch logs on.</li>
+<li>Choose Start build and watch the phases and the log.</li>
+<li>Clean up: delete the build project, the service role, the S3 artifacts and the log group when you are done.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Giving the service role far more access than the build needs.</li>
+<li>Hard-coding secrets in the buildspec instead of using Secrets Manager or Parameter Store.</li>
+<li>Forgetting to list the output files in the artifacts section, so nothing is saved.</li>
+<li>Leaving old artifacts and logs in place so the storage bill keeps growing.</li>
+<li>Reading only the last line of the log and missing the earlier phase that failed.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>There are no build servers to run.</li>
+<li>The buildspec is your build as code.</li>
+<li>Keep the service role least-privilege.</li>
+<li>Check both the logs and the artifacts.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Transform Element: Reshape a Collection Without a Loop, with Admin II Interview Q&A]]></title><description><![CDATA[A common flow job is to take a list of records and turn it into a list of a different kind. The usual answer is a Loop, an Assignment and a new collection…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-transform-element-reshape-a-collection-without-a-loop-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-transform-element-reshape-a-collection-without-a-loop-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 17:48:15 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/a907aeb4-182e-4208-b636-a094c567b228.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A common flow job is to take a list of records and turn it into a list of a different kind. The usual answer is a Loop, an Assignment and a new collection variable. The Transform element does the same job in one element, by mapping fields from a source collection to a target collection.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Element</td>
+<td>Transform</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>A source collection</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>A new collection of the target shape</td>
+</tr>
+<tr>
+<td>Replaces</td>
+<td>Loop + Assignment + collection variable</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Reshaping data in bulk</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is the Transform element?</strong>
+An element that maps one collection into a new shape. You pick a source, pick a target and match the fields.
+<em>Tip: map, do not loop.</em></p>
+<p><strong>2. When would you use it?</strong>
+When you need records of another type built from a list, for example tasks built from cases.
+<em>Tip: reshape in bulk.</em></p>
+<p><strong>3. Why not a Loop?</strong>
+A Loop with an Assignment needs several elements to do the same job. Transform needs one, so the flow is shorter and easier to read.
+<em>Tip: fewer elements.</em></p>
+<p><strong>4. What is mapping?</strong>
+You match each source field to a target field on the element, or set a fixed value.
+<em>Tip: match each field.</em></p>
+<p><strong>5. What is the output?</strong>
+A new collection. You can create, update or pass it on to another element.
+<em>Tip: use it next.</em></p>
+<p><strong>6. Is there anything to check?</strong>
+Where Transform works depends on the flow type and release, so check the current documentation before you rely on it.
+<em>Tip: verify first.</em></p>
+<h2>Scenario</h2>
+<p>Support wants a follow-up task for every closed case. </p>
+<ol>
+<li>Get the closed cases.</li>
+<li>Add a Transform element with the cases as the source.</li>
+<li>Map the case fields to the task fields.</li>
+<li>Create the tasks from the output collection.</li>
+</ol>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open Setup and go to Flows, then create a new Record-Triggered or Autolaunched Flow.</li>
+<li>Add a Get Records element for Cases with Status equal to Closed.</li>
+<li>Add a Transform element.</li>
+<li>Choose the case collection as the source.</li>
+<li>Choose Task as the target object.</li>
+<li>Map Subject, WhatId and the due date to the matching case values.</li>
+<li>Add a Create Records element that uses the Transform output, then save and debug with a test case.</li>
+<li>Clean up: delete the test tasks and the test flow when you are done.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using a Loop when one Transform would do.</li>
+<li>Leaving a required target field unmapped.</li>
+<li>Forgetting that a Get Records may return nothing, so skip the rest if the collection is empty.</li>
+<li>Assuming it works in every flow type. Check the current documentation.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Source = input list</li>
+<li>Target = new shape</li>
+<li>Map = field to field</li>
+<li>Output = new list</li>
+<li>Loop = the old way</li>
+<li>Docs = check support</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Map instead of loop.</li>
+<li>The output is a collection.</li>
+<li>Fewer elements win.</li>
+<li>Check availability.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon Cognito Basics: User Pools, Identity Pools and Tokens]]></title><description><![CDATA[Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</guid><category><![CDATA[AWS]]></category><category><![CDATA[Cognito]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 08:14:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ff6582d3-34eb-4b2b-888f-7122f9b1f668.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also give signed-in users temporary access to AWS resources.</p>
 <h2>What it does</h2>
 <ul>
 <li>Stores users and handles <strong>sign-up, sign-in and password reset</strong>.</li>
@@ -1692,207 +1856,4 @@ Often yes. Fewer flows per object are easier to reason about. Combine related lo
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. Which do you reach for first, before-save or after-save? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS Lambda Basics: Functions, Triggers, Execution Roles and Timeouts]]></title><description><![CDATA[AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You…]]></description><link>https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-lambda-basics-functions-triggers-execution-roles-and-timeouts</guid><category><![CDATA[AWS]]></category><category><![CDATA[aws lambda]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:12:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/764addc4-5fe0-414e-9546-f07121d5cea5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Lambda runs your code without you managing servers. You upload a function, choose what should trigger it, and AWS runs it when the trigger fires. You pay for the time the code runs, not for idle servers.</p>
-<h2>What it does</h2>
-<ul>
-<li>Runs a <strong>function</strong> in response to an event, such as a file upload or a message.</li>
-<li>Scales up and down automatically as events arrive.</li>
-<li>Supports several languages, such as Python and Node.js.</li>
-<li>Removes the work of patching and running servers.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Function</strong></td>
-<td>Your code plus its settings, such as memory and timeout</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>The event source that starts the function, such as S3, SQS or EventBridge</td>
-</tr>
-<tr>
-<td><strong>Handler</strong></td>
-<td>The entry point in your code that Lambda calls</td>
-</tr>
-<tr>
-<td><strong>Execution role</strong></td>
-<td>The IAM role that decides what the function can access</td>
-</tr>
-<tr>
-<td><strong>Timeout</strong></td>
-<td>The longest a single run may last before it is stopped</td>
-</tr>
-<tr>
-<td><strong>Memory</strong></td>
-<td>The memory you set, which also affects the CPU the function gets</td>
-</tr>
-<tr>
-<td><strong>Logs</strong></td>
-<td>Output sent to CloudWatch Logs for each run</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Give the <strong>execution role</strong> only the permissions the function needs.</li>
-<li>Set a sensible <strong>timeout</strong>, and remember that there is a maximum limit.</li>
-<li>Lambda suits <strong>short, event-driven</strong> work, not long-running servers.</li>
-<li>The first run after a quiet period can be slower, which is called a <strong>cold start</strong>.</li>
-<li>Use <strong>environment variables</strong> for settings, and keep secrets in a secrets service, not in code.</li>
-<li>A failing trigger from a queue can retry, so make the code <strong>safe to repeat</strong>.</li>
-<li>Check the current limits, runtimes and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>AWS Lambda &gt; Create function</strong> and choose <strong>Author from scratch</strong>.</li>
-<li>Name it <code>practice-function</code>, pick a current <strong>Python</strong> runtime, and keep the default new execution role.</li>
-<li>In the code editor, make the handler return a short message, then choose <strong>Deploy</strong>.</li>
-<li>Create a <strong>test event</strong> with simple JSON and choose <strong>Test</strong>.</li>
-<li>Open the <strong>Monitor</strong> tab and then <strong>View CloudWatch logs</strong> to see the output of your run.</li>
-<li>Optional: add an <strong>EventBridge schedule</strong> trigger that runs the function every hour.</li>
-<li>Change the <strong>timeout</strong> to a few seconds and test again to see how settings work.</li>
-<li>Clean up: delete the function, its trigger and the log group.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Giving the execution role broad permissions such as full access.</li>
-<li>Leaving the timeout too short, or too long for the job.</li>
-<li>Putting secrets directly in the code or environment variables.</li>
-<li>Writing code that is not safe to run twice.</li>
-<li>Forgetting to delete the practice function, trigger and log group.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Lambda runs your code on events, with no servers to manage.</li>
-<li>Use a least-privilege execution role and a sensible timeout.</li>
-<li>Make functions safe to repeat, and watch the logs.</li>
-<li>Delete the practice resources when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Collection Filter and Sort: Shape a List Without a Loop, with Admin II Interview Q&A]]></title><description><![CDATA[Not every collection needs a loop. Flow has elements that filter, sort and reshape a list for you, with less to build and less to break. Admin II…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-collection-filter-and-sort-shape-a-list-without-a-loop-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 08 Dec 2026 10:10:10 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/483c9308-0605-427e-b8f9-60b9ff73febf.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Not every collection needs a loop. Flow has elements that filter, sort and reshape a list for you, with less to build and less to break. Admin II interviews ask when to use them instead of a loop.</em></p>
-<hr />
-<h2>Collection Elements at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Collection Filter</strong></td>
-<td>Keeps only the records that match your conditions</td>
-<td>Returns a new collection</td>
-</tr>
-<tr>
-<td><strong>Collection Sort</strong></td>
-<td>Orders a collection by one or more fields</td>
-<td>Ascending or descending</td>
-</tr>
-<tr>
-<td><strong>Transform</strong></td>
-<td>Maps fields from one collection to another shape</td>
-<td>Good for building new records</td>
-</tr>
-<tr>
-<td><strong>Loop</strong></td>
-<td>Goes through records one at a time</td>
-<td>Use when each record needs its own logic</td>
-</tr>
-<tr>
-<td><strong>Get Records</strong></td>
-<td>Queries the database</td>
-<td>Filter there first when you can</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What does the Collection Filter element do?</h3>
-<p>It takes a collection and returns a <strong>new collection</strong> with only the records that meet your conditions. The original collection stays as it was.</p>
-<blockquote>
-<p><strong>Tip:</strong> Filter in memory, no loop needed.</p>
-</blockquote>
-<h3>2. When do you use Collection Filter instead of a Get Records filter?</h3>
-<p>Use <strong>Get Records</strong> to filter what you pull from the database. Use <strong>Collection Filter</strong> when you already hold a collection and need different slices of it, so you avoid a second query.</p>
-<blockquote>
-<p><strong>Tip:</strong> Query once, filter many times.</p>
-</blockquote>
-<h3>3. How does Collection Sort work?</h3>
-<p>You pick the collection and one or more <strong>sort fields</strong> with an order. The sorted result replaces the order of the collection, so later elements see it in that order.</p>
-<blockquote>
-<p><strong>Tip:</strong> Sort before you pick the first or top record.</p>
-</blockquote>
-<h3>4. What is the Transform element for?</h3>
-<p>It <strong>maps fields</strong> from a source collection into a target collection, often of a different object. It is useful for building the records you will create or update, without a loop and assignments.</p>
-<blockquote>
-<p><strong>Tip:</strong> Mapping many fields? Try Transform before a loop.</p>
-</blockquote>
-<h3>5. When do you still need a Loop?</h3>
-<p>When each record needs <strong>its own logic</strong>, such as a decision, a different calculation or a related lookup. If you only filter, sort or copy fields, the collection elements are simpler.</p>
-<blockquote>
-<p><strong>Tip:</strong> Same rule for every record means no loop.</p>
-</blockquote>
-<h3>6. How do these help with limits?</h3>
-<p>They run <strong>in memory</strong>, so they do not add queries or DML. Combined with one Get Records and one Create or Update at the end, they keep a flow bulk safe. Check the current governor limits in the documentation.</p>
-<blockquote>
-<p><strong>Tip:</strong> One query in, one save out.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A flow gets all open Cases for an Account. You need only the High priority ones, newest first, and a task created for each. How do you build it?"</strong></p>
-<ol>
-<li>Use <strong>Get Records</strong> to get the open Cases for the Account</li>
-<li>Add a <strong>Collection Filter</strong> where Priority equals High</li>
-<li>Add a <strong>Collection Sort</strong> by Created Date, descending</li>
-<li>Use <strong>Transform</strong> to map each Case into a new <strong>Task</strong> record</li>
-<li>Add one <strong>Create Records</strong> with the new Task collection, plus a <strong>fault path</strong>, then test with many Cases</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>Create a few test Contacts with different <strong>Mailing City</strong> values in a Developer Edition or sandbox org.</li>
-<li>Create a <strong>screen flow</strong> and add <strong>Get Records</strong> for Contacts, storing all matching records.</li>
-<li>Add a <strong>Collection Filter</strong> that keeps Contacts where Mailing City equals one city.</li>
-<li>Add a <strong>Collection Sort</strong> that sorts the filtered list by Last Name.</li>
-<li>Add a screen that shows the <strong>count</strong> of records, using the collection's size in a formula resource.</li>
-<li>Save, activate and run the flow, then change the filter value and run it again.</li>
-<li>Optional: use <strong>Transform</strong> to map the Contacts into a new collection of Tasks.</li>
-<li>Clean up: deactivate and delete the flow and the test Contacts.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Using a Loop with a Decision just to filter a list.</li>
-<li>Running a second Get Records instead of filtering the first result.</li>
-<li>Forgetting that Collection Filter returns a new collection, so the original is unchanged.</li>
-<li>Sorting after you have already picked the first record.</li>
-<li>Not checking for an empty collection before the next element.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Collection Filter</strong> = keep matching records</li>
-<li><strong>Collection Sort</strong> = set the order</li>
-<li><strong>Transform</strong> = map fields to a new shape</li>
-<li><strong>Loop</strong> = only when each record differs</li>
-<li><strong>Query once</strong> = filter many times</li>
-<li><strong>Empty check</strong> = before using results</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Filter, Sort and Transform replace many simple loops.</li>
-<li>Query once and filter in memory to save queries.</li>
-<li>Keep a Loop for logic that differs per record.</li>
-<li>Check for empty collections, and check the current limits in the documentation.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. Do you still reach for a loop first? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
