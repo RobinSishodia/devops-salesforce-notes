@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 129
+Total posts in this repo: 131
 
-## 📚 Salesforce (64 in this repo)
+## 📚 Salesforce (65 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 65 | 2026-12-19 | [Salesforce Flow Reactive Screens: Show and Hide Fields Without Clicking Next, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/65-2026-12-19-salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a.md) |
 | 64 | 2026-12-19 | [Salesforce Flow Choice Sets: Build Dynamic Picklists on a Screen, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-choice-sets-build-dynamic-picklists-on-a-screen-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/64-2026-12-19-salesforce-flow-choice-sets-build-dynamic-picklists-on-a-screen-with-admin-ii-interview-q-a.md) |
 | 63 | 2026-12-19 | [Salesforce Flow Transform Element: Reshape a Collection Without a Loop, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-transform-element-reshape-a-collection-without-a-loop-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/63-2026-12-19-salesforce-flow-transform-element-reshape-a-collection-without-a-loop-with-admin-ii-interview-q-a.md) |
 | 62 | 2026-12-15 | [Salesforce Flow Wait and Pause: Pause a Flow Until a Time or Event, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/62-2026-12-15-salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a.md) |
@@ -84,10 +85,11 @@ Total posts in this repo: 129
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (64 in this repo)
+## 📚 DevOps & AWS (65 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 79 | 2026-12-19 | [Amazon GuardDuty Basics: Findings, Data Sources and Responding to Threats](https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats) | `AWS` `GuardDuty` `Security` `Devops` | [Markdown](posts/devops/79-2026-12-19-amazon-guardduty-basics-findings-data-sources-and-responding-to-threats.md) |
 | 78 | 2026-12-19 | [Amazon EFS Basics: Shared File Storage, Mount Targets and Lifecycle](https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle) | `AWS` `EFS` `storage` `Devops` | [Markdown](posts/devops/78-2026-12-19-amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle.md) |
 | 77 | 2026-12-19 | [AWS CodeBuild Basics: Build Projects, buildspec and Artifacts](https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts) | `AWS` `codebuild` `CICD` `Devops` | [Markdown](posts/devops/77-2026-12-19-aws-codebuild-basics-build-projects-buildspec-and-artifacts.md) |
 | 76 | 2026-12-15 | [Amazon Cognito Basics: User Pools, Identity Pools and Tokens](https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens) | `AWS` `Cognito` `Security` `Devops` | [Markdown](posts/devops/76-2026-12-15-amazon-cognito-basics-user-pools-identity-pools-and-tokens.md) |
