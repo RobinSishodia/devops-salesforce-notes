@@ -1,4 +1,170 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 19 Dec 2026 18:23:17 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS WAF Basics: Web ACLs, Rules and Rate Limiting]]></title><description><![CDATA[Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF…]]></description><link>https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</guid><category><![CDATA[AWS]]></category><category><![CDATA[waf]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:23:00 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/dcbb0bb1-0a48-472c-ae40-caea2c6f3b33.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF is a web application firewall that checks each HTTP request against rules you choose and decides whether to allow it, block it or just count it.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sun, 20 Dec 2026 13:51:13 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Certificate Manager Basics: Public Certificates, DNS Validation and Auto-Renewal]]></title><description><![CDATA[Every public website needs a TLS certificate to serve HTTPS. Buying one, installing it and remembering to renew it is a classic source of outages. AWS…]]></description><link>https://sishodiarobin.hashnode.dev/aws-certificate-manager-basics-public-certificates-dns-validation-and-auto-renewal</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-certificate-manager-basics-public-certificates-dns-validation-and-auto-renewal</guid><category><![CDATA[AWS]]></category><category><![CDATA[ACM]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 20 Dec 2026 13:51:01 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/a96fac06-8347-4020-a078-d84b53421891.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Every public website needs a TLS certificate to serve HTTPS. Buying one, installing it and remembering to renew it is a classic source of outages. AWS Certificate Manager (ACM) takes most of that work off your hands: it requests, stores and renews certificates for you.</p>
+<h2>What it does</h2>
+<p>ACM lets you request a public TLS certificate for your domain names, prove you own them, and attach the certificate to supported AWS services. Public certificates issued by ACM are free to request. When the certificate is validated by DNS and the validation record stays in place, ACM renews it automatically before it expires.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Public certificate</td>
+<td>A certificate trusted by browsers, issued for domain names you own</td>
+</tr>
+<tr>
+<td>DNS validation</td>
+<td>You add a CNAME record that ACM gives you, to prove ownership. This is the recommended method</td>
+</tr>
+<tr>
+<td>Email validation</td>
+<td>ACM emails approvers for the domain. Works, but does not renew as smoothly</td>
+</tr>
+<tr>
+<td>Auto-renewal</td>
+<td>ACM renews public certificates on its own as long as validation still works</td>
+</tr>
+<tr>
+<td>Wildcard name</td>
+<td>A name like <code>*.example.com</code> that covers all subdomains one level down</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>A certificate lives in one Region and can only be used in that Region</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>ACM certificates work with services such as Application Load Balancer, CloudFront and API Gateway. Check the current documentation for the full list of integrated services.</li>
+<li>For CloudFront, the certificate must be requested in the us-east-1 (N. Virginia) Region.</li>
+<li>For a load balancer, request the certificate in the same Region as the load balancer.</li>
+<li>With ACM public certificates you do not get the private key, so you cannot copy the certificate onto your own servers. Use it with the integrated AWS services.</li>
+<li>If Route 53 hosts your domain, the console can add the validation record for you with one click.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<p>You need a domain you control. Route 53 makes this easiest.</p>
+<ol>
+<li>Open the ACM console and pick the Region where your load balancer lives.</li>
+<li>Choose <strong>Request a certificate</strong> and select <strong>Request a public certificate</strong>.</li>
+<li>Enter your domain name, for example <code>www.example.com</code>. Add <code>*.example.com</code> if you want a wildcard.</li>
+<li>Choose <strong>DNS validation</strong>.</li>
+<li>Open the certificate and choose <strong>Create records in Route 53</strong> (or add the CNAME at your DNS provider).</li>
+<li>Wait until the status changes from Pending validation to <strong>Issued</strong>.</li>
+<li>On your Application Load Balancer, add an HTTPS listener on port 443 and pick the ACM certificate. Add a rule on port 80 that redirects to HTTPS.</li>
+<li>Clean up: delete the listener, then delete the certificate if you no longer need it, and remove the validation record.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Deleting the validation CNAME record, which stops auto-renewal.</li>
+<li>Requesting the certificate in the wrong Region, so it does not show up for your load balancer or CloudFront.</li>
+<li>Choosing email validation when DNS validation is available.</li>
+<li>Forgetting that a certificate in use by a service cannot be deleted until it is detached.</li>
+<li>Expecting to export a public ACM certificate to install on an EC2 instance.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>ACM requests, stores and renews public TLS certificates for you.</li>
+<li>Prefer DNS validation and leave the validation record in place.</li>
+<li>Match the Region to the service, and use us-east-1 for CloudFront.</li>
+<li>Use it with integrated services such as ALB, CloudFront and API Gateway.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Data Table: Show Records and Let Users Pick Rows, with Admin II Interview Q&A]]></title><description><![CDATA[Users often need to see a list of records and choose some of them: open cases to close, contacts to email, products to add. Building that by hand with many…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 20 Dec 2026 13:48:36 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/1b276003-3941-47d8-89da-d9f863ed6a33.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Users often need to see a list of records and choose some of them: open cases to close, contacts to email, products to add. Building that by hand with many fields is clumsy. The Data Table screen component shows a collection of records in a table and lets the user select rows. Your flow then receives the selected rows and can act on them.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Component</td>
+<td>Data Table, on a screen</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>A record collection</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>Single or multiple rows</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>The selected rows, as a collection</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Letting users choose records to act on</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is the Data Table component?</strong>
+A screen component that shows records in a table. Users can read the rows and select some of them.
+<em>Tip: show, then select.</em></p>
+<p><strong>2. What feeds it?</strong>
+A record collection, most often the output of a Get Records element placed before the screen.
+<em>Tip: get first.</em></p>
+<p><strong>3. Can users pick rows?</strong>
+Yes. You choose whether the user can select a single row or several.
+<em>Tip: set the mode.</em></p>
+<p><strong>4. What does it return?</strong>
+The selected rows, held in a collection you can use in later elements.
+<em>Tip: use the output.</em></p>
+<p><strong>5. Which columns are shown?</strong>
+You choose which fields to display. Keep the list short so the table stays readable.
+<em>Tip: keep it short.</em></p>
+<p><strong>6. Is there anything to check?</strong>
+Options, field type support and limits can change between releases, so check the current documentation.
+<em>Tip: verify first.</em></p>
+<h2>Scenario</h2>
+<p>A support rep wants to close several open cases for an account in one go.</p>
+<ol>
+<li>Add a Get Records element for the account's open cases.</li>
+<li>Add a screen with a Data Table that uses the case collection.</li>
+<li>Let the rep select multiple rows.</li>
+<li>After the screen, update the selected cases to Closed.</li>
+</ol>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open Setup and go to Flows, then create a new Screen Flow.</li>
+<li>Add a Get Records element for Cases with Status not equal to Closed, and store all records.</li>
+<li>Add a Screen element and drag in the Data Table component.</li>
+<li>Set the source to the case collection from Get Records.</li>
+<li>Choose a few columns such as Case Number, Subject and Status, and allow multiple selection.</li>
+<li>After the screen, add an Update Records element that uses the selected rows from the Data Table and sets Status to Closed.</li>
+<li>Save and debug the flow, select two cases and confirm that they are updated.</li>
+<li>Clean up: delete the test flow and restore or delete the test cases.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Showing too many columns, so the table is hard to read.</li>
+<li>Forgetting to set the selection mode, so no rows can be picked.</li>
+<li>Using the full collection after the screen instead of the selected rows.</li>
+<li>Not handling the case where the user selects nothing.</li>
+<li>Loading a huge collection into a table. Filter the records first.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Table = list view</li>
+<li>Source = collection</li>
+<li>Selection = rows</li>
+<li>Output = picked rows</li>
+<li>Columns = fields</li>
+<li>Docs = check limits</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Show records in a table.</li>
+<li>Let users pick rows.</li>
+<li>Use the selected rows, not the whole list.</li>
+<li>Check current limits.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS WAF Basics: Web ACLs, Rules and Rate Limiting]]></title><description><![CDATA[Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF…]]></description><link>https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</guid><category><![CDATA[AWS]]></category><category><![CDATA[waf]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:23:00 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/dcbb0bb1-0a48-472c-ae40-caea2c6f3b33.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF is a web application firewall that checks each HTTP request against rules you choose and decides whether to allow it, block it or just count it.</p>
 <h2>What it does</h2>
 <p>AWS WAF works at the web layer. It looks inside requests, at things like the path, headers, query string, body and source IP, and acts before the request reaches your app. You attach it to a resource such as CloudFront, an Application Load Balancer or API Gateway.</p>
 <h2>Key concepts</h2>
@@ -1540,207 +1706,4 @@ Often yes. Fewer flows per object are easier to reason about. Combine related lo
 </ul>
 <p><strong>Next up:</strong> a new topic in the Admin II series.</p>
 <p><em>Part of #120DaysOfSalesforce. How do you stop a flow from running twice? Tell me below.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon SNS Basics: Topics, Subscriptions and Fan-Out]]></title><description><![CDATA[Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-sns-basics-topics-subscriptions-and-fan-out</guid><category><![CDATA[AWS]]></category><category><![CDATA[sns]]></category><category><![CDATA[serverless]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 10 Dec 2026 11:03:16 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/f0639ac5-cf62-426c-bfa0-2630cc18f084.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon SNS, the Simple Notification Service, sends a message to many receivers at once. You publish a message to a topic, and every subscriber to that topic gets a copy. It is a simple way to alert people, trigger other services, or fan out one event to several systems.</p>
-<h2>What it does</h2>
-<ul>
-<li>Lets a <strong>publisher</strong> send one message to a <strong>topic</strong>.</li>
-<li>Delivers a copy to every <strong>subscriber</strong> of that topic.</li>
-<li>Supports subscribers such as <strong>email, SMS, HTTP endpoints, Lambda functions and SQS queues</strong>.</li>
-<li>Is fully managed, so there are no servers to run.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Topic</strong></td>
-<td>A named channel that messages are published to</td>
-</tr>
-<tr>
-<td><strong>Publisher</strong></td>
-<td>Anything that sends a message to a topic</td>
-</tr>
-<tr>
-<td><strong>Subscription</strong></td>
-<td>A link between a topic and a receiver</td>
-</tr>
-<tr>
-<td><strong>Subscriber</strong></td>
-<td>The receiver, such as an email address, a Lambda function or a queue</td>
-</tr>
-<tr>
-<td><strong>Fan-out</strong></td>
-<td>One message delivered to many subscribers at once</td>
-</tr>
-<tr>
-<td><strong>Message filtering</strong></td>
-<td>A rule so a subscriber only gets the messages it needs</td>
-</tr>
-<tr>
-<td><strong>Standard and FIFO</strong></td>
-<td>Two topic types, one for high throughput and one for strict order</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>SNS <strong>pushes</strong> messages to subscribers, while SQS holds them until a consumer <strong>pulls</strong> them.</li>
-<li>A common pattern is <strong>SNS to several SQS queues</strong>, so each team processes the same event on its own.</li>
-<li>Email subscriptions must be <strong>confirmed</strong> by the person before they receive anything.</li>
-<li>Use <strong>filter policies</strong> so each subscriber only receives relevant messages.</li>
-<li>A <strong>topic policy</strong> controls who can publish and subscribe, so keep it least privilege.</li>
-<li>Add a <strong>dead-letter queue</strong> to a subscription to catch messages that could not be delivered.</li>
-<li>Check the current limits, features and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>Amazon SNS &gt; Topics &gt; Create topic</strong> and choose <strong>Standard</strong>.</li>
-<li>Name it <code>practice-topic</code> and create it.</li>
-<li>Choose <strong>Create subscription</strong>, set the protocol to <strong>Email</strong> and enter your own address.</li>
-<li>Open the confirmation email and <strong>confirm</strong> the subscription.</li>
-<li>Go back to the topic and choose <strong>Publish message</strong>, add a subject and a short message, then publish.</li>
-<li>Check your inbox for the message.</li>
-<li>Optional: create an <strong>SQS queue</strong>, subscribe it to the topic, publish again and look at the queue.</li>
-<li>Clean up: delete the subscriptions, the topic and the queue.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Forgetting that email subscribers must confirm first.</li>
-<li>Sending every message to every subscriber instead of using filters.</li>
-<li>Using a broad topic policy that lets anyone publish.</li>
-<li>Using SNS where messages must wait for a slow consumer, which is a job for a queue.</li>
-<li>Forgetting to delete the practice topic and subscriptions.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>SNS publishes one message to a topic, and every subscriber gets a copy.</li>
-<li>Fan-out to several queues or functions is its best-known use.</li>
-<li>Use filters and a least-privilege topic policy.</li>
-<li>Delete the practice resources when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Custom Metadata: Stop Hard-Coding Values in Your Flows, with Admin II Interview Q&A]]></title><description><![CDATA[Hard-coded values in a flow are a trap. When a threshold, a rate or an email address changes, someone has to open the flow and edit it. Custom metadata…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-custom-metadata-stop-hard-coding-values-in-your-flows-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-custom-metadata-stop-hard-coding-values-in-your-flows-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 10 Dec 2026 10:42:47 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c5a3dc32-2231-417f-ad74-43d720f31ff4.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p><em>Hard-coded values in a flow are a trap. When a threshold, a rate or an email address changes, someone has to open the flow and edit it. Custom metadata types let you keep those values outside the flow. Admin II interviews ask how and why.</em></p>
-<hr />
-<h2>Custom Metadata in Flow at a Glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it does</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Custom metadata type</strong></td>
-<td>A custom object-like type for app configuration</td>
-<td>Its records are metadata, not normal data</td>
-</tr>
-<tr>
-<td><strong>Custom metadata record</strong></td>
-<td>One row of configuration, such as a limit or a rate</td>
-<td>Can be deployed between orgs</td>
-</tr>
-<tr>
-<td><strong>Get Records</strong></td>
-<td>Reads the records into the flow</td>
-<td>Use it instead of a hard-coded value</td>
-</tr>
-<tr>
-<td><strong>Custom label</strong></td>
-<td>A text value you can reuse and translate</td>
-<td>Good for messages and short text</td>
-</tr>
-<tr>
-<td><strong>Deployment</strong></td>
-<td>Moves types and records between orgs</td>
-<td>Part of a change set or metadata tool</td>
-</tr>
-</tbody></table>
-<hr />
-<h2>Interview Q&amp;A</h2>
-<h3>1. What is a custom metadata type?</h3>
-<p>It is a type you define in Setup to hold <strong>configuration</strong>, such as thresholds, rates or mappings. Each row is a <strong>record</strong>, and the type works much like a custom object with its own fields.</p>
-<blockquote>
-<p><strong>Tip:</strong> Config in a type, not in the flow.</p>
-</blockquote>
-<h3>2. Why not hard-code values in a flow?</h3>
-<p>A hard-coded value means <strong>editing and re-testing the flow</strong> every time it changes. With custom metadata, an admin changes one record and the flow picks it up.</p>
-<blockquote>
-<p><strong>Tip:</strong> Change the data, not the flow.</p>
-</blockquote>
-<h3>3. How does a flow read custom metadata?</h3>
-<p>Use a <strong>Get Records</strong> element and choose the custom metadata type as the object. Then use the returned field in a decision, a formula or an assignment.</p>
-<blockquote>
-<p><strong>Tip:</strong> Get Records, then use the value.</p>
-</blockquote>
-<h3>4. How is custom metadata different from a custom object?</h3>
-<p>Its records are <strong>metadata</strong>, so they can be <strong>deployed</strong> with a change set or metadata tool, which keeps sandbox and production in step. A normal custom object holds data that does not travel that way.</p>
-<blockquote>
-<p><strong>Tip:</strong> Metadata moves with your deployment.</p>
-</blockquote>
-<h3>5. Can a flow create or change custom metadata records?</h3>
-<p>Not with the standard record elements. Treat the records as <strong>settings</strong> that an admin edits in Setup or deploys. Check the current documentation for what flows can and cannot do with them.</p>
-<blockquote>
-<p><strong>Tip:</strong> Flows read it, admins change it.</p>
-</blockquote>
-<h3>6. When would you use a custom label instead?</h3>
-<p>For <strong>text</strong> such as a message, a title or a short phrase that you reuse or translate. Use custom metadata for <strong>structured settings</strong> with several fields.</p>
-<blockquote>
-<p><strong>Tip:</strong> Labels for words, metadata for rules.</p>
-</blockquote>
-<hr />
-<h2>Scenario Question</h2>
-<p><strong>"A flow gives a discount when an order is over a set amount, and the business changes that amount every quarter. How do you avoid editing the flow each time?"</strong></p>
-<ol>
-<li>Create a <strong>custom metadata type</strong> called something like Discount Rule</li>
-<li>Add a <strong>number field</strong> for the threshold and a field for the percentage</li>
-<li>Create one <strong>record</strong> with today's values</li>
-<li>In the flow, use <strong>Get Records</strong> on that type and read the values</li>
-<li>Use them in the <strong>decision</strong> and <strong>formula</strong>, then test, and deploy the type and record together</li>
-</ol>
-<hr />
-<h2>Hands-On: Try It in Your Own Org</h2>
-<ol>
-<li>In a Developer Edition or sandbox org, go to <strong>Setup &gt; Custom Metadata Types</strong> and click <strong>New</strong>.</li>
-<li>Name it <code>Discount Rule</code> and add a <strong>Number</strong> field called <code>Threshold</code>.</li>
-<li>Click <strong>Manage Records</strong> and create a record with a threshold of 1000.</li>
-<li>Build a <strong>screen flow</strong> with a number input and a <strong>Get Records</strong> element on <code>Discount Rule</code>.</li>
-<li>Add a <strong>Decision</strong> that compares the input with the <code>Threshold</code> value, and show a message for each outcome.</li>
-<li>Run the flow, then change the record to 500 and run it again, without touching the flow.</li>
-<li>Optional: add the type and the record to an <strong>outbound change set</strong>.</li>
-<li>Clean up: deactivate and delete the flow, then delete the custom metadata type.</li>
-</ol>
-<hr />
-<h2>Common Mistakes</h2>
-<ul>
-<li>Hard-coding values that change often.</li>
-<li>Putting settings in a custom object and forgetting they do not deploy like metadata.</li>
-<li>Forgetting to deploy the records along with the type.</li>
-<li>Using custom metadata for data that users create every day.</li>
-<li>Not checking the current documentation for what flows can do with it.</li>
-</ul>
-<hr />
-<h2>Quick Cheat Sheet</h2>
-<ul>
-<li><strong>Type</strong> = a set of settings</li>
-<li><strong>Record</strong> = one row of config</li>
-<li><strong>Get Records</strong> = read it in a flow</li>
-<li><strong>Metadata</strong> = deploys with a change set</li>
-<li><strong>Label</strong> = reusable text</li>
-<li><strong>Hard-coded</strong> = avoid it</li>
-</ul>
-<hr />
-<h2>Key Takeaways</h2>
-<ul>
-<li>Keep changing values out of the flow by storing them in custom metadata.</li>
-<li>Read them with Get Records, and change them in Setup without editing the flow.</li>
-<li>Records are metadata, so deploy them with the type.</li>
-<li>Use custom labels for text and custom metadata for structured settings.</li>
-</ul>
-<p><strong>Next up:</strong> a new topic in the Admin II series.</p>
-<p><em>Part of #120DaysOfSalesforce. What values do you keep out of your flows? Tell me below.</em></p>
 ]]></content:encoded></item></channel></rss>
