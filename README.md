@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 135
+Total posts in this repo: 137
 
-## 📚 Salesforce (67 in this repo)
+## 📚 Salesforce (68 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 68 | 2026-12-21 | [Salesforce Flow Record Picker: Let Users Search and Pick One Record, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-record-picker-let-users-search-and-pick-one-record-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/68-2026-12-21-salesforce-flow-record-picker-let-users-search-and-pick-one-record-with-admin-ii-interview-q-a.md) |
 | 67 | 2026-12-20 | [Salesforce Flow Data Table: Show Records and Let Users Pick Rows, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/67-2026-12-20-salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a.md) |
 | 66 | 2026-12-19 | [Salesforce Flow Approvals: Submit a Record for Approval from a Flow, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-approvals-submit-a-record-for-approval-from-a-flow-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/66-2026-12-19-salesforce-flow-approvals-submit-a-record-for-approval-from-a-flow-with-admin-ii-interview-q-a.md) |
 | 65 | 2026-12-19 | [Salesforce Flow Reactive Screens: Show and Hide Fields Without Clicking Next, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/65-2026-12-19-salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a.md) |
@@ -87,10 +88,11 @@ Total posts in this repo: 135
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (67 in this repo)
+## 📚 DevOps & AWS (68 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 82 | 2026-12-21 | [Amazon Athena Basics: Query Data in S3 with SQL, Tables and Partitions](https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions) | `AWS` `athena` `analytics` `Devops` | [Markdown](posts/devops/82-2026-12-21-amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions.md) |
 | 81 | 2026-12-20 | [AWS Certificate Manager Basics: Public Certificates, DNS Validation and Auto-Renewal](https://sishodiarobin.hashnode.dev/aws-certificate-manager-basics-public-certificates-dns-validation-and-auto-renewal) | `AWS` `ACM` `Security` `Devops` | [Markdown](posts/devops/81-2026-12-20-aws-certificate-manager-basics-public-certificates-dns-validation-and-auto-renewal.md) |
 | 80 | 2026-12-19 | [AWS WAF Basics: Web ACLs, Rules and Rate Limiting](https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting) | `AWS` `waf` `Security` `Devops` | [Markdown](posts/devops/80-2026-12-19-aws-waf-basics-web-acls-rules-and-rate-limiting.md) |
 | 79 | 2026-12-19 | [Amazon GuardDuty Basics: Findings, Data Sources and Responding to Threats](https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats) | `AWS` `GuardDuty` `Security` `Devops` | [Markdown](posts/devops/79-2026-12-19-amazon-guardduty-basics-findings-data-sources-and-responding-to-threats.md) |
