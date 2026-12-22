@@ -1,4 +1,163 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Mon, 21 Dec 2026 16:18:45 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Athena Basics: Query Data in S3 with SQL, Tables and Partitions]]></title><description><![CDATA[Logs, exports and reports pile up in S3. To ask questions about that data you could load it into a database, or you could query it where it already sits…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions</guid><category><![CDATA[AWS]]></category><category><![CDATA[athena]]></category><category><![CDATA[analytics]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 21 Dec 2026 16:18:33 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/820164fb-17ff-4e93-979c-17caf5cae245.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Logs, exports and reports pile up in S3. To ask questions about that data you could load it into a database, or you could query it where it already sits. Amazon Athena does the second: you run standard SQL directly on files in S3, and there are no servers to set up or manage.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 22 Dec 2026 14:16:27 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS X-Ray Basics: Traces, Segments and the Service Map]]></title><description><![CDATA[When an API call is slow, which service is to blame? In a system made of several services, logs from each one rarely tell the whole story. AWS X-Ray traces…]]></description><link>https://sishodiarobin.hashnode.dev/aws-x-ray-basics-traces-segments-and-the-service-map</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-x-ray-basics-traces-segments-and-the-service-map</guid><category><![CDATA[AWS]]></category><category><![CDATA[xray]]></category><category><![CDATA[observability]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 22 Dec 2026 14:16:16 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/83a8a580-ecbf-402a-b14f-0da9253d060f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>When an API call is slow, which service is to blame? In a system made of several services, logs from each one rarely tell the whole story. AWS X-Ray traces a request as it moves through your application and shows you where the time goes and where errors happen.</p>
+<h2>What it does</h2>
+<p>X-Ray collects data about the requests your application serves. It stitches the pieces together into a trace, shows the work done by each service, and draws a service map of how your services connect, with latency and error information. You instrument your application, or enable tracing on supported AWS services, and X-Ray does the rest.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trace</td>
+<td>The full journey of one request through your application</td>
+</tr>
+<tr>
+<td>Segment</td>
+<td>The work done by one service for that request, with timing and errors</td>
+</tr>
+<tr>
+<td>Subsegment</td>
+<td>A finer piece of a segment, such as a call to a database or another service</td>
+</tr>
+<tr>
+<td>Service map</td>
+<td>A graph of your services showing connections, latency and errors</td>
+</tr>
+<tr>
+<td>Sampling</td>
+<td>A rule that decides which requests are traced, so you do not trace everything</td>
+</tr>
+<tr>
+<td>Instrumentation</td>
+<td>Adding the X-Ray SDK or an agent to your app so it sends trace data</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Tracing every request can be costly and noisy, so X-Ray uses sampling. Check the current documentation for the default sampling behavior and pricing.</li>
+<li>Some AWS services can send trace data when you turn on tracing, for example AWS Lambda has an active tracing setting. Check the current documentation for the list of supported services.</li>
+<li>Your application needs permission to send trace data, so IAM permissions matter.</li>
+<li>Newer tooling may overlap with X-Ray for tracing, so check the current documentation for recommended options.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<p>A small Lambda function is the easiest way to see a trace.</p>
+<ol>
+<li>Create a simple Lambda function that returns a short response. Use a runtime you know.</li>
+<li>Open the function's configuration and turn on <strong>Active tracing</strong>. Lambda may add the permissions it needs, or you may need to allow it. Check the console message.</li>
+<li>Invoke the function a few times, using the Test button.</li>
+<li>Open the X-Ray or CloudWatch trace view in the console and find the recent traces.</li>
+<li>Open one trace and look at the segments and how long each one took.</li>
+<li>Open the service map and look at how your function appears.</li>
+<li>Optional: have the function call another AWS service and see it appear as a subsegment or node.</li>
+<li>Clean up: turn off active tracing, then delete the function and its log group if you no longer need them.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting to instrument the app or enable tracing, then wondering why there is no data.</li>
+<li>Missing IAM permissions, so trace data is never sent.</li>
+<li>Tracing every request in a busy system instead of using sampling.</li>
+<li>Looking only at averages and missing slow outliers in individual traces.</li>
+<li>Leaving tracing on in test setups after you are done.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>X-Ray traces a request end to end across services.</li>
+<li>A trace is made of segments, and the service map shows how services connect.</li>
+<li>Sample requests instead of tracing everything.</li>
+<li>Instrument your app or enable tracing first, and check IAM permissions.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow File Upload: Let Users Attach Files Inside a Screen, with Admin II Interview Q&A]]></title><description><![CDATA[Users often need to add a document while they work through a flow: a signed form, a photo, a receipt. The File Upload screen component lets them do that…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-file-upload-let-users-attach-files-inside-a-screen-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-file-upload-let-users-attach-files-inside-a-screen-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 22 Dec 2026 14:09:58 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/4530ed51-1b29-4487-a62b-62d35da669d2.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Users often need to add a document while they work through a flow: a signed form, a photo, a receipt. The File Upload screen component lets them do that right on the screen, and links the uploaded files to a record you choose.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Quick answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What it is</td>
+<td>A screen component that lets users upload files in a flow</td>
+</tr>
+<tr>
+<td>Where files go</td>
+<td>Saved in Salesforce and linked to a record you specify</td>
+</tr>
+<tr>
+<td>File types</td>
+<td>You can limit the accepted types. Check the current documentation for the options</td>
+</tr>
+<tr>
+<td>Multiple files</td>
+<td>You can allow more than one file. Check the current documentation for limits</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Details of the uploaded files, such as their IDs, for later elements</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is the File Upload component?</strong>
+It is a screen component that lets a user upload one or more files while running a screen flow.
+<em>Tip: say "upload in the screen".</em></p>
+<p><strong>2. Where do the uploaded files go?</strong>
+They are saved in Salesforce, and you can link them to a record by giving the component a record ID.
+<em>Tip: set the record ID, or the file has nowhere to attach.</em></p>
+<p><strong>3. Can you limit which file types are allowed?</strong>
+Yes. You can set the accepted file types on the component. Check the current documentation for the exact options.
+<em>Tip: limit types to what you really need.</em></p>
+<p><strong>4. Can users upload more than one file?</strong>
+You can allow multiple files. Limits can change, so check the current documentation.
+<em>Tip: check the current limit.</em></p>
+<p><strong>5. What does the component return?</strong>
+Information about the uploaded files, such as their IDs, which later elements in the flow can use.
+<em>Tip: use the output instead of querying again.</em></p>
+<p><strong>6. Anything to double-check?</strong>
+File size limits and available options change between releases, so verify against the current documentation.
+<em>Tip: verify first.</em></p>
+<h2>Scenario</h2>
+<p>A sales rep closes a case and needs to attach the customer's signed form. Instead of leaving the flow to find the Files related list, the rep uploads the form on the final screen and it is linked to the case automatically.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Setup, Flows, <strong>New Flow</strong>, then <strong>Screen Flow</strong>.</li>
+<li>Add a <strong>Get Records</strong> element to find a Case, or create a record variable that holds a Case ID.</li>
+<li>Add a <strong>Screen</strong> element.</li>
+<li>Drag the <strong>File Upload</strong> component onto the screen and give it an API name and a label.</li>
+<li>Set the <strong>Record ID</strong> to the Case ID so the file links to that case.</li>
+<li>Optionally set the accepted file types and allow multiple files.</li>
+<li>Save, activate and run the flow. Upload a small test file and finish the flow.</li>
+<li>Clean up: open the case, delete the test file, and deactivate or delete the flow if you no longer need it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting to set the record ID, so the file is not linked to anything useful.</li>
+<li>Not limiting file types and accepting anything.</li>
+<li>Assuming size and count limits never change. Check the current documentation.</li>
+<li>Not telling users what file you expect on the screen.</li>
+<li>Testing with real customer documents instead of a small test file.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Upload = file part of a screen</li>
+<li>Record ID = what the file links to</li>
+<li>Types = allowed file types</li>
+<li>Multiple = allow many files</li>
+<li>Output = uploaded file details</li>
+<li>Docs = check current limits</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Let users upload files without leaving the flow.</li>
+<li>Link the files to a record with the record ID.</li>
+<li>Limit the accepted file types.</li>
+<li>Check the documentation for current limits.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon Athena Basics: Query Data in S3 with SQL, Tables and Partitions]]></title><description><![CDATA[Logs, exports and reports pile up in S3. To ask questions about that data you could load it into a database, or you could query it where it already sits…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions</guid><category><![CDATA[AWS]]></category><category><![CDATA[athena]]></category><category><![CDATA[analytics]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 21 Dec 2026 16:18:33 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/820164fb-17ff-4e93-979c-17caf5cae245.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Logs, exports and reports pile up in S3. To ask questions about that data you could load it into a database, or you could query it where it already sits. Amazon Athena does the second: you run standard SQL directly on files in S3, and there are no servers to set up or manage.</p>
 <h2>What it does</h2>
 <p>Athena is a serverless query service. You point it at data in S3, describe the data as a table, and run SQL. The data does not move. Results are written to an S3 location you choose. Athena is billed mostly by the amount of data each query scans, so check the current pricing page for the details.</p>
 <h2>Key concepts</h2>
@@ -1493,175 +1652,6 @@ Yes, when a simple formula is enough. They are easier to read and maintain. Use 
 <li>Always guard it with a Decision.</li>
 <li>Write messages that tell the user how to fix the problem.</li>
 <li>Test both paths before activating.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon ECR Basics: Repositories, Image Tags and Lifecycle Policies]]></title><description><![CDATA[Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ecr-basics-repositories-image-tags-and-lifecycle-policies</guid><category><![CDATA[AWS]]></category><category><![CDATA[ecr]]></category><category><![CDATA[containers]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:20:45 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/039609b8-f1fb-472f-8934-7fd01e31300f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon ECR, the Elastic Container Registry, is where you store your container images on AWS. ECS, EKS and other services pull images from it when they start containers. Think of it as a private shelf for your images, with access controlled by IAM.</p>
-<h2>What it does</h2>
-<ul>
-<li>Stores <strong>Docker and OCI images</strong> in private repositories.</li>
-<li>Lets IAM decide who can push and pull.</li>
-<li>Can scan images for known vulnerabilities.</li>
-<li>Can clean up old images automatically with lifecycle policies.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Registry</strong></td>
-<td>Your account's ECR space in a Region</td>
-</tr>
-<tr>
-<td><strong>Repository</strong></td>
-<td>A named place that holds the versions of one image</td>
-</tr>
-<tr>
-<td><strong>Image tag</strong></td>
-<td>A label such as v1 or 1.4.2 that points to an image</td>
-</tr>
-<tr>
-<td><strong>Digest</strong></td>
-<td>A unique ID of the exact image content</td>
-</tr>
-<tr>
-<td><strong>Lifecycle policy</strong></td>
-<td>Rules that expire old or untagged images</td>
-</tr>
-<tr>
-<td><strong>Image scanning</strong></td>
-<td>A check for known vulnerabilities in an image</td>
-</tr>
-<tr>
-<td><strong>Authorization token</strong></td>
-<td>A short-lived login used by Docker to push and pull</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Repositories are <strong>private</strong> by default, and access is controlled with IAM and repository policies.</li>
-<li>A tag can be moved to a new image, while a <strong>digest</strong> never changes, so use digests or unique tags for repeatable deployments.</li>
-<li><strong>Tag immutability</strong> stops anyone from overwriting a tag that already exists.</li>
-<li>Lifecycle policies keep storage tidy, for example by keeping only the last ten images.</li>
-<li>Images are stored in one Region, and you can set up replication if you need copies elsewhere.</li>
-<li>Pushing needs a login with a short-lived token from the AWS CLI.</li>
-<li>Check the current features, limits and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>Amazon ECR &gt; Repositories &gt; Create repository</strong>, name it <code>practice-app</code>, keep it <strong>Private</strong>.</li>
-<li>Turn on <strong>Tag immutability</strong> and <strong>Scan on push</strong>, then create it.</li>
-<li>Open the repository and choose <strong>View push commands</strong>.</li>
-<li>On your computer, log in with the AWS CLI command it shows, then build, tag and push a small image.</li>
-<li>Refresh the repository and check the tag, the digest and the scan result.</li>
-<li>Open <strong>Lifecycle policies</strong>, add a rule that expires untagged images after a few days.</li>
-<li>Try pushing the same tag again and see that immutability blocks it.</li>
-<li>Clean up: delete the images and then the repository.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Using the latest tag in production, so you cannot tell which version runs.</li>
-<li>Leaving old images forever and paying for the storage.</li>
-<li>Giving broad push permissions to too many users.</li>
-<li>Forgetting that the login token expires.</li>
-<li>Pushing to the wrong Region.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>ECR is the private home for your container images.</li>
-<li>Use unique tags or digests, and turn on tag immutability.</li>
-<li>Add a lifecycle policy to clean up old images.</li>
-<li>Delete practice repositories when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Trigger Order: Control Which Record-Triggered Flow Runs First, with Admin II Interview Q&A]]></title><description><![CDATA[When one object has several record-triggered flows, the order they run in matters. If one flow sets a field and another reads it, the wrong order gives…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-trigger-order-control-which-record-triggered-flow-runs-first-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:17:05 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/179b38dd-0aa1-4503-b8ba-bbd79ede27c1.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>When one object has several record-triggered flows, the order they run in matters. If one flow sets a field and another reads it, the wrong order gives wrong results. Flow Trigger Order lets you decide which flow runs first instead of leaving it to chance.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it means</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Trigger order value</strong></td>
-<td>A number on a record-triggered flow that sets when it runs</td>
-</tr>
-<tr>
-<td><strong>Before-save flow</strong></td>
-<td>Runs before the record is saved and can update its own fields</td>
-</tr>
-<tr>
-<td><strong>After-save flow</strong></td>
-<td>Runs after the record is saved and can touch related records</td>
-</tr>
-<tr>
-<td><strong>Flow Trigger Explorer</strong></td>
-<td>A Setup page that lists the flows for an object and lets you set the order</td>
-</tr>
-<tr>
-<td><strong>Lower number</strong></td>
-<td>Runs earlier</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. Why does flow order matter?</strong>
-Several flows can fire on the same save. If they depend on each other, such as one flow setting a status that another reads, the order decides the result.</p>
-<p><strong>2. What is Flow Trigger Order?</strong>
-It is a setting on a record-triggered flow that tells Salesforce when to run it compared with the other flows on the same object and trigger. Flows with a lower number run first.</p>
-<p><strong>3. Where do I set it?</strong>
-Use <strong>Flow Trigger Explorer</strong> in Setup, or the flow's properties. The explorer shows the flows for an object in the order they will run. Check the current documentation for the exact range of values and the steps.</p>
-<p><strong>4. Do before-save and after-save flows share one order?</strong>
-No. Before-save flows run before after-save flows, so the order number only sorts flows of the same type against each other.</p>
-<p><strong>5. What happens to flows with no value?</strong>
-They run after the flows that have a value in the early range, and there is no guaranteed order among them. If order matters, give each flow a number.</p>
-<p><strong>6. Is there a better fix than ordering?</strong>
-Often yes. Fewer flows per object are easier to reason about. Combine related logic into one flow when you can, and use trigger order for the cases that stay separate.</p>
-<p><strong>Tips</strong></p>
-<ul>
-<li>Leave gaps in your numbers, such as 10, 20, 30, so you can insert a flow later.</li>
-<li>Write the intended order in the flow description.</li>
-<li>Re-check the order after you add or deactivate a flow.</li>
-</ul>
-<h2>Scenario</h2>
-<p>On Opportunity, one flow sets a <strong>Priority</strong> field when the amount is large, and another flow creates a task that depends on that priority. Sometimes the task is created with the wrong priority. The fix: make the priority flow a before-save flow, give the task flow a higher number, and confirm the order in Flow Trigger Explorer.</p>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Create a sandbox or Developer Edition org and open <strong>Setup &gt; Flows</strong>.</li>
-<li>Build a before-save record-triggered flow on <strong>Opportunity</strong> that sets a custom text field to <code>First</code>.</li>
-<li>Build a second before-save flow on the same object that sets the same field to <code>Second</code>.</li>
-<li>Save a test Opportunity and note which value ends up on the field.</li>
-<li>Open <strong>Flow Trigger Explorer</strong>, choose Opportunity and the before-save trigger.</li>
-<li>Set the order so the flow you want runs last, then save.</li>
-<li>Save a test Opportunity again and confirm the field now shows the value from the last flow.</li>
-<li>Clean up: deactivate or delete the practice flows and the test record.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Assuming flows run in the order they were created.</li>
-<li>Setting a number but forgetting that before-save and after-save are sorted separately.</li>
-<li>Leaving two flows with no value and depending on a fixed order.</li>
-<li>Using order to hide a design that should be one flow.</li>
-<li>Not testing after a new flow is activated.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li><strong>Lower number</strong> runs earlier.</li>
-<li><strong>Before-save</strong> runs before <strong>after-save</strong>.</li>
-<li><strong>No value</strong> means no guaranteed order.</li>
-<li><strong>Flow Trigger Explorer</strong> shows the real order.</li>
-<li><strong>Test</strong> by saving a record twice.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Set the order when one flow depends on another.</li>
-<li>Use gaps in the numbers and describe the plan.</li>
-<li>Prefer fewer flows per object.</li>
-<li>Always confirm the order in Flow Trigger Explorer.</li>
 </ul>
 <p><em>Part of #120DaysOfSalesforce.</em></p>
 ]]></content:encoded></item></channel></rss>
