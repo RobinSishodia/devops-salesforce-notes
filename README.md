@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 139
+Total posts in this repo: 141
 
-## 📚 Salesforce (69 in this repo)
+## 📚 Salesforce (70 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 70 | 2026-12-23 | [Salesforce Flow Display Text: Show Clear Messages on a Screen, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-display-text-show-clear-messages-on-a-screen-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/70-2026-12-23-salesforce-flow-display-text-show-clear-messages-on-a-screen-with-admin-ii-interview-q-a.md) |
 | 69 | 2026-12-22 | [Salesforce Flow File Upload: Let Users Attach Files Inside a Screen, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-file-upload-let-users-attach-files-inside-a-screen-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/69-2026-12-22-salesforce-flow-file-upload-let-users-attach-files-inside-a-screen-with-admin-ii-interview-q-a.md) |
 | 68 | 2026-12-21 | [Salesforce Flow Record Picker: Let Users Search and Pick One Record, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-record-picker-let-users-search-and-pick-one-record-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/68-2026-12-21-salesforce-flow-record-picker-let-users-search-and-pick-one-record-with-admin-ii-interview-q-a.md) |
 | 67 | 2026-12-20 | [Salesforce Flow Data Table: Show Records and Let Users Pick Rows, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/67-2026-12-20-salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a.md) |
@@ -89,10 +90,11 @@ Total posts in this repo: 139
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (69 in this repo)
+## 📚 DevOps & AWS (70 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 84 | 2026-12-23 | [Amazon ElastiCache Basics: Cache Hot Data, Engines and TTLs](https://sishodiarobin.hashnode.dev/amazon-elasticache-basics-cache-hot-data-engines-and-ttls) | `AWS` `elasticache` `caching` `Devops` | [Markdown](posts/devops/84-2026-12-23-amazon-elasticache-basics-cache-hot-data-engines-and-ttls.md) |
 | 83 | 2026-12-22 | [AWS X-Ray Basics: Traces, Segments and the Service Map](https://sishodiarobin.hashnode.dev/aws-x-ray-basics-traces-segments-and-the-service-map) | `AWS` `xray` `observability` `Devops` | [Markdown](posts/devops/83-2026-12-22-aws-x-ray-basics-traces-segments-and-the-service-map.md) |
 | 82 | 2026-12-21 | [Amazon Athena Basics: Query Data in S3 with SQL, Tables and Partitions](https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions) | `AWS` `athena` `analytics` `Devops` | [Markdown](posts/devops/82-2026-12-21-amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions.md) |
 | 81 | 2026-12-20 | [AWS Certificate Manager Basics: Public Certificates, DNS Validation and Auto-Renewal](https://sishodiarobin.hashnode.dev/aws-certificate-manager-basics-public-certificates-dns-validation-and-auto-renewal) | `AWS` `ACM` `Security` `Devops` | [Markdown](posts/devops/81-2026-12-20-aws-certificate-manager-basics-public-certificates-dns-validation-and-auto-renewal.md) |
