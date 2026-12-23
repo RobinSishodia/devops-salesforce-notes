@@ -1,4 +1,164 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 22 Dec 2026 14:16:27 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS X-Ray Basics: Traces, Segments and the Service Map]]></title><description><![CDATA[When an API call is slow, which service is to blame? In a system made of several services, logs from each one rarely tell the whole story. AWS X-Ray traces…]]></description><link>https://sishodiarobin.hashnode.dev/aws-x-ray-basics-traces-segments-and-the-service-map</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-x-ray-basics-traces-segments-and-the-service-map</guid><category><![CDATA[AWS]]></category><category><![CDATA[xray]]></category><category><![CDATA[observability]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 22 Dec 2026 14:16:16 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/83a8a580-ecbf-402a-b14f-0da9253d060f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>When an API call is slow, which service is to blame? In a system made of several services, logs from each one rarely tell the whole story. AWS X-Ray traces a request as it moves through your application and shows you where the time goes and where errors happen.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Wed, 23 Dec 2026 17:23:06 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon ElastiCache Basics: Cache Hot Data, Engines and TTLs]]></title><description><![CDATA[Hitting the database for the same data again and again is slow and expensive. A cache keeps frequently used data in memory so reads come back fast and the…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-elasticache-basics-cache-hot-data-engines-and-ttls</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-elasticache-basics-cache-hot-data-engines-and-ttls</guid><category><![CDATA[AWS]]></category><category><![CDATA[elasticache]]></category><category><![CDATA[caching]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 23 Dec 2026 17:22:51 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/5df87175-b319-47a4-bd6c-4870ea86ac19.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Hitting the database for the same data again and again is slow and expensive. A cache keeps frequently used data in memory so reads come back fast and the database gets a break. Amazon ElastiCache is the managed way to run an in-memory cache on AWS.</p>
+<h2>What it does</h2>
+<p>ElastiCache runs in-memory caching engines for you. AWS handles setup, patching and monitoring, and you can add features such as replicas and failover. Your application checks the cache first, and only goes to the database when the data is not there. Check the current documentation for the engines and deployment options available today.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cache</td>
+<td>A fast, in-memory store for data you read often</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>The caching software. ElastiCache offers engines such as Valkey, Redis OSS and Memcached. Check the current documentation for what is offered</td>
+</tr>
+<tr>
+<td>Cluster</td>
+<td>The nodes that make up your cache</td>
+</tr>
+<tr>
+<td>Cache hit</td>
+<td>The data was found in the cache</td>
+</tr>
+<tr>
+<td>Cache miss</td>
+<td>The data was not in the cache, so the app reads from the database</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Time to live. How long an item stays in the cache before it expires</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>A cache is temporary. Keep the real data in a database or other durable store.</li>
+<li>Setting a TTL helps stop stale data from living in the cache forever.</li>
+<li>ElastiCache lives inside your VPC, so your application connects from inside the network and you open the cache port in a security group.</li>
+<li>Caching works best for data that is read often and changes rarely.</li>
+<li>Pricing, features and engine versions change over time. Check the current documentation.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<p>Caches can cost money while they run, so keep this short and clean up at the end.</p>
+<ol>
+<li>Open the ElastiCache console and choose to create a cache. Pick a small, low-cost option and an engine you know.</li>
+<li>Put it in a VPC and subnets you control, and create a security group for it.</li>
+<li>In the security group, allow the cache port only from your test instance or app.</li>
+<li>Wait until the cache shows as available and note its endpoint.</li>
+<li>From a test EC2 instance in the same VPC, connect to the endpoint with a client tool for your engine.</li>
+<li>Store a key with a short TTL, read it back, and then wait for it to expire and read it again.</li>
+<li>Think about how your app would check the cache first and fall back to the database on a miss.</li>
+<li>Clean up: delete the cache, the test instance and the security group so you stop paying for them.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Treating the cache as the database and storing the only copy of data in it.</li>
+<li>Forgetting to set a TTL, so stale data stays around.</li>
+<li>Opening the cache port to the whole internet instead of only to your app.</li>
+<li>Caching data that changes constantly, so you rarely get a hit.</li>
+<li>Leaving a test cache running and paying for it.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>ElastiCache is a managed in-memory cache that speeds up reads and reduces database load.</li>
+<li>Cache hot data, set a TTL, and keep the source of truth elsewhere.</li>
+<li>Connect from inside your VPC and open the port only to your app.</li>
+<li>Check the documentation for current engines and options.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Display Text: Show Clear Messages on a Screen, with Admin II Interview Q&A]]></title><description><![CDATA[Not every screen element collects input. Sometimes you just need to tell the user something: a short instruction, a warning before a risky step, or a…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-display-text-show-clear-messages-on-a-screen-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-display-text-show-clear-messages-on-a-screen-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 23 Dec 2026 17:20:21 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/1d9fc328-a65f-4717-9d48-f4f82fcb5b71.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Not every screen element collects input. Sometimes you just need to tell the user something: a short instruction, a warning before a risky step, or a confirmation at the end. The Display Text screen component does exactly that, and it can show live data from your flow.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Quick answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What it is</td>
+<td>A screen component that shows text and collects no input</td>
+</tr>
+<tr>
+<td>Formatting</td>
+<td>Supports rich text, such as bold text and lists. Check the current documentation for what is supported</td>
+</tr>
+<tr>
+<td>Dynamic content</td>
+<td>You can insert variables and fields using merge syntax</td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>You can show or hide it with component visibility conditions</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Instructions, warnings and confirmation messages</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is the Display Text component?</strong>
+It is a screen component that shows read-only text to the user. It does not collect any input.
+<em>Tip: say "read-only text".</em></p>
+<p><strong>2. Can you format the text?</strong>
+Yes. It supports rich text, so you can use things like bold text and lists. Check the current documentation for the exact formatting options.
+<em>Tip: keep it simple and readable.</em></p>
+<p><strong>3. Can it show data from the flow?</strong>
+Yes. You can insert variables and record fields into the text using merge syntax, so the message can include things like a case number or an account name.
+<em>Tip: use resources to make the text dynamic.</em></p>
+<p><strong>4. Can you show it only sometimes?</strong>
+Yes. You can set component visibility conditions so the text appears only when a condition is true. Check the current documentation for details.
+<em>Tip: show the message on a condition.</em></p>
+<p><strong>5. When would you use it?</strong>
+For instructions at the top of a screen, warnings before a risky action, and confirmation messages at the end of a flow.
+<em>Tip: guide the user, do not overwhelm them.</em></p>
+<p><strong>6. Anything to double-check?</strong>
+Supported formatting and options change between releases, so verify against the current documentation before you build.
+<em>Tip: verify first.</em></p>
+<h2>Scenario</h2>
+<p>A rep is about to close a case. Before the final step, the flow shows a warning that includes the case number and tells the rep that closing the case will notify the customer. The warning appears only when the case is marked high priority.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Setup, Flows, <strong>New Flow</strong>, then <strong>Screen Flow</strong>.</li>
+<li>Add a <strong>Get Records</strong> element to find a Case, and store it in a record variable.</li>
+<li>Add a <strong>Screen</strong> element.</li>
+<li>Drag the <strong>Display Text</strong> component onto the screen.</li>
+<li>Write a short message, and insert the case number from your record variable using the merge field picker.</li>
+<li>Add some simple formatting, such as bold text on the key sentence.</li>
+<li>Optionally set a visibility condition so the text shows only for a certain priority.</li>
+<li>Save, activate and run the flow. Then clean up: deactivate or delete the flow if you no longer need it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Writing long paragraphs that users will not read.</li>
+<li>Using Display Text when you need to collect a value, which needs an input component.</li>
+<li>Hard-typing values that should be merge fields.</li>
+<li>Forgetting visibility conditions, so a warning shows to everyone.</li>
+<li>Assuming formatting options never change. Check the current documentation.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Display Text = read-only message</li>
+<li>Rich text = formatting</li>
+<li>Merge field = insert flow data</li>
+<li>Visibility = show on a condition</li>
+<li>Use for = guidance and warnings</li>
+<li>Docs = check current options</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Guide users with short, clear text.</li>
+<li>Insert live data with merge fields.</li>
+<li>Show messages only when they are needed.</li>
+<li>Check the documentation for current options.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS X-Ray Basics: Traces, Segments and the Service Map]]></title><description><![CDATA[When an API call is slow, which service is to blame? In a system made of several services, logs from each one rarely tell the whole story. AWS X-Ray traces…]]></description><link>https://sishodiarobin.hashnode.dev/aws-x-ray-basics-traces-segments-and-the-service-map</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-x-ray-basics-traces-segments-and-the-service-map</guid><category><![CDATA[AWS]]></category><category><![CDATA[xray]]></category><category><![CDATA[observability]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 22 Dec 2026 14:16:16 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/83a8a580-ecbf-402a-b14f-0da9253d060f.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>When an API call is slow, which service is to blame? In a system made of several services, logs from each one rarely tell the whole story. AWS X-Ray traces a request as it moves through your application and shows you where the time goes and where errors happen.</p>
 <h2>What it does</h2>
 <p>X-Ray collects data about the requests your application serves. It stitches the pieces together into a trace, shows the work done by each service, and draws a service map of how your services connect, with latency and error information. You instrument your application, or enable tracing on supported AWS services, and X-Ray does the rest.</p>
 <h2>Key concepts</h2>
@@ -1483,175 +1643,6 @@ You can follow a chain of relationships up to a limit. Keep paths short so the f
 <li>Always plan for a blank parent.</li>
 <li>Use Update Records when you need to change the parent.</li>
 <li>Fewer elements means an easier flow to maintain.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS CodePipeline Basics: Stages, Actions and Artifacts]]></title><description><![CDATA[AWS CodePipeline is a continuous delivery service. It connects the steps of getting code to production, such as pulling the source, building it, testing it…]]></description><link>https://sishodiarobin.hashnode.dev/aws-codepipeline-basics-stages-actions-and-artifacts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-codepipeline-basics-stages-actions-and-artifacts</guid><category><![CDATA[AWS]]></category><category><![CDATA[CodePipeline]]></category><category><![CDATA[CI/CD]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:29:28 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/a9cdd523-a2dd-45a3-8290-fb0ff1e14a58.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS CodePipeline is a continuous delivery service. It connects the steps of getting code to production, such as pulling the source, building it, testing it and deploying it, and runs them in order every time something changes.</p>
-<h2>What it does</h2>
-<ul>
-<li>Models your release process as a <strong>pipeline</strong> of stages.</li>
-<li>Starts automatically when the source changes.</li>
-<li>Passes the output of one step to the next as an <strong>artifact</strong>.</li>
-<li>Works with CodeBuild, CodeDeploy, CloudFormation, ECS, S3 and more.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Pipeline</strong></td>
-<td>The whole release workflow</td>
-</tr>
-<tr>
-<td><strong>Stage</strong></td>
-<td>A group of actions, such as Source, Build or Deploy</td>
-</tr>
-<tr>
-<td><strong>Action</strong></td>
-<td>One task inside a stage, such as running a build</td>
-</tr>
-<tr>
-<td><strong>Artifact</strong></td>
-<td>The files passed from one action to the next, stored in S3</td>
-</tr>
-<tr>
-<td><strong>Transition</strong></td>
-<td>The link between stages that can be enabled or disabled</td>
-</tr>
-<tr>
-<td><strong>Approval action</strong></td>
-<td>A pause until a person approves the release</td>
-</tr>
-<tr>
-<td><strong>Service role</strong></td>
-<td>The IAM role CodePipeline uses to do its work</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>A typical pipeline has <strong>Source, Build and Deploy</strong> stages.</li>
-<li>The source can be a repository such as GitHub, CodeCommit or an S3 bucket.</li>
-<li>Artifacts are kept in an <strong>S3 bucket</strong> that the pipeline uses.</li>
-<li>Add a <strong>manual approval</strong> before production when a person should check first.</li>
-<li>CodePipeline orchestrates the steps, while services such as <strong>CodeBuild</strong> do the actual work.</li>
-<li>Give the service role only the permissions it needs.</li>
-<li>Check the current pipeline types, limits and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>CodePipeline &gt; Create pipeline</strong> and name it <code>practice-pipeline</code>.</li>
-<li>Choose a simple source, such as an S3 bucket or a repository you own.</li>
-<li>Add a <strong>Build</strong> stage with CodeBuild, or skip it for a first try.</li>
-<li>Add a <strong>Deploy</strong> stage that copies files to an S3 bucket.</li>
-<li>Create the pipeline and watch the first run go through each stage.</li>
-<li>Change a file in the source and watch the pipeline start again.</li>
-<li>Optional: add a <strong>manual approval</strong> action before the Deploy stage.</li>
-<li>Clean up: delete the pipeline, the artifact bucket contents and the practice resources.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Giving the service role broad permissions.</li>
-<li>Leaving old artifacts in S3 forever.</li>
-<li>Skipping an approval step before production.</li>
-<li>Forgetting that a failed action stops the stages after it.</li>
-<li>Not deleting the practice pipeline.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>A pipeline is stages, and stages are actions.</li>
-<li>Artifacts carry files from one step to the next.</li>
-<li>Add an approval before production if people need to check.</li>
-<li>Delete practice pipelines and artifacts when you are done.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Custom Errors: Stop a Save with a Clear Message, with Admin II Interview Q&A]]></title><description><![CDATA[A validation rule is not the only way to stop a bad save. In a record-triggered flow you can use the Custom Error element to block the save and show the…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-custom-errors-stop-a-save-with-a-clear-message-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:28:00 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/7ef74f39-b321-4047-b387-9902d08ee48e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A validation rule is not the only way to stop a bad save. In a record-triggered flow you can use the <strong>Custom Error</strong> element to block the save and show the user a clear message. It is useful when the check needs logic that a validation rule cannot express.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it means</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Custom Error element</strong></td>
-<td>A flow element that stops the save and shows a message</td>
-</tr>
-<tr>
-<td><strong>Error message</strong></td>
-<td>The text the user sees, which you write yourself</td>
-</tr>
-<tr>
-<td><strong>Where it shows</strong></td>
-<td>At the top of the page or next to a specific field</td>
-</tr>
-<tr>
-<td><strong>Where it runs</strong></td>
-<td>In record-triggered flows, so check the current documentation for the exact types</td>
-</tr>
-<tr>
-<td><strong>Rollback</strong></td>
-<td>The record is not saved when the error is shown</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. What does the Custom Error element do?</strong>
-It stops the save and shows a message to the user. The record is not saved until the problem is fixed.</p>
-<p><strong>2. How is it different from a validation rule?</strong>
-A validation rule is a single formula on one object. A flow can look up other records, use decisions and loops, and then raise an error only when the whole check fails.</p>
-<p><strong>3. Can I show the message on a field?</strong>
-Yes. You can choose to show the message at the top of the page or against a field you pick. Field-level messages are easier for the user to act on.</p>
-<p><strong>4. Which flow should I use it in?</strong>
-Use it in a record-triggered flow on the object where the save should be blocked. Before-save flows are quick for simple checks, and after-save flows can check related records. Confirm the supported cases in the current documentation.</p>
-<p><strong>5. How do I keep the message useful?</strong>
-Say what is wrong and how to fix it, for example "Close all open tasks before closing this case."</p>
-<p><strong>6. Should I still use validation rules?</strong>
-Yes, when a simple formula is enough. They are easier to read and maintain. Use the Custom Error element when you need lookups or several conditions.</p>
-<p><strong>Tips</strong></p>
-<ul>
-<li>Put the Custom Error after a Decision so it only fires when needed.</li>
-<li>Give each error a unique, readable message.</li>
-<li>Test with a record that should pass and one that should fail.</li>
-</ul>
-<h2>Scenario</h2>
-<p>A case should not be closed while it still has open tasks. A validation rule cannot count related tasks. A record-triggered flow looks up the open tasks, and a Decision checks whether any exist. If they do, the Custom Error element shows "Close all open tasks before closing this case" and stops the save.</p>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open a sandbox or Developer Edition org and go to <strong>Setup &gt; Flows &gt; New Flow</strong>.</li>
-<li>Choose <strong>Record-Triggered Flow</strong> on <strong>Case</strong>, run when a record is updated, with the condition Status equals Closed.</li>
-<li>Add <strong>Get Records</strong> to find open <strong>Tasks</strong> related to the case.</li>
-<li>Add a <strong>Decision</strong> that checks whether the Get Records result is empty.</li>
-<li>On the not-empty path, add a <strong>Custom Error</strong> element with a clear message.</li>
-<li>Save, activate, and close a case that has an open task, then confirm the message appears and the save is blocked.</li>
-<li>Complete the task and close the case again to confirm it now saves.</li>
-<li>Clean up: deactivate the flow and delete the test records.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Putting the Custom Error where it fires on every save.</li>
-<li>Writing a vague message such as "Error".</li>
-<li>Forgetting that users who bulk load data will see the error too.</li>
-<li>Using a flow when a simple validation rule would do.</li>
-<li>Not testing the passing case as well as the failing case.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li><strong>Custom Error</strong> stops the save and shows a message.</li>
-<li><strong>Decision first</strong>, error second.</li>
-<li><strong>Field or top</strong> of the page for the message.</li>
-<li><strong>Clear text</strong> says what to fix.</li>
-<li><strong>Test</strong> both outcomes.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Use Custom Error when a validation rule is not enough.</li>
-<li>Always guard it with a Decision.</li>
-<li>Write messages that tell the user how to fix the problem.</li>
-<li>Test both paths before activating.</li>
 </ul>
 <p><em>Part of #120DaysOfSalesforce.</em></p>
 ]]></content:encoded></item></channel></rss>
