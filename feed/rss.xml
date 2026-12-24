@@ -1,4 +1,241 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Wed, 23 Dec 2026 17:23:06 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon ElastiCache Basics: Cache Hot Data, Engines and TTLs]]></title><description><![CDATA[Hitting the database for the same data again and again is slow and expensive. A cache keeps frequently used data in memory so reads come back fast and the…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-elasticache-basics-cache-hot-data-engines-and-ttls</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-elasticache-basics-cache-hot-data-engines-and-ttls</guid><category><![CDATA[AWS]]></category><category><![CDATA[elasticache]]></category><category><![CDATA[caching]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 23 Dec 2026 17:22:51 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/5df87175-b319-47a4-bd6c-4870ea86ac19.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Hitting the database for the same data again and again is slow and expensive. A cache keeps frequently used data in memory so reads come back fast and the database gets a break. Amazon ElastiCache is the managed way to run an in-memory cache on AWS.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Thu, 24 Dec 2026 15:42:18 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Elastic Beanstalk Basics: Applications, Environments and Deploying Versions]]></title><description><![CDATA[AWS Elastic Beanstalk lets you deploy and run a web application without setting up the servers yourself. You provide the application code and a few…]]></description><link>https://sishodiarobin.hashnode.dev/aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions</guid><category><![CDATA[AWS]]></category><category><![CDATA[elasticbeanstalk]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 24 Dec 2026 15:42:05 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/532b761e-37d9-460c-9270-2a342e69ab88.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Elastic Beanstalk lets you deploy and run a web application without setting up the servers yourself. You provide the application code and a few settings. Beanstalk creates the resources the app needs and keeps them running. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<h2>What it does</h2>
+<p>Beanstalk deploys and runs your app for you. When you create an environment, it creates the resources the app needs, such as compute and, depending on the setup, a load balancer. You still own those resources. They run in your account, so you pay for them.</p>
+<p>You focus on the code. Beanstalk handles the setup around it.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Application</td>
+<td>A logical container for your app. It holds versions and environments.</td>
+</tr>
+<tr>
+<td>Application version</td>
+<td>A specific, labeled upload of your code (for example a zip file).</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>A running copy of the app with its own resources and URL.</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>The runtime your app uses, such as Node.js, Python or Java.</td>
+</tr>
+<tr>
+<td>Environment configuration</td>
+<td>The settings for the environment, such as instance type and scaling.</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Resources created by Beanstalk run in your account, so you pay for them. Beanstalk itself adds no separate charge, but check the pricing page for the current details.</li>
+<li>To update the app, upload a new application version and deploy it to an environment.</li>
+<li>Use one environment per stage, for example one for testing and one for production.</li>
+<li>Supported platforms and options change over time, so check the current documentation before you start.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<p>Scenario: deploy a small web app with no server setup.</p>
+<ol>
+<li>Sign in to the AWS console and open the Elastic Beanstalk service.</li>
+<li>Choose Create application and give it a name.</li>
+<li>Pick a supported platform, for example Node.js or Python.</li>
+<li>Choose the sample application at first, or upload your own zip file with a small web app.</li>
+<li>Review the configuration presets and choose a small, low-cost option.</li>
+<li>Create the environment and wait until its health shows OK.</li>
+<li>Open the environment URL and confirm the app responds.</li>
+<li>Clean up: terminate the environment, then delete the application if you no longer need it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting to terminate a test environment, which keeps the resources running and costing money.</li>
+<li>Using one environment for both testing and production.</li>
+<li>Choosing larger resources than a small test needs.</li>
+<li>Assuming a platform version or option stays the same forever instead of checking the docs.</li>
+<li>Editing resources by hand outside Beanstalk, which can make the environment drift from its configuration.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Beanstalk deploys and runs your app and creates the resources it needs.</li>
+<li>An application holds versions, and an environment is a running copy of the app.</li>
+<li>The resources run in your account, so you pay for them.</li>
+<li>Update by uploading a new application version and deploying it.</li>
+<li>Use one environment per stage and clean up test environments.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Global Variables: Read User, Org and Record Context, with Admin II Interview Q&A]]></title><description><![CDATA[Flows come with built-in values that you do not have to create. These are global variables. They give you the record that triggered the flow, the user who…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-global-variables-read-user-org-and-record-context-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-global-variables-read-user-org-and-record-context-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 24 Dec 2026 15:39:51 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/cd553d37-d743-4c0d-a327-58ec29b62b2a.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Flows come with built-in values that you do not have to create. These are global variables. They give you the record that triggered the flow, the user who is running it, and details about the flow itself. Knowing them saves you from extra queries and makes flows easier to read.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Quick answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What they are</td>
+<td>Built-in values you can use in a flow without creating them</td>
+</tr>
+<tr>
+<td><code>$Record</code></td>
+<td>In a record-triggered flow, the record that started the flow</td>
+</tr>
+<tr>
+<td><code>$User</code></td>
+<td>Details about the user running the flow</td>
+</tr>
+<tr>
+<td><code>$Flow</code></td>
+<td>Information about the flow, such as the fault message in a fault path</td>
+</tr>
+<tr>
+<td>Changeable</td>
+<td>No. Global variables are read-only</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What are global variables in Flow?</strong>
+They are built-in values that you can pick from the resource picker without creating anything. Examples include <code>$Record</code>, <code>$User</code> and <code>$Flow</code>.
+<em>Tip: say "no setup needed".</em></p>
+<p><strong>2. What is <code>$Record</code>?</strong>
+In a record-triggered flow, <code>$Record</code> is the record that started the flow, so you can read its fields directly. Check the current documentation for how it behaves in different flow types.
+<em>Tip: it is the trigger record.</em></p>
+<p><strong>3. What is <code>$User</code>?</strong>
+It holds information about the user who is running the flow, such as their ID. You can use it to assign work to that user or to decide what to show.
+<em>Tip: it tells you who is running the flow.</em></p>
+<p><strong>4. What is <code>$Flow</code>?</strong>
+It holds information about the flow itself. A common use is reading the fault message in a fault path so you can log or show it.
+<em>Tip: use it in fault paths.</em></p>
+<p><strong>5. Can you change a global variable?</strong>
+No. Global variables are read-only. If you need a value you can change, create your own variable.
+<em>Tip: read only.</em></p>
+<p><strong>6. Anything to double-check?</strong>
+The available global variables and their fields change between releases, so verify against the current documentation before you build.
+<em>Tip: verify first.</em></p>
+<h2>Scenario</h2>
+<p>A rep runs a screen flow to log a follow-up. The flow creates a task and should assign it to the person who ran the flow. Instead of querying for the user, the flow uses the user ID from <code>$User</code> as the task owner.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Setup, Flows, <strong>New Flow</strong>, then <strong>Screen Flow</strong>.</li>
+<li>Add a <strong>Create Records</strong> element and choose to create a Task.</li>
+<li>Set the <strong>Subject</strong> to a short text value, such as "Follow up".</li>
+<li>For the <strong>Owner ID</strong> field, open the resource picker and look under the global variables for <strong>$User</strong>, then choose the user ID.</li>
+<li>Save and activate the flow.</li>
+<li>Run the flow, then open your Tasks and check that the new task is owned by you.</li>
+<li>Optional: add a fault path and look for <code>$Flow</code> in the resource picker to read the fault message.</li>
+<li>Clean up: delete the test task, and deactivate or delete the flow if you no longer need it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Trying to assign a value to a global variable, which is read-only.</li>
+<li>Querying the running user when <code>$User</code> already has what you need.</li>
+<li>Assuming <code>$Record</code> exists in every flow type. Check the current documentation.</li>
+<li>Hard-coding an ID instead of using the running user.</li>
+<li>Assuming the list of available values never changes.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Global = built in</li>
+<li><code>$Record</code> = trigger record</li>
+<li><code>$User</code> = current user</li>
+<li><code>$Flow</code> = flow information</li>
+<li>Read-only = no edits</li>
+<li>Docs = check current fields</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Use built-in values instead of creating or querying them.</li>
+<li>Read the running user with <code>$User</code>.</li>
+<li>Use <code>$Flow</code> in fault paths.</li>
+<li>Check the documentation for current fields.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Building a Three-Tier Highly Available Web App on AWS with Terraform]]></title><description><![CDATA[I built a three-tier web application on AWS, from an empty account to a running stack, entirely with Terraform, because it covers what cloud and DevOps…]]></description><link>https://sishodiarobin.hashnode.dev/building-a-three-tier-highly-available-web-app-on-aws-with-terraform</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/building-a-three-tier-highly-available-web-app-on-aws-with-terraform</guid><category><![CDATA[AWS]]></category><category><![CDATA[Terraform]]></category><category><![CDATA[Devops]]></category><category><![CDATA[Beginner Developers]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 24 Dec 2026 13:25:06 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/05f37db9-a9f5-4be4-89cc-a3836786e987.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<h2>Why I built it</h2>
+<p>I built a three-tier web application on AWS, from an empty account to a running stack, entirely with Terraform, because it covers what cloud and DevOps interviews keep asking about: networking, load balancing, auto scaling, a managed database and least-privilege access. The code is public: <a href="https://github.com/RobinSishodia/three-tier-aws-terraform">three-tier-aws-terraform on GitHub</a>.</p>
+<p>The stack is a VPC with six subnets across two Availability Zones, an Application Load Balancer, an Auto Scaling group of private EC2 web servers and a private RDS MySQL database. I built it in six phases and committed to Git after each one.</p>
+<h2>The architecture</h2>
+<img src="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/eae46ef7-d9fc-443b-97cf-8616a0cfef4d.png" alt="" style="display:block;margin:0 auto" />
+
+<p>Each tier lives in its own pair of subnets, and each security group accepts traffic only from the tier above it: the internet reaches the load balancer on port 80, the load balancer reaches the web servers, and only the web servers reach the database on port 3306. The web servers have no public IP address and get outbound access through the NAT Gateway. The database subnets have no route to the internet at all.</p>
+<h2>How I built it, phase by phase</h2>
+<p>Each phase added one layer, and I ran <code>terraform plan</code> before every <code>apply</code> to read what would change.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What I built</th>
+<th>Terraform files</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>VPC with 2 public, 2 app and 2 data subnets across two AZs</td>
+<td><code>vpc.tf</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Internet Gateway, one NAT Gateway, three route tables, three chained security groups</td>
+<td><code>network.tf</code>, <code>security_groups.tf</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Launch template, Auto Scaling group (2 to 4 t3.micro servers on Amazon Linux 2023), Application Load Balancer with health checks</td>
+<td><code>compute.tf</code>, <code>alb.tf</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>RDS MySQL 8.0 in the data subnets, password generated and stored by AWS Secrets Manager</td>
+<td><code>database.tf</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>IAM role for Session Manager, CPU target-tracking scaling policy, CloudWatch alarms with SNS email alerts, CloudTrail logging to S3</td>
+<td><code>iam.tf</code>, <code>monitoring.tf</code>, <code>audit.tf</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>README with an architecture diagram, pushed to GitHub</td>
+<td><code>README.md</code></td>
+</tr>
+</tbody></table>
+<p>After phase 3, the load balancer address served a page that showed a different instance ID and Availability Zone on each refresh, with both targets healthy in the target group. That was my proof that traffic really spreads across two AZs.</p>
+<img src="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/a5084e47-f338-4e23-8171-627871caac97.png" alt="" style="display:block;margin:0 auto" />
+
+<img src="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/45a69871-9c1e-4a9b-b854-1e776837905b.png" alt="" style="display:block;margin:0 auto" />
+
+<img src="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/dc2aafe1-d845-4269-adbc-274581111688.png" alt="" style="display:block;margin:0 auto" />
+
+<img src="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/fb293dd0-e425-488d-b061-341f940df026.png" alt="" style="display:block;margin:0 auto" />
+
+<h2>What went wrong, and what I learned</h2>
+<ul>
+<li><strong>Files in the wrong folder.</strong> I skipped creating the project directory, so my first Terraform files landed in my home folder. <code>terraform plan</code> still worked, which is why it was easy to miss. I moved everything into the project folder before the first <code>apply</code>, so the state file would not end up in the wrong place.</li>
+<li><strong>The plan is the check.</strong> Before the final rebuild I ran <code>plan</code> expecting my new IAM, alarm and CloudTrail resources. It showed 29 resources and none of them, because I had not created those files yet. After I added them, it showed 41, one more than I had counted by hand. I stopped trusting my own arithmetic and started reading the plan.</li>
+<li><strong>A stale console is not proof.</strong> After <code>terraform destroy</code>, the EC2 page still showed two running servers. It was an old page. A refresh showed nothing running, and a CLI query is a more reliable check than any open browser tab.</li>
+<li><strong>Secrets stay out of code.</strong> I let RDS generate the master password and store it in Secrets Manager (<code>manage_master_user_password = true</code>), so no password exists in my Terraform files or Git history.</li>
+</ul>
+<h2>Trade-offs, cost control and what comes next</h2>
+<p>The NAT Gateway, load balancer, EC2 servers and RDS all bill by the hour, so I ran <code>terraform destroy</code> at the end of every session and rebuilt with <code>terraform apply</code> the next time. That is the practical payoff of infrastructure as code: the whole 41-resource stack came back from the same files, and the database was the slowest part to create.</p>
+<p>I also made deliberate shortcuts, and I documented them in the README:</p>
+<ul>
+<li><strong>One NAT Gateway</strong> instead of one per AZ, to save cost. Production would use two so that one AZ failing does not cut off the other's outbound traffic.</li>
+<li><strong>HTTP only.</strong> A production version needs an ACM certificate and an HTTPS listener that redirects port 80.</li>
+<li><strong>Learning settings on RDS</strong> (no final snapshot, no deletion protection) so that destroy runs cleanly, and Multi-AZ switched off while testing through a variable.</li>
+<li><strong>Local Terraform state.</strong> The next step is remote state in S3 with locking.</li>
+</ul>
+<p>Next I plan to add remote state, HTTPS, and a GitHub Actions workflow that runs <code>terraform plan</code> on every pull request.</p>
+<h2>Links</h2>
+<ul>
+<li>Code and README: <a href="https://github.com/RobinSishodia/three-tier-aws-terraform">github.com/RobinSishodia/three-tier-aws-terraform</a></li>
+<li>LinkedIn: <a href="https://www.linkedin.com/in/robinsishodia">linkedin.com/in/robinsishodia</a></li>
+</ul>
+<p>If you are learning Terraform or AWS networking, I would be glad to hear which part you would build differently.</p>
+]]></content:encoded></item><item><title><![CDATA[Amazon ElastiCache Basics: Cache Hot Data, Engines and TTLs]]></title><description><![CDATA[Hitting the database for the same data again and again is slow and expensive. A cache keeps frequently used data in memory so reads come back fast and the…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-elasticache-basics-cache-hot-data-engines-and-ttls</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-elasticache-basics-cache-hot-data-engines-and-ttls</guid><category><![CDATA[AWS]]></category><category><![CDATA[elasticache]]></category><category><![CDATA[caching]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 23 Dec 2026 17:22:51 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/5df87175-b319-47a4-bd6c-4870ea86ac19.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Hitting the database for the same data again and again is slow and expensive. A cache keeps frequently used data in memory so reads come back fast and the database gets a break. Amazon ElastiCache is the managed way to run an in-memory cache on AWS.</p>
 <h2>What it does</h2>
 <p>ElastiCache runs in-memory caching engines for you. AWS handles setup, patching and monitoring, and you can add features such as replicas and failover. Your application checks the cache first, and only goes to the database when the data is not there. Check the current documentation for the engines and deployment options available today.</p>
 <h2>Key concepts</h2>
@@ -1385,264 +1622,4 @@ Where Transform works depends on the flow type and release, so check the current
 </ul>
 <p>Tomorrow I'll start a new AWS topic.</p>
 <p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Wait and Pause: Pause a Flow Until a Time or Event, with Admin II Interview Q&A]]></title><description><![CDATA[Not every flow should do everything at once. Sometimes you need to wait three days before a reminder, or hold until a record reaches a certain state. Flow…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-wait-and-pause-pause-a-flow-until-a-time-or-event-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 08:11:57 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/48157e47-f3d3-4983-974f-b230ee6058fa.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Not every flow should do everything at once. Sometimes you need to wait three days before a reminder, or hold until a record reaches a certain state. Flow has elements that pause an interrupted or running flow until a time or an event, and knowing which one to choose is a common interview topic.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it means</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Wait element</strong></td>
-<td>Pauses the flow until a condition, a date or an amount of time is met</td>
-</tr>
-<tr>
-<td><strong>Wait for amount of time</strong></td>
-<td>Resumes after a set period, such as three days</td>
-</tr>
-<tr>
-<td><strong>Wait until date</strong></td>
-<td>Resumes at a specific date or time</td>
-</tr>
-<tr>
-<td><strong>Wait for conditions</strong></td>
-<td>Resumes when an event happens, such as a platform event arriving</td>
-</tr>
-<tr>
-<td><strong>Pause element</strong></td>
-<td>Pauses a flow until a resume event or condition so it can continue later</td>
-</tr>
-<tr>
-<td><strong>Scheduled path</strong></td>
-<td>A record-triggered flow option that runs a path at a set time after the trigger</td>
-</tr>
-</tbody></table>
-<p>Which of these are available depends on the flow type, so check the current documentation.</p>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. Why would a flow need to wait?</strong>
-Because some actions should happen later, such as sending a follow-up after three days or checking a status after a delay.</p>
-<p><strong>2. What is the difference between waiting for a time and waiting for conditions?</strong>
-Waiting for time resumes on a clock, either after an amount of time or at a date. Waiting for conditions resumes when an event happens.</p>
-<p><strong>3. How is a Wait different from a scheduled path?</strong>
-A scheduled path belongs to a record-triggered flow and runs a branch at a set time after the trigger. A Wait element pauses inside a flow that is already running. For simple delayed actions on a record, a scheduled path is often the simpler choice.</p>
-<p><strong>4. What happens to a paused flow?</strong>
-Salesforce stores the paused interview and resumes it when the event or time arrives. You can see paused interviews in Setup and manage them there.</p>
-<p><strong>5. Does the record change while the flow is waiting?</strong>
-It can. The record may be edited or even deleted during the wait, so look up the record again after resuming and check that it still matches.</p>
-<p><strong>6. What should I watch for with limits?</strong>
-Paused interviews count against limits and need monitoring, so check the current limits in the documentation and avoid creating many long waits you do not need.</p>
-<p><strong>Tips</strong></p>
-<ul>
-<li>Re-check the record after the wait ends.</li>
-<li>Use a scheduled path first for simple "do this later" cases.</li>
-<li>Name your wait outcomes so the flow is easy to read.</li>
-</ul>
-<h2>Scenario</h2>
-<p>When a case is escalated, the owner should get a reminder if nothing has happened in two days. A record-triggered flow starts on escalation, waits two days, looks the case up again, and sends the reminder only if the case is still open and unchanged.</p>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open a sandbox or Developer Edition org and go to <strong>Setup &gt; Flows &gt; New Flow</strong>.</li>
-<li>Choose a flow type that supports the Wait or scheduled path option, and check the documentation for the one you pick.</li>
-<li>Add an element that fits your test, such as a <strong>Wait for Amount of Time</strong> set to a short period, or a scheduled path with a short delay.</li>
-<li>After the wait, add <strong>Get Records</strong> to find the record again.</li>
-<li>Add a <strong>Decision</strong> that checks the record is still in the state you expect.</li>
-<li>Add a simple action, such as creating a task, on the path where it is.</li>
-<li>Activate, trigger the flow with a test record, and watch the paused interview in Setup, then confirm the task is created after the wait.</li>
-<li>Clean up: deactivate the flow, delete any paused interviews and the test records.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Using a Wait when a scheduled path would be simpler.</li>
-<li>Assuming the record is unchanged after the wait.</li>
-<li>Creating very long waits without monitoring them.</li>
-<li>Forgetting that deactivating a flow does not clear paused interviews on its own.</li>
-<li>Not testing with a short wait first.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li><strong>Time wait</strong> resumes on a clock.</li>
-<li><strong>Condition wait</strong> resumes on an event.</li>
-<li><strong>Scheduled path</strong> is the simple option for record-triggered flows.</li>
-<li><strong>Re-check</strong> the record after resuming.</li>
-<li><strong>Test short</strong> first.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Choose the simplest delay that does the job.</li>
-<li>Always re-check data after a wait.</li>
-<li>Monitor paused interviews.</li>
-<li>Confirm availability for your flow type in the documentation.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon EBS Basics: Volumes, Snapshots and Encryption]]></title><description><![CDATA[Amazon EBS, the Elastic Block Store, gives your EC2 instances persistent disks. The data on an EBS volume stays when the instance stops, and you can back…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ebs-basics-volumes-snapshots-and-encryption</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ebs-basics-volumes-snapshots-and-encryption</guid><category><![CDATA[AWS]]></category><category><![CDATA[ebs]]></category><category><![CDATA[ec2]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:58:59 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/c6ec7049-bacc-4778-a2ba-850b1849c1c0.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon EBS, the Elastic Block Store, gives your EC2 instances persistent disks. The data on an EBS volume stays when the instance stops, and you can back it up with snapshots. If an EC2 instance is the computer, EBS is its hard drive.</p>
-<h2>What it does</h2>
-<ul>
-<li>Provides <strong>block storage</strong> that attaches to an EC2 instance.</li>
-<li>Keeps data when the instance is stopped.</li>
-<li>Lets you take <strong>snapshots</strong> as backups.</li>
-<li>Can encrypt data at rest with AWS KMS.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Volume</strong></td>
-<td>A virtual disk you attach to an instance</td>
-</tr>
-<tr>
-<td><strong>Volume type</strong></td>
-<td>The performance option, such as general purpose SSD or throughput optimized HDD</td>
-</tr>
-<tr>
-<td><strong>Snapshot</strong></td>
-<td>A point-in-time backup of a volume, stored in S3 by AWS</td>
-</tr>
-<tr>
-<td><strong>Availability Zone</strong></td>
-<td>A volume lives in one AZ and attaches to instances in the same AZ</td>
-</tr>
-<tr>
-<td><strong>Encryption</strong></td>
-<td>Protects the data on the volume and its snapshots using KMS</td>
-</tr>
-<tr>
-<td><strong>Root volume</strong></td>
-<td>The disk that holds the operating system</td>
-</tr>
-<tr>
-<td><strong>Delete on termination</strong></td>
-<td>A setting that decides whether the volume is removed with the instance</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>A volume is tied to one <strong>Availability Zone</strong>, so to move it you take a snapshot and create a new volume.</li>
-<li><strong>Snapshots are incremental</strong>, so after the first one only changed data is stored.</li>
-<li>You can <strong>encrypt</strong> new volumes by default for the account in a Region.</li>
-<li>Check <strong>Delete on termination</strong>, because it decides whether the disk survives the instance.</li>
-<li>Unattached volumes still cost money, so delete the ones you no longer use.</li>
-<li>Pick the volume type that matches the workload, and check the current types and pricing in the documentation.</li>
-<li>Most volumes attach to one instance at a time, and some types support special multi-attach options, so check the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>EC2 &gt; Elastic Block Store &gt; Volumes &gt; Create volume</strong>.</li>
-<li>Pick a small general purpose SSD volume in the same AZ as a practice instance, and turn on <strong>Encryption</strong>.</li>
-<li>Attach the volume to the instance and note the device name.</li>
-<li>Connect to the instance, then format and mount the new disk and write a test file.</li>
-<li>Back in the console, choose <strong>Create snapshot</strong> from the volume.</li>
-<li>Create a new volume from the snapshot and check that it is a separate disk.</li>
-<li>Detach the volumes and confirm that the data is still on them.</li>
-<li>Clean up: delete the volumes, the snapshots and the practice instance.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Leaving unattached volumes running and paying for them.</li>
-<li>Forgetting to take a snapshot before a risky change.</li>
-<li>Choosing the wrong Availability Zone for the volume.</li>
-<li>Not turning on encryption for sensitive data.</li>
-<li>Assuming a snapshot of an unencrypted volume is encrypted.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>EBS is the persistent disk for EC2.</li>
-<li>Snapshots are your backups and are incremental.</li>
-<li>A volume lives in one Availability Zone.</li>
-<li>Turn on encryption and delete volumes you no longer need.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Related Fields: Read Parent Fields Without Another Query, with Admin II Interview Q&A]]></title><description><![CDATA[Many flows start by looking up a parent record just to read one field from it, such as the Account name on a Contact. In a record-triggered flow you can…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-related-fields-read-parent-fields-without-another-query-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-related-fields-read-parent-fields-without-another-query-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 07:56:25 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/958723e4-7ebc-4f0e-a6aa-4c8becc412e9.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Many flows start by looking up a parent record just to read one field from it, such as the Account name on a Contact. In a record-triggered flow you can often skip that step. Related fields let you reach through a lookup or master-detail field and read the parent's values directly from the record.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it means</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Related field</strong></td>
-<td>A field reached through a relationship, such as the Account name on a Contact</td>
-</tr>
-<tr>
-<td><strong>Dot notation</strong></td>
-<td>The way you reach it, for example <code>{!$Record.Account.Name}</code></td>
-</tr>
-<tr>
-<td><strong>Relationship</strong></td>
-<td>A lookup or master-detail field that links two objects</td>
-</tr>
-<tr>
-<td><strong>Depth</strong></td>
-<td>How many relationships you can follow in one path, which is limited, so check the current documentation</td>
-</tr>
-<tr>
-<td><strong>Read only</strong></td>
-<td>You read the related value, and you do not change the parent through it</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. What is a related field in a flow?</strong>
-It is a field on a parent record that you reach through a relationship field. For a Contact, the Account name is reached as <code>$Record.Account.Name</code>.</p>
-<p><strong>2. Why use it instead of Get Records?</strong>
-It saves an element and a query. The flow is shorter and easier to read, and it does not add a lookup for a value you can already reach.</p>
-<p><strong>3. Can I use it in a formula or a Decision?</strong>
-Yes. You can use related fields in conditions, assignments and formulas. Confirm where it is supported in the current documentation.</p>
-<p><strong>4. Can I update the parent through it?</strong>
-No. Related fields are for reading. To change the parent, use an Update Records element on the parent record.</p>
-<p><strong>5. What if the relationship field is empty?</strong>
-The related value is blank. Add a Decision to handle a missing parent so the flow does not fail or give a wrong answer.</p>
-<p><strong>6. How deep can it go?</strong>
-You can follow a chain of relationships up to a limit. Keep paths short so the flow stays readable, and check the current limit in the documentation.</p>
-<p><strong>Tips</strong></p>
-<ul>
-<li>Use the resource picker to browse to the related field instead of typing it.</li>
-<li>Check for a blank parent before you use the value.</li>
-<li>Use Get Records when you need many fields or a list of records.</li>
-</ul>
-<h2>Scenario</h2>
-<p>When a Case is created, the flow should copy the Account's region onto the case. Before, the flow used Get Records to find the Account. Now it assigns <code>{!$Record.Account.Region__c}</code> directly, with a Decision first to skip cases that have no Account.</p>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open a sandbox or Developer Edition org and create a text field on <strong>Case</strong> called <code>Account Region</code>.</li>
-<li>Go to <strong>Setup &gt; Flows &gt; New Flow</strong> and choose a <strong>Record-Triggered Flow</strong> on Case, run when a record is created.</li>
-<li>Add a <strong>Decision</strong> that checks that the case has an Account.</li>
-<li>On the has-Account path, add an <strong>Assignment</strong> or a before-save field update that sets Account Region to a field on the related Account.</li>
-<li>Pick the related field from the resource picker instead of adding Get Records.</li>
-<li>Save and activate, then create a case with an Account and check the field.</li>
-<li>Create a case with no Account and confirm the flow skips it without errors.</li>
-<li>Clean up: deactivate the flow and delete the test cases and the practice field.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Adding Get Records for a single parent field you can already reach.</li>
-<li>Not handling a blank relationship.</li>
-<li>Expecting to update the parent through the related field.</li>
-<li>Building very long relationship paths.</li>
-<li>Forgetting that the user running the flow needs access to the data it reads.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li><strong>Dot notation</strong> reaches the parent value.</li>
-<li><strong>Read only</strong>, so use Update Records for changes.</li>
-<li><strong>Decision first</strong> when the parent can be empty.</li>
-<li><strong>Get Records</strong> for many fields or lists.</li>
-<li><strong>Keep paths short.</strong></li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Reach parent fields directly instead of querying again.</li>
-<li>Always plan for a blank parent.</li>
-<li>Use Update Records when you need to change the parent.</li>
-<li>Fewer elements means an easier flow to maintain.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
 ]]></content:encoded></item></channel></rss>
