@@ -1,4 +1,171 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Thu, 24 Dec 2026 15:42:18 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Elastic Beanstalk Basics: Applications, Environments and Deploying Versions]]></title><description><![CDATA[AWS Elastic Beanstalk lets you deploy and run a web application without setting up the servers yourself. You provide the application code and a few…]]></description><link>https://sishodiarobin.hashnode.dev/aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions</guid><category><![CDATA[AWS]]></category><category><![CDATA[elasticbeanstalk]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 24 Dec 2026 15:42:05 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/532b761e-37d9-460c-9270-2a342e69ab88.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Elastic Beanstalk lets you deploy and run a web application without setting up the servers yourself. You provide the application code and a few settings. Beanstalk creates the resources the app needs and keeps them running. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Fri, 25 Dec 2026 16:12:15 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Kinesis Data Streams Basics: Streams, Shards and Partition Keys]]></title><description><![CDATA[Amazon Kinesis Data Streams collects data as it arrives, so your apps can read and process it right away instead of waiting for a batch. This post covers…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys</guid><category><![CDATA[AWS]]></category><category><![CDATA[Kinesis]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 25 Dec 2026 16:12:03 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/30e53076-e878-480d-a3fc-eba73f4e4c7e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Kinesis Data Streams collects data as it arrives, so your apps can read and process it right away instead of waiting for a batch. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<h2>What it does</h2>
+<p>Data Streams gives you a stream that holds records. Producers send records into the stream, and consumers read them out. A record can be a click on a website, a log line or a sensor reading. The stream keeps the records for a set time, so more than one consumer can read them.</p>
+<p>You use it when data arrives all the time and you want to react to it quickly.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stream</td>
+<td>A channel that holds records of streaming data.</td>
+</tr>
+<tr>
+<td>Shard</td>
+<td>A unit of capacity in a stream. More shards give more throughput.</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>One piece of data sent to the stream, with a partition key.</td>
+</tr>
+<tr>
+<td>Partition key</td>
+<td>A value that decides which shard gets a record.</td>
+</tr>
+<tr>
+<td>Producer</td>
+<td>An app or agent that sends records to the stream.</td>
+</tr>
+<tr>
+<td>Consumer</td>
+<td>An app or service that reads records, such as Lambda.</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>How long records stay in the stream.</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Records with the same partition key go to the same shard, and order is kept within a shard.</li>
+<li>A poor partition key can overload one shard, so spread keys evenly.</li>
+<li>Streams have capacity modes and limits, and pricing applies while a stream exists. Check the current documentation and pricing page.</li>
+<li>You can read a stream with Lambda or with your own application.</li>
+<li>Features, limits and options change over time, so verify them in the docs before you build.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<p>Scenario: collect click events from a website.</p>
+<ol>
+<li>Sign in to the AWS console and open Kinesis.</li>
+<li>Choose Create data stream and give it a name.</li>
+<li>Pick a capacity mode. A small, low-cost option is enough for a test.</li>
+<li>Create the stream and wait until its status is Active.</li>
+<li>Send a few test records, using the console or the AWS CLI, with a partition key such as a user ID.</li>
+<li>Read the records back to confirm they arrived.</li>
+<li>Optionally connect a Lambda function as a consumer.</li>
+<li>Clean up: delete the test stream so it stops costing money.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting to delete a test stream, which keeps costing money.</li>
+<li>Using a partition key that sends most records to one shard.</li>
+<li>Choosing more capacity than a small test needs.</li>
+<li>Assuming records stay forever, instead of checking the retention setting.</li>
+<li>Not checking current limits and pricing in the docs.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Kinesis Data Streams collects and holds streaming data so apps can process it as it arrives.</li>
+<li>Producers send records, consumers read them, and shards provide the capacity.</li>
+<li>The partition key decides which shard gets a record, so choose it well.</li>
+<li>Retention controls how long records stay in the stream.</li>
+<li>Delete test streams and check the docs for current limits and pricing.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Screen Navigation: Control Back, Next, Finish and Pause, with Admin II Interview Q&A]]></title><description><![CDATA[Screen flows have navigation buttons, and you control which ones users see. Next, Previous, Finish and Pause decide how people move through your screens…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-screen-navigation-control-back-next-finish-and-pause-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-screen-navigation-control-back-next-finish-and-pause-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 25 Dec 2026 16:10:40 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/6ad05303-1c60-4caa-9c86-5ca66bf3ac89.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Screen flows have navigation buttons, and you control which ones users see. Next, Previous, Finish and Pause decide how people move through your screens. Getting them right makes a flow feel clear and forgiving, and it is a common topic in Admin II interviews.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+<th>Good to know</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Next</td>
+<td>Moves the user to the next screen</td>
+<td>Runs the screen's validation first</td>
+</tr>
+<tr>
+<td>Previous</td>
+<td>Takes the user back to the last screen</td>
+<td>Can be hidden on a screen</td>
+</tr>
+<tr>
+<td>Finish</td>
+<td>Ends the flow</td>
+<td>Shown on the last screen</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>Saves progress so the user can resume later</td>
+<td>Needs setup, check the docs</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What are navigation buttons in a screen flow?</strong>
+They are the buttons at the bottom of a screen that move users through the flow. You set them on each screen.
+<em>Tip: say that navigation is configured per screen.</em></p>
+<p><strong>2. What does the Previous button do?</strong>
+It takes the user back to the screen they just left. You can hide it when going back should not be allowed.
+<em>Tip: hide it if going back could cause duplicate or inconsistent data.</em></p>
+<p><strong>3. What does the Finish button do?</strong>
+It ends the flow. It appears on the last screen, where there is no next screen to go to.
+<em>Tip: Finish ends the flow, so make sure everything is saved before it.</em></p>
+<p><strong>4. What does the Pause button do?</strong>
+It saves the user's progress so they can come back and resume the flow later. It needs setup in your org, so check the current documentation for the steps.
+<em>Tip: mention that Pause is useful for long flows.</em></p>
+<p><strong>5. Can I change the button labels?</strong>
+Yes, the navigation labels can be customized on a screen. The exact options can change, so check the current documentation.
+<em>Tip: clear labels help users, for example Save and Continue.</em></p>
+<p><strong>6. Is there anything I should verify before using these options?</strong>
+Yes. Navigation options and settings can change between releases, so check the documentation for your org.
+<em>Tip: verify first, then build.</em></p>
+<h2>Scenario</h2>
+<p>A flow collects a few answers across three screens. Users sometimes make a typo and want to fix it. You keep the Previous button on the later screens so they can go back, change the answer and continue, instead of starting over.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Go to Setup and open Flows.</li>
+<li>Create a new Screen Flow, or open a test flow you already have.</li>
+<li>Add two Screen elements, each with one text input.</li>
+<li>Open the second screen and find its navigation settings.</li>
+<li>Keep the Previous button, or hide it, and compare the result.</li>
+<li>Customize one button label if the option is available in your org.</li>
+<li>Save the flow, activate it and run it. Click Next, then Previous, then Finish.</li>
+<li>Clean up: deactivate and delete the test flow when you are done.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Hiding Previous when users really need to fix answers.</li>
+<li>Leaving Previous on when going back would repeat a data change.</li>
+<li>Using unclear button labels.</li>
+<li>Assuming Pause works without any setup.</li>
+<li>Not testing the flow from the first screen to Finish.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Next = go forward</li>
+<li>Previous = go back</li>
+<li>Finish = end the flow</li>
+<li>Pause = resume later</li>
+<li>Labels = can be changed</li>
+<li>Docs = check the current options</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Navigation buttons guide users through a screen flow.</li>
+<li>Keep Previous when users may need to fix an answer.</li>
+<li>Pause helps with long flows, but it needs setup.</li>
+<li>Check the current documentation for the available options.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS Elastic Beanstalk Basics: Applications, Environments and Deploying Versions]]></title><description><![CDATA[AWS Elastic Beanstalk lets you deploy and run a web application without setting up the servers yourself. You provide the application code and a few…]]></description><link>https://sishodiarobin.hashnode.dev/aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions</guid><category><![CDATA[AWS]]></category><category><![CDATA[elasticbeanstalk]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 24 Dec 2026 15:42:05 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/532b761e-37d9-460c-9270-2a342e69ab88.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Elastic Beanstalk lets you deploy and run a web application without setting up the servers yourself. You provide the application code and a few settings. Beanstalk creates the resources the app needs and keeps them running. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
 <h2>What it does</h2>
 <p>Beanstalk deploys and runs your app for you. When you create an environment, it creates the resources the app needs, such as compute and, depending on the setup, a load balancer. You still own those resources. They run in your account, so you pay for them.</p>
 <p>You focus on the code. Beanstalk handles the setup around it.</p>
@@ -1444,181 +1611,6 @@ How they behave on screens depends on the setup, so check the current documentat
 <li>The buildspec is your build as code.</li>
 <li>Keep the service role least-privilege.</li>
 <li>Check both the logs and the artifacts.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Transform Element: Reshape a Collection Without a Loop, with Admin II Interview Q&A]]></title><description><![CDATA[A common flow job is to take a list of records and turn it into a list of a different kind. The usual answer is a Loop, an Assignment and a new collection…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-transform-element-reshape-a-collection-without-a-loop-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-transform-element-reshape-a-collection-without-a-loop-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 17:48:15 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/a907aeb4-182e-4208-b636-a094c567b228.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A common flow job is to take a list of records and turn it into a list of a different kind. The usual answer is a Loop, an Assignment and a new collection variable. The Transform element does the same job in one element, by mapping fields from a source collection to a target collection.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Element</td>
-<td>Transform</td>
-</tr>
-<tr>
-<td>Input</td>
-<td>A source collection</td>
-</tr>
-<tr>
-<td>Output</td>
-<td>A new collection of the target shape</td>
-</tr>
-<tr>
-<td>Replaces</td>
-<td>Loop + Assignment + collection variable</td>
-</tr>
-<tr>
-<td>Best for</td>
-<td>Reshaping data in bulk</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. What is the Transform element?</strong>
-An element that maps one collection into a new shape. You pick a source, pick a target and match the fields.
-<em>Tip: map, do not loop.</em></p>
-<p><strong>2. When would you use it?</strong>
-When you need records of another type built from a list, for example tasks built from cases.
-<em>Tip: reshape in bulk.</em></p>
-<p><strong>3. Why not a Loop?</strong>
-A Loop with an Assignment needs several elements to do the same job. Transform needs one, so the flow is shorter and easier to read.
-<em>Tip: fewer elements.</em></p>
-<p><strong>4. What is mapping?</strong>
-You match each source field to a target field on the element, or set a fixed value.
-<em>Tip: match each field.</em></p>
-<p><strong>5. What is the output?</strong>
-A new collection. You can create, update or pass it on to another element.
-<em>Tip: use it next.</em></p>
-<p><strong>6. Is there anything to check?</strong>
-Where Transform works depends on the flow type and release, so check the current documentation before you rely on it.
-<em>Tip: verify first.</em></p>
-<h2>Scenario</h2>
-<p>Support wants a follow-up task for every closed case. </p>
-<ol>
-<li>Get the closed cases.</li>
-<li>Add a Transform element with the cases as the source.</li>
-<li>Map the case fields to the task fields.</li>
-<li>Create the tasks from the output collection.</li>
-</ol>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open Setup and go to Flows, then create a new Record-Triggered or Autolaunched Flow.</li>
-<li>Add a Get Records element for Cases with Status equal to Closed.</li>
-<li>Add a Transform element.</li>
-<li>Choose the case collection as the source.</li>
-<li>Choose Task as the target object.</li>
-<li>Map Subject, WhatId and the due date to the matching case values.</li>
-<li>Add a Create Records element that uses the Transform output, then save and debug with a test case.</li>
-<li>Clean up: delete the test tasks and the test flow when you are done.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Using a Loop when one Transform would do.</li>
-<li>Leaving a required target field unmapped.</li>
-<li>Forgetting that a Get Records may return nothing, so skip the rest if the collection is empty.</li>
-<li>Assuming it works in every flow type. Check the current documentation.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li>Source = input list</li>
-<li>Target = new shape</li>
-<li>Map = field to field</li>
-<li>Output = new list</li>
-<li>Loop = the old way</li>
-<li>Docs = check support</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Map instead of loop.</li>
-<li>The output is a collection.</li>
-<li>Fewer elements win.</li>
-<li>Check availability.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon Cognito Basics: User Pools, Identity Pools and Tokens]]></title><description><![CDATA[Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-cognito-basics-user-pools-identity-pools-and-tokens</guid><category><![CDATA[AWS]]></category><category><![CDATA[Cognito]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 15 Dec 2026 08:14:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/ff6582d3-34eb-4b2b-888f-7122f9b1f668.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Almost every app needs sign-up and sign-in. Amazon Cognito handles that for you, so you do not have to build and secure your own user database. It can also give signed-in users temporary access to AWS resources.</p>
-<h2>What it does</h2>
-<ul>
-<li>Stores users and handles <strong>sign-up, sign-in and password reset</strong>.</li>
-<li>Supports <strong>multi-factor authentication</strong> and sign-in through social or enterprise providers.</li>
-<li>Issues <strong>tokens</strong> that your app and APIs can trust.</li>
-<li>Can exchange a sign-in for <strong>temporary AWS credentials</strong>.</li>
-</ul>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Piece</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>User pool</strong></td>
-<td>A user directory that handles sign-up and sign-in and issues tokens</td>
-</tr>
-<tr>
-<td><strong>Identity pool</strong></td>
-<td>Gives users temporary AWS credentials through IAM roles</td>
-</tr>
-<tr>
-<td><strong>App client</strong></td>
-<td>The app's registration with a user pool</td>
-</tr>
-<tr>
-<td><strong>ID token</strong></td>
-<td>Carries information about who the user is</td>
-</tr>
-<tr>
-<td><strong>Access token</strong></td>
-<td>Used to call APIs on behalf of the user</td>
-</tr>
-<tr>
-<td><strong>Refresh token</strong></td>
-<td>Used to get new tokens without signing in again</td>
-</tr>
-<tr>
-<td><strong>Hosted UI</strong></td>
-<td>A ready-made sign-in page provided by Cognito</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Use a <strong>user pool</strong> to answer "who is this user?" and an <strong>identity pool</strong> to answer "what AWS resources can they use?"</li>
-<li>Tokens are <strong>JWTs</strong>, and your API checks their signature and expiry before it trusts them.</li>
-<li>API Gateway can use a user pool as an <strong>authorizer</strong>, so only signed-in users reach your API.</li>
-<li>Turn on <strong>MFA</strong> for sensitive apps.</li>
-<li>Keep token lifetimes short and use refresh tokens to stay signed in.</li>
-<li>Identity pool roles should be least privilege, because every signed-in user can assume them.</li>
-<li>Check the current features, limits and pricing in the documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open <strong>Amazon Cognito &gt; User pools &gt; Create user pool</strong>.</li>
-<li>Choose email as the sign-in option and keep the default password rules.</li>
-<li>Create an <strong>app client</strong> for a web app without a client secret.</li>
-<li>Set up the <strong>Hosted UI</strong> with a domain and a callback URL you control.</li>
-<li>Open the hosted sign-in page, sign up with a test email and confirm the code.</li>
-<li>Sign in and look at the tokens that come back, then decode the ID token to see its claims.</li>
-<li>Optional: create an <strong>identity pool</strong> that trusts the user pool and note the role it uses.</li>
-<li>Clean up: delete the identity pool, the user pool and the test user.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Mixing up user pools and identity pools.</li>
-<li>Trusting a token without checking its signature and expiry.</li>
-<li>Giving the identity pool role broad permissions.</li>
-<li>Creating an app client with a secret for a browser app.</li>
-<li>Leaving test pools running.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>A user pool signs people in, and an identity pool gives them AWS access.</li>
-<li>Tokens prove who the user is, and your API must verify them.</li>
-<li>Use MFA and least-privilege roles.</li>
-<li>Delete practice pools when you are done.</li>
 </ul>
 <p>Tomorrow I'll start a new AWS topic.</p>
 <p><em>Part of #120DaysOfAWS.</em></p>
