@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 146
+Total posts in this repo: 148
 
-## 📚 Salesforce (72 in this repo)
+## 📚 Salesforce (73 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 73 | 2026-12-26 | [Salesforce Flow Post to Chatter: Share Updates from a Flow, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-post-to-chatter-share-updates-from-a-flow-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/73-2026-12-26-salesforce-flow-post-to-chatter-share-updates-from-a-flow-with-admin-ii-interview-q-a.md) |
 | 72 | 2026-12-25 | [Salesforce Flow Screen Navigation: Control Back, Next, Finish and Pause, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-screen-navigation-control-back-next-finish-and-pause-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/72-2026-12-25-salesforce-flow-screen-navigation-control-back-next-finish-and-pause-with-admin-ii-interview-q-a.md) |
 | 71 | 2026-12-24 | [Salesforce Flow Global Variables: Read User, Org and Record Context, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-global-variables-read-user-org-and-record-context-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/71-2026-12-24-salesforce-flow-global-variables-read-user-org-and-record-context-with-admin-ii-interview-q-a.md) |
 | 70 | 2026-12-23 | [Salesforce Flow Display Text: Show Clear Messages on a Screen, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-display-text-show-clear-messages-on-a-screen-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/70-2026-12-23-salesforce-flow-display-text-show-clear-messages-on-a-screen-with-admin-ii-interview-q-a.md) |
@@ -92,10 +93,11 @@ Total posts in this repo: 146
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (73 in this repo)
+## 📚 DevOps & AWS (74 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 88 | 2026-12-26 | [Amazon SES Basics: Verified Identities, the Sandbox and Sending Email](https://sishodiarobin.hashnode.dev/amazon-ses-basics-verified-identities-the-sandbox-and-sending-email) | `AWS` `amazon SES` `Cloud` `Devops` | [Markdown](posts/devops/88-2026-12-26-amazon-ses-basics-verified-identities-the-sandbox-and-sending-email.md) |
 | 87 | 2026-12-25 | [Amazon Kinesis Data Streams Basics: Streams, Shards and Partition Keys](https://sishodiarobin.hashnode.dev/amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys) | `AWS` `Kinesis` `Cloud` `Devops` | [Markdown](posts/devops/87-2026-12-25-amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys.md) |
 | 86 | 2026-12-24 | [AWS Elastic Beanstalk Basics: Applications, Environments and Deploying Versions](https://sishodiarobin.hashnode.dev/aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions) | `AWS` `elasticbeanstalk` `Cloud` `Devops` | [Markdown](posts/devops/86-2026-12-24-aws-elastic-beanstalk-basics-applications-environments-and-deploying-versions.md) |
 | 85 | 2026-12-24 | [Building a Three-Tier Highly Available Web App on AWS with Terraform](https://sishodiarobin.hashnode.dev/building-a-three-tier-highly-available-web-app-on-aws-with-terraform) | `AWS` `Terraform` `Devops` `Beginner Developers` | [Markdown](posts/devops/85-2026-12-24-building-a-three-tier-highly-available-web-app-on-aws-with-terraform.md) |
