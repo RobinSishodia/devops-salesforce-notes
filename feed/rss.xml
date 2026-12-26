@@ -1,4 +1,169 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Fri, 25 Dec 2026 16:12:15 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Kinesis Data Streams Basics: Streams, Shards and Partition Keys]]></title><description><![CDATA[Amazon Kinesis Data Streams collects data as it arrives, so your apps can read and process it right away instead of waiting for a batch. This post covers…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys</guid><category><![CDATA[AWS]]></category><category><![CDATA[Kinesis]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 25 Dec 2026 16:12:03 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/30e53076-e878-480d-a3fc-eba73f4e4c7e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Kinesis Data Streams collects data as it arrives, so your apps can read and process it right away instead of waiting for a batch. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 26 Dec 2026 19:37:04 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon SES Basics: Verified Identities, the Sandbox and Sending Email]]></title><description><![CDATA[Amazon Simple Email Service, or SES, lets your applications send email without you running a mail server. You verify who you send from, then send through…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ses-basics-verified-identities-the-sandbox-and-sending-email</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ses-basics-verified-identities-the-sandbox-and-sending-email</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon SES]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 26 Dec 2026 19:36:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d27ec979-626d-4136-831f-eed7b1fdaaae.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Simple Email Service, or SES, lets your applications send email without you running a mail server. You verify who you send from, then send through SMTP or the API. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<h2>What it does</h2>
+<p>SES is a service for sending email from your applications. Typical uses are sign-up confirmations, password resets, receipts and notifications. You do not manage mail servers. SES handles sending, and gives you signals about what happened to your messages.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Verified identity</td>
+<td>An email address or domain that you prove you own, and then send from.</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>A limited starting mode for new accounts, with restrictions such as sending only to verified addresses.</td>
+</tr>
+<tr>
+<td>DKIM</td>
+<td>A signature added to your email that helps receivers trust it and helps delivery.</td>
+</tr>
+<tr>
+<td>SMTP interface</td>
+<td>A standard way for apps to send email through SES.</td>
+</tr>
+<tr>
+<td>SES API</td>
+<td>A way to send email with the AWS SDK or CLI.</td>
+</tr>
+<tr>
+<td>Bounce</td>
+<td>An email that could not be delivered.</td>
+</tr>
+<tr>
+<td>Complaint</td>
+<td>A recipient marked your email as spam.</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Verify an identity before you send from it.</li>
+<li>New accounts start in the sandbox, so you must request production access to send to anyone. Check the current documentation for the steps.</li>
+<li>Watch your bounces and complaints. Too many can hurt your sending reputation.</li>
+<li>Sending limits, supported regions and pricing change over time, so check the current documentation and pricing page.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<p>Scenario: send a test email from your own address.</p>
+<ol>
+<li>Sign in to the AWS console and open Amazon SES.</li>
+<li>Choose a region that supports SES for you.</li>
+<li>Create an identity and choose Email address.</li>
+<li>Enter an address you own and create the identity.</li>
+<li>Open the verification email in your inbox and click the link.</li>
+<li>In the console, send a test email from the verified address to a verified address.</li>
+<li>Check your inbox to confirm the message arrived.</li>
+<li>Clean up: delete the test identity if you no longer need it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Trying to send from an address or domain that is not verified.</li>
+<li>Forgetting that a new account starts in the sandbox.</li>
+<li>Ignoring bounces and complaints.</li>
+<li>Not setting up DKIM for a domain.</li>
+<li>Not checking current limits, regions and pricing in the docs.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>SES sends email from your applications without a mail server.</li>
+<li>Verify your sender identity first.</li>
+<li>New accounts start in the sandbox with limits.</li>
+<li>DKIM helps delivery, and bounces and complaints need watching.</li>
+<li>Remove test identities and check the docs for current limits and pricing.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Post to Chatter: Share Updates from a Flow, with Admin II Interview Q&A]]></title><description><![CDATA[A flow can post to Chatter for you. That means people hear about important changes without anyone writing the message by hand. The Post to Chatter action…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-post-to-chatter-share-updates-from-a-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-post-to-chatter-share-updates-from-a-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 26 Dec 2026 19:35:21 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/18af2aad-8466-4929-90c4-1b9699d261f6.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A flow can post to Chatter for you. That means people hear about important changes without anyone writing the message by hand. The Post to Chatter action is a core flow action, so you do not need code. It is a handy admin skill and a fair interview topic.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Good to know</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Action</td>
+<td>Post to Chatter</td>
+<td>A core action, no code needed</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>The text to post</td>
+<td>Can include values from the flow</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Where the post goes</td>
+<td>A user, a group or a record feed</td>
+</tr>
+<tr>
+<td>Chatter</td>
+<td>The feature behind it</td>
+<td>Must be enabled in your org</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What does the Post to Chatter action do?</strong>
+It posts a message to Chatter from inside a flow, so you can notify people automatically.
+<em>Tip: say that it needs no code.</em></p>
+<p><strong>2. Where can the post go?</strong>
+To a user, to a group or to a record feed. You choose the target when you set up the action.
+<em>Tip: pick the target that reaches the right people.</em></p>
+<p><strong>3. What do I need to provide?</strong>
+The message and the target to post it to. Check the current documentation for any other inputs.
+<em>Tip: message plus target is the core of it.</em></p>
+<p><strong>4. Can I use values from the flow in the message?</strong>
+Yes. You can build the message with variables and formulas, for example the case number or the record name.
+<em>Tip: dynamic text makes the post useful.</em></p>
+<p><strong>5. Does Chatter have to be turned on?</strong>
+Yes, Chatter needs to be enabled in your org for the post to work.
+<em>Tip: check the setup before you build.</em></p>
+<p><strong>6. Is there anything I should verify?</strong>
+Yes. Available options and limits can change, so check the current documentation.
+<em>Tip: verify first, then build.</em></p>
+<h2>Scenario</h2>
+<p>When a case is escalated, the support team should know right away. A record-triggered flow runs when the case changes. It uses Post to Chatter to send a message to the support group, with the case number built from a variable.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Go to Setup and confirm Chatter is enabled in your org.</li>
+<li>Create a new Record-Triggered Flow on a test object, or use an existing test flow.</li>
+<li>Add an action element and search for Post to Chatter.</li>
+<li>Write a short message, and add a variable such as the record name.</li>
+<li>Set the target, for example a test group or a record feed.</li>
+<li>Save the flow, activate it and change a test record.</li>
+<li>Open Chatter and confirm the post appears.</li>
+<li>Clean up: deactivate and delete the test flow, and remove the test post.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting to enable Chatter.</li>
+<li>Posting to the wrong target.</li>
+<li>Writing a message with no useful details.</li>
+<li>Posting too often, which creates noise for users.</li>
+<li>Not checking the current documentation for options and limits.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Action = Post to Chatter</li>
+<li>Message = the text</li>
+<li>Target = where it goes</li>
+<li>Variables = live values in the text</li>
+<li>Chatter = must be enabled</li>
+<li>Docs = check the current limits</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Post to Chatter notifies people from a flow without code.</li>
+<li>Choose the right target and write a useful message.</li>
+<li>Use variables to make the text specific.</li>
+<li>Check the current documentation for options and limits.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon Kinesis Data Streams Basics: Streams, Shards and Partition Keys]]></title><description><![CDATA[Amazon Kinesis Data Streams collects data as it arrives, so your apps can read and process it right away instead of waiting for a batch. This post covers…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-kinesis-data-streams-basics-streams-shards-and-partition-keys</guid><category><![CDATA[AWS]]></category><category><![CDATA[Kinesis]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Fri, 25 Dec 2026 16:12:03 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/30e53076-e878-480d-a3fc-eba73f4e4c7e.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Kinesis Data Streams collects data as it arrives, so your apps can read and process it right away instead of waiting for a batch. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
 <h2>What it does</h2>
 <p>Data Streams gives you a stream that holds records. Producers send records into the stream, and consumers read them out. A record can be a click on a website, a log line or a sensor reading. The stream keeps the records for a set time, so more than one consumer can read them.</p>
 <p>You use it when data arrives all the time and you want to react to it quickly.</p>
@@ -1447,170 +1612,6 @@ Change each input and watch the screen update. Test every combination, not just 
 <li>It grows and shrinks on its own.</li>
 <li>Lifecycle rules move cold files to cheaper tiers.</li>
 <li>Lock down the mount with security groups, IAM and encryption.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Choice Sets: Build Dynamic Picklists on a Screen, with Admin II Interview Q&A]]></title><description><![CDATA[A screen field is only as good as its options. Hard-coding a list of choices means you must edit the flow whenever the list changes. Choice sets solve…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-choice-sets-build-dynamic-picklists-on-a-screen-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-choice-sets-build-dynamic-picklists-on-a-screen-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:00:25 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/52018740-1556-42d0-83ef-768927f6af4c.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A screen field is only as good as its options. Hard-coding a list of choices means you must edit the flow whenever the list changes. Choice sets solve this. They build the options for a screen component from a picklist field, from records, or from a collection.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Resource</td>
-<td>Choice set</td>
-</tr>
-<tr>
-<td>Types</td>
-<td>Picklist, Record, Collection, Manual</td>
-</tr>
-<tr>
-<td>Used by</td>
-<td>Screen components such as radio buttons and dropdowns</td>
-</tr>
-<tr>
-<td>Stores</td>
-<td>The value or record the user picked</td>
-</tr>
-<tr>
-<td>Best for</td>
-<td>Options that change over time</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. What is a choice set?</strong>
-A reusable set of options for a screen component. You create it once and use it on any screen.
-<em>Tip: reuse it.</em></p>
-<p><strong>2. What is a picklist choice set?</strong>
-It uses the values of a picklist field on an object, so the screen stays in sync when the field changes.
-<em>Tip: stays in sync.</em></p>
-<p><strong>3. What is a record choice set?</strong>
-It builds options from the records that match a filter. You choose which field is shown and which is stored.
-<em>Tip: filter and sort.</em></p>
-<p><strong>4. What is a collection choice set?</strong>
-It builds options from a collection that already exists in the flow, for example the output of an earlier Get Records.
-<em>Tip: use a collection.</em></p>
-<p><strong>5. What does it return?</strong>
-The value or the record the user picked, held in a variable you can use later.
-<em>Tip: store the pick.</em></p>
-<p><strong>6. What about dependent picklists?</strong>
-How they behave on screens depends on the setup, so check the current documentation before you rely on it.
-<em>Tip: verify first.</em></p>
-<h2>Scenario</h2>
-<p>A rep needs to pick one open contract for an account.</p>
-<ol>
-<li>Create a record choice set for contracts with an open status.</li>
-<li>Add a radio buttons or dropdown component to a screen.</li>
-<li>Point the component at the choice set so the contracts show as options.</li>
-<li>Use the selected value in the next element.</li>
-</ol>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open Setup and go to Flows, then create a new Screen Flow.</li>
-<li>Create a new resource of type Choice, and pick Record Choice Set.</li>
-<li>Choose the Contract object and add a filter for the status you want.</li>
-<li>Choose which field to show as the label and which to store as the value.</li>
-<li>Add a Screen element with a Dropdown component.</li>
-<li>Select your choice set as the source of the options.</li>
-<li>Save, debug, and check which contract is stored in the variable after you pick.</li>
-<li>Clean up: delete the test flow when you are done.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Typing manual choices that a picklist choice set could supply.</li>
-<li>Forgetting to filter, so the list shows every record.</li>
-<li>Storing the label when you needed the ID.</li>
-<li>Not handling the case where the choice set returns nothing.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li>Picklist = field values</li>
-<li>Record = from a query</li>
-<li>Collection = from a list</li>
-<li>Manual = fixed</li>
-<li>Value = what is stored</li>
-<li>Label = what is shown</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Choices stay in sync.</li>
-<li>Filter record choices.</li>
-<li>Store the selection.</li>
-<li>Reuse the set.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS CodeBuild Basics: Build Projects, buildspec and Artifacts]]></title><description><![CDATA[Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS…]]></description><link>https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-codebuild-basics-build-projects-buildspec-and-artifacts</guid><category><![CDATA[AWS]]></category><category><![CDATA[codebuild]]></category><category><![CDATA[CI/CD]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 17:50:21 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/481adf53-bc3f-4f1b-b25c-3839ab286284.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Every pipeline needs a place to compile code and run tests. You could keep a build server running, patch it and pay for it while it sits idle. AWS CodeBuild removes that job. It is a managed build service: you describe the build, it runs it in a fresh container and then goes away.</p>
-<h2>What it does</h2>
-<p>CodeBuild takes your source code, runs the commands you list, and saves the result. It can compile, run unit tests, build a container image or package a deployment bundle. You pay for the build time you use. There is no server to look after.</p>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Build project</td>
-<td>The settings: source, environment, service role and output</td>
-</tr>
-<tr>
-<td>Environment</td>
-<td>The container image and compute size the build runs in</td>
-</tr>
-<tr>
-<td>buildspec</td>
-<td>A YAML file that lists the phases and commands</td>
-</tr>
-<tr>
-<td>Artifacts</td>
-<td>The build output, saved to S3</td>
-</tr>
-<tr>
-<td>Logs</td>
-<td>Build output sent to CloudWatch Logs</td>
-</tr>
-<tr>
-<td>Service role</td>
-<td>The IAM role the build uses to reach other services</td>
-</tr>
-</tbody></table>
-<p>A buildspec file is usually named buildspec.yml and sits at the root of the repository. It has phases such as install, pre_build, build and post_build, plus an artifacts section that says which files to keep.</p>
-<h2>Good to know</h2>
-<ul>
-<li>CodePipeline can call CodeBuild as the build step, so it fits naturally into a pipeline.</li>
-<li>Caching can speed up repeat builds. Check the current documentation for the cache types on offer.</li>
-<li>The source can come from CodeCommit, GitHub, S3 and others. Check the documentation for the current list.</li>
-<li>Pricing depends on the compute size and the build minutes. Check the pricing page before you plan a large workload.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Create a small repository with a file called app.py and a simple test.</li>
-<li>Add a buildspec.yml at the root with an install phase and a build phase that runs your test.</li>
-<li>Open the CodeBuild console and choose Create build project.</li>
-<li>Pick your repository as the source.</li>
-<li>Choose a managed image and let the console create a service role.</li>
-<li>Turn on S3 artifacts if you want to keep the output, and leave CloudWatch logs on.</li>
-<li>Choose Start build and watch the phases and the log.</li>
-<li>Clean up: delete the build project, the service role, the S3 artifacts and the log group when you are done.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Giving the service role far more access than the build needs.</li>
-<li>Hard-coding secrets in the buildspec instead of using Secrets Manager or Parameter Store.</li>
-<li>Forgetting to list the output files in the artifacts section, so nothing is saved.</li>
-<li>Leaving old artifacts and logs in place so the storage bill keeps growing.</li>
-<li>Reading only the last line of the log and missing the earlier phase that failed.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>There are no build servers to run.</li>
-<li>The buildspec is your build as code.</li>
-<li>Keep the service role least-privilege.</li>
-<li>Check both the logs and the artifacts.</li>
 </ul>
 <p>Tomorrow I'll start a new AWS topic.</p>
 <p><em>Part of #120DaysOfAWS.</em></p>
