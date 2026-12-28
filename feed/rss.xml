@@ -1,4 +1,165 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Sat, 26 Dec 2026 19:37:04 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon SES Basics: Verified Identities, the Sandbox and Sending Email]]></title><description><![CDATA[Amazon Simple Email Service, or SES, lets your applications send email without you running a mail server. You verify who you send from, then send through…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ses-basics-verified-identities-the-sandbox-and-sending-email</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ses-basics-verified-identities-the-sandbox-and-sending-email</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon SES]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 26 Dec 2026 19:36:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d27ec979-626d-4136-831f-eed7b1fdaaae.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Simple Email Service, or SES, lets your applications send email without you running a mail server. You verify who you send from, then send through SMTP or the API. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Mon, 28 Dec 2026 13:07:20 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Glue Basics: Crawlers, the Data Catalog and ETL Jobs]]></title><description><![CDATA[AWS Glue is a serverless service for finding, preparing and moving data. It works well with Amazon S3 and Amazon Athena, and it is a good first step into…]]></description><link>https://sishodiarobin.hashnode.dev/aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs</guid><category><![CDATA[AWS]]></category><category><![CDATA[AWS Glue]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:07:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2619725e-20ba-40ae-8490-f7dc1ffc9e24.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Glue is a serverless service for finding, preparing and moving data. It works well with Amazon S3 and Amazon Athena, and it is a good first step into data work on AWS. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<h2>What it does</h2>
+<p>Glue helps you get your data ready for analytics. It can scan your data and record what it finds in a catalog. It can also run jobs that extract data from a source, transform it, and load it somewhere else. You do not manage servers for any of this.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data Catalog</td>
+<td>A central place that stores table definitions and other metadata about your data.</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>A group of tables in the Data Catalog.</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>The definition of your data, such as its columns and where it is stored.</td>
+</tr>
+<tr>
+<td>Crawler</td>
+<td>A tool that scans a data store and creates or updates tables in the catalog.</td>
+</tr>
+<tr>
+<td>ETL job</td>
+<td>A job that extracts data, transforms it and loads it to a target.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Something that starts a job, such as a schedule or an event.</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>The Data Catalog stores metadata, not your data itself. The data stays where it is, for example in S3.</li>
+<li>Athena can use Glue Data Catalog tables to query data in S3.</li>
+<li>Crawlers and jobs use resources while they run, so you pay for what you use. Check the current documentation and pricing page.</li>
+<li>Features, supported sources and options change over time, so verify them in the docs before you build.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<p>Scenario: catalog a CSV file in S3 and query it.</p>
+<ol>
+<li>Sign in to the AWS console and open Amazon S3.</li>
+<li>Create a test bucket and upload a small CSV file with a header row.</li>
+<li>Open AWS Glue and create a database for your test.</li>
+<li>Create a crawler that points at the folder with your CSV file.</li>
+<li>Choose a role for the crawler. The console can help you create one with the permissions it needs.</li>
+<li>Run the crawler and wait until it finishes.</li>
+<li>Open the new table in the Data Catalog and check the columns. Optionally query it in Athena.</li>
+<li>Clean up: delete the crawler, table, database and test bucket when you are done.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting to delete test crawlers, tables and buckets.</li>
+<li>Pointing a crawler at the wrong folder.</li>
+<li>Giving the crawler a role without access to the data.</li>
+<li>Thinking the catalog holds the data itself.</li>
+<li>Not checking current features and pricing in the docs.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Glue is a serverless service for finding, preparing and moving data.</li>
+<li>The Data Catalog stores table definitions, and crawlers create them for you.</li>
+<li>ETL jobs transform data without servers to manage.</li>
+<li>Athena can query S3 data using Glue catalog tables.</li>
+<li>Delete test resources and check the docs for current features and pricing.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Delete Triggers: Run Logic When a Record Is Deleted, with Admin II Interview Q&A]]></title><description><![CDATA[A record-triggered flow can start when a record is deleted. It runs before the delete happens, so you can still read the record and decide what should…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-delete-triggers-run-logic-when-a-record-is-deleted-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-delete-triggers-run-logic-when-a-record-is-deleted-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:05:40 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/867795f0-42eb-44d6-8d93-7a16779810cd.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A record-triggered flow can start when a record is deleted. It runs before the delete happens, so you can still read the record and decide what should happen next. This is a useful way to add a safety check, and it comes up in Admin II interviews.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Good to know</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trigger</td>
+<td>A record is deleted</td>
+<td>Chosen when you start the flow</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Before the record is deleted</td>
+<td>The record still exists</td>
+</tr>
+<tr>
+<td>$Record</td>
+<td>The record being deleted</td>
+<td>Read its values, do not edit it</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Checks, logging and clear errors</td>
+<td>Keep the logic light</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. Can a flow run when a record is deleted?</strong>
+Yes. A record-triggered flow can start when a record is deleted. You choose that option when you set up the trigger.
+<em>Tip: say that you pick the delete trigger on the start element.</em></p>
+<p><strong>2. When does it run?</strong>
+It runs before the record is deleted, so the record's values can still be read. Check the current documentation for the exact behavior in your org.
+<em>Tip: mention that the record still exists at that point.</em></p>
+<p><strong>3. What does $Record hold in a delete flow?</strong>
+It holds the record that is being deleted. You can read its values, but you do not edit it.
+<em>Tip: read, do not edit.</em></p>
+<p><strong>4. What can I use it for?</strong>
+Checks, logging and clear error messages. Keep the logic light, because it runs as part of the delete.
+<em>Tip: simple checks are the best fit.</em></p>
+<p><strong>5. Can I stop a delete?</strong>
+A custom error can block the delete and show a clear message to the user. Use it with care so that users understand what to fix.
+<em>Tip: always write a message that says what to do next.</em></p>
+<p><strong>6. Is there anything I should verify?</strong>
+Yes. Delete behavior and limits can change, so check the current documentation.
+<em>Tip: verify first, then build.</em></p>
+<h2>Scenario</h2>
+<p>Your team does not want accounts deleted while they still have open cases. A record-triggered flow on Account runs when an account is deleted. It gets the open cases for that account and checks the count. If there are any, it shows a custom error that says to close the cases first.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Go to Setup and open Flows.</li>
+<li>Create a new Record-Triggered Flow on Account, and choose the option to run when a record is deleted.</li>
+<li>Add a Get Records element for Case where the account matches $Record and the case is not closed.</li>
+<li>Add a Decision that checks whether any cases were found.</li>
+<li>On the matching path, add a Custom Error element with a clear message.</li>
+<li>Save and activate the flow.</li>
+<li>In a test account with an open case, try to delete the account and read the message. Then try with an account that has no open cases.</li>
+<li>Clean up: deactivate and delete the test flow and the test records.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Trying to edit the record that is being deleted.</li>
+<li>Showing an unclear error message.</li>
+<li>Putting heavy logic in a delete flow.</li>
+<li>Forgetting to test with records that should be allowed to delete.</li>
+<li>Not checking the current documentation for delete behavior and limits.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li>Trigger = a record is deleted</li>
+<li>Timing = before the delete</li>
+<li>$Record = the record being deleted</li>
+<li>Error = can block the delete</li>
+<li>Logic = keep it light</li>
+<li>Docs = check the current limits</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>A record-triggered flow can run when a record is deleted.</li>
+<li>Read the record, and keep the logic light.</li>
+<li>A custom error can block the delete with a clear message.</li>
+<li>Check the current documentation for behavior and limits.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon SES Basics: Verified Identities, the Sandbox and Sending Email]]></title><description><![CDATA[Amazon Simple Email Service, or SES, lets your applications send email without you running a mail server. You verify who you send from, then send through…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-ses-basics-verified-identities-the-sandbox-and-sending-email</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-ses-basics-verified-identities-the-sandbox-and-sending-email</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon SES]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 26 Dec 2026 19:36:52 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/d27ec979-626d-4136-831f-eed7b1fdaaae.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Simple Email Service, or SES, lets your applications send email without you running a mail server. You verify who you send from, then send through SMTP or the API. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
 <h2>What it does</h2>
 <p>SES is a service for sending email from your applications. Typical uses are sign-up confirmations, password resets, receipts and notifications. You do not manage mail servers. SES handles sending, and gives you signals about what happened to your messages.</p>
 <h2>Key concepts</h2>
@@ -1447,171 +1608,6 @@ Submit a record and check the approval history on it to see who is asked and wha
 <li>Triage by severity.</li>
 <li>Route findings so someone sees them.</li>
 <li>Use a central admin account for many accounts.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Reactive Screens: Show and Hide Fields Without Clicking Next, with Admin II Interview Q&A]]></title><description><![CDATA[Screen flows used to need a new screen every time a choice changed what the user should see. That meant extra Next clicks and extra screens to build…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-reactive-screens-show-and-hide-fields-without-clicking-next-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:09:10 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/54f25047-29c8-4f08-8495-a45f96f3eb82.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Screen flows used to need a new screen every time a choice changed what the user should see. That meant extra Next clicks and extra screens to build. Reactive screens let one screen respond to what the user has just entered, so fields can appear, disappear or update on the same screen.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Feature</td>
-<td>Reactive screen components</td>
-</tr>
-<tr>
-<td>Works on</td>
-<td>A single screen in a screen flow</td>
-</tr>
-<tr>
-<td>Reacts to</td>
-<td>Values of other components on the screen</td>
-</tr>
-<tr>
-<td>Typical use</td>
-<td>Show or hide a field, or update a value</td>
-</tr>
-<tr>
-<td>Benefit</td>
-<td>Fewer screens and fewer clicks</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. What is a reactive screen?</strong>
-A screen that responds to changes without moving on. When the user changes one input, other components can react.
-<em>Tip: react live.</em></p>
-<p><strong>2. What can components react to?</strong>
-The values of other components on the same screen. They can show or hide, or update their own value.
-<em>Tip: check supported ones.</em></p>
-<p><strong>3. How do you set it up?</strong>
-You reference another component's value in a condition, for example in the visibility rule of a field.
-<em>Tip: reference it.</em></p>
-<p><strong>4. Why use it?</strong>
-It saves extra screens and Next clicks, and the flow is shorter to build and to use.
-<em>Tip: fewer screens.</em></p>
-<p><strong>5. Are there catches?</strong>
-Not every component supports every reactive behaviour, so check the current documentation.
-<em>Tip: verify first.</em></p>
-<p><strong>6. How do you test it?</strong>
-Change each input and watch the screen update. Test every combination, not just the happy path.
-<em>Tip: click through.</em></p>
-<h2>Scenario</h2>
-<p>A support agent closes a case in a screen flow. A reason field should appear only when the status is Closed.</p>
-<ol>
-<li>Add the status and reason fields to one screen.</li>
-<li>Set the visibility of the reason field with a condition.</li>
-<li>Reference the value of the status field in that condition.</li>
-<li>Test every status value.</li>
-</ol>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open Setup and go to Flows, then create a new Screen Flow.</li>
-<li>Add a Screen element with a Picklist or Dropdown component called Status, with a few choices.</li>
-<li>Add a Text component called Reason.</li>
-<li>Select the Reason component and open its visibility settings.</li>
-<li>Add a condition: the Status component's value equals Closed.</li>
-<li>Save and debug the flow.</li>
-<li>Switch the status between values and confirm that the Reason field appears and disappears.</li>
-<li>Clean up: delete the test flow when you are done.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Building a second screen when a visibility rule would do.</li>
-<li>Referencing the wrong component in the condition.</li>
-<li>Forgetting that a hidden required field may still affect the flow. Test it.</li>
-<li>Assuming every component can react. Check the current documentation.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li>Reactive = live updates</li>
-<li>Visibility = show or hide</li>
-<li>Reference = another field's value</li>
-<li>One screen = fewer clicks</li>
-<li>Docs = supported components</li>
-<li>Test = every input</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>One screen, fewer clicks.</li>
-<li>Reference other values.</li>
-<li>Check supported components.</li>
-<li>Test each path.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon EFS Basics: Shared File Storage, Mount Targets and Lifecycle]]></title><description><![CDATA[EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-efs-basics-shared-file-storage-mount-targets-and-lifecycle</guid><category><![CDATA[AWS]]></category><category><![CDATA[EFS]]></category><category><![CDATA[storage]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:01:55 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2930017b-7888-49d4-94e5-55900b473980.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>EBS gives one instance a disk. That is fine until several servers need to read and write the same files, such as user uploads behind a load balancer. Amazon Elastic File System (EFS) is a managed, shared file system that many instances can mount at the same time.</p>
-<h2>What it does</h2>
-<p>EFS gives you a file system you mount over NFS, like a network drive. You do not set a size. It grows as you add files and shrinks as you remove them, and you pay for what you store. Instances in several Availability Zones can use it together.</p>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>File system</td>
-<td>The shared storage itself</td>
-</tr>
-<tr>
-<td>Mount target</td>
-<td>A network entry point in one Availability Zone</td>
-</tr>
-<tr>
-<td>NFS</td>
-<td>The protocol instances use to mount it</td>
-</tr>
-<tr>
-<td>Storage class</td>
-<td>Standard for hot files, cheaper classes for cold files</td>
-</tr>
-<tr>
-<td>Lifecycle policy</td>
-<td>A rule that moves files to a cheaper class after a time</td>
-</tr>
-<tr>
-<td>Access point</td>
-<td>An application entry with its own path and permissions</td>
-</tr>
-</tbody></table>
-<p>Each mount target has a security group. The security group must allow NFS traffic from your instances.</p>
-<h2>Good to know</h2>
-<ul>
-<li>EFS is for Linux instances over NFS. Check the current documentation for other client support.</li>
-<li>Create one mount target per Availability Zone you use, so instances reach it locally.</li>
-<li>Lifecycle rules save money for files that are rarely read. Check the documentation for the current storage classes and options.</li>
-<li>Data can be encrypted at rest and in transit. Decide at creation time, because encryption at rest cannot be added later.</li>
-<li>Check the pricing page for current costs and throughput modes.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open the EFS console and choose Create file system.</li>
-<li>Pick a VPC and accept the default mount targets.</li>
-<li>Create a security group rule that allows NFS (port 2049) from your instance's security group.</li>
-<li>Launch two small EC2 instances in the same VPC.</li>
-<li>Install the NFS or EFS mount helper on both and mount the file system to a folder such as /mnt/shared.</li>
-<li>Write a file on the first instance.</li>
-<li>Read the same file on the second instance.</li>
-<li>Clean up: unmount, terminate the instances, delete the file system and remove the security group rules.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Forgetting the NFS rule in the security group, so the mount hangs.</li>
-<li>Using EFS when a single instance only needs EBS.</li>
-<li>Having no mount target in the Availability Zone the instance runs in.</li>
-<li>Keeping rarely used files in the Standard class with no lifecycle rule.</li>
-<li>Leaving the file system running after a test and paying for stored data.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>EFS is shared storage for many instances.</li>
-<li>It grows and shrinks on its own.</li>
-<li>Lifecycle rules move cold files to cheaper tiers.</li>
-<li>Lock down the mount with security groups, IAM and encryption.</li>
 </ul>
 <p>Tomorrow I'll start a new AWS topic.</p>
 <p><em>Part of #120DaysOfAWS.</em></p>
