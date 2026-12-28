@@ -1,4 +1,166 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Mon, 28 Dec 2026 13:07:20 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Glue Basics: Crawlers, the Data Catalog and ETL Jobs]]></title><description><![CDATA[AWS Glue is a serverless service for finding, preparing and moving data. It works well with Amazon S3 and Amazon Athena, and it is a good first step into…]]></description><link>https://sishodiarobin.hashnode.dev/aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs</guid><category><![CDATA[AWS]]></category><category><![CDATA[AWS Glue]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:07:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2619725e-20ba-40ae-8490-f7dc1ffc9e24.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Glue is a serverless service for finding, preparing and moving data. It works well with Amazon S3 and Amazon Athena, and it is a good first step into data work on AWS. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Mon, 28 Dec 2026 13:18:23 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Inspector Basics: Automatic Vulnerability Scanning for EC2, ECR and Lambda]]></title><description><![CDATA[Amazon Inspector is an AWS service that scans your workloads for known software vulnerabilities. Once it is enabled, it keeps scanning on its own, so you…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon-inspector]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:18:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/929bb906-0bef-4ff6-a11b-d04b7be990ff.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Inspector is an AWS service that scans your workloads for known software vulnerabilities. Once it is enabled, it keeps scanning on its own, so you can find and fix problems early. This post covers what it does, the key ideas, and a hands-on you can try.</p>
+<h2>What it does</h2>
+<p>Inspector looks at your compute resources and reports vulnerabilities in the software they run, such as outdated packages. Each problem becomes a finding with a severity, so you can decide what to fix first. It can also report unintended network exposure for some resources. Check the current documentation for exactly what is covered in your Region.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scan</td>
+<td>Inspector checks a resource for known issues, automatically after you enable it</td>
+</tr>
+<tr>
+<td>Targets</td>
+<td>EC2 instances, container images in Amazon ECR, and Lambda functions</td>
+</tr>
+<tr>
+<td>Finding</td>
+<td>A report of one vulnerability, with details and a severity</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>How serious the issue is, so you can prioritize</td>
+</tr>
+<tr>
+<td>Remediation</td>
+<td>Patching the package or updating the image so the finding closes</td>
+</tr>
+<tr>
+<td>Delegated admin</td>
+<td>In AWS Organizations, one account can manage Inspector for others</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Scans start by themselves when resources appear or change, so there is no manual run to remember.</li>
+<li>EC2 scanning commonly relies on the Systems Manager agent being available on the instance. Check the current documentation for the requirements.</li>
+<li>Findings close on their own after you fix the cause and Inspector rescans.</li>
+<li>Features, supported Regions and pricing change over time, so check the current documentation and pricing page before you rely on it.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Open the Amazon Inspector console in a Region you use for testing.</li>
+<li>Choose to enable Inspector and review which scan types it offers.</li>
+<li>Enable ECR scanning for a test setup (you can start with the free trial if it is offered, and check the pricing page).</li>
+<li>Create a test repository in Amazon ECR.</li>
+<li>Push a small container image to it, for example an older public base image.</li>
+<li>Wait a few minutes, then open Findings in Inspector.</li>
+<li>Open one finding and read its severity and the affected package.</li>
+<li>Clean up: delete the test image and repository, and disable Inspector if you do not want to keep it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Enabling it everywhere and ignoring the findings.</li>
+<li>Fixing low severity items first and leaving critical ones open.</li>
+<li>Forgetting that EC2 scans need the agent to be available.</li>
+<li>Leaving a test setup enabled and being surprised by the bill.</li>
+<li>Assuming a clean scan means the application is secure.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Inspector scans EC2, ECR and Lambda automatically.</li>
+<li>Each finding has a severity, so read it first.</li>
+<li>Fix the cause and the finding closes.</li>
+<li>Disable test setups when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Recursion: Stop a Flow from Triggering Itself, with Admin II Interview Q&A]]></title><description><![CDATA[A record-triggered flow that updates the record it is running on can start itself again. If nothing stops it, the flow keeps re-running. This post covers…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-recursion-stop-a-flow-from-triggering-itself-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-recursion-stop-a-flow-from-triggering-itself-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:15:53 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b55b2fa9-ece2-4e4d-aa8c-5b33b9420e41.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A record-triggered flow that updates the record it is running on can start itself again. If nothing stops it, the flow keeps re-running. This post covers why that happens, how to prevent it, and how to explain it in an Admin II interview.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What to remember</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Problem</td>
+<td>A flow updates a record, and that update runs the flow again</td>
+</tr>
+<tr>
+<td>Most at risk</td>
+<td>After-save flows that update the same object</td>
+</tr>
+<tr>
+<td>Safer choice</td>
+<td>Before-save flows, which change the record without a separate update</td>
+</tr>
+<tr>
+<td>Main fix</td>
+<td>A specific entry condition</td>
+</tr>
+<tr>
+<td>Helpful tool</td>
+<td>Prior values, to run only when a field changed</td>
+</tr>
+<tr>
+<td>Always</td>
+<td>Test with a debug run and check the current documentation</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is recursion in a flow?</strong>
+A flow runs, updates a record, and that update starts the same flow again. The flow can repeat until something stops it.
+<em>Tip: explain it as a flow starting itself.</em></p>
+<p><strong>2. Which flows are most at risk?</strong>
+After-save record-triggered flows that update the same object they run on. A before-save flow changes the record directly, so it is usually safer for same-record changes.
+<em>Tip: mention before-save as the safer option.</em></p>
+<p><strong>3. How do you prevent it?</strong>
+Add entry conditions so the flow runs only when it is really needed. Be specific, for example only when a field has a certain value.
+<em>Tip: a vague entry condition is the usual cause.</em></p>
+<p><strong>4. Can prior values help?</strong>
+Yes. Compare the current value with the prior value, so the flow runs only when a field actually changed.
+<em>Tip: "run only when the field changes" is a strong answer.</em></p>
+<p><strong>5. What if it still repeats?</strong>
+As a last resort, use a marker field. The flow checks the marker before running, and you reset it with care.
+<em>Tip: prefer entry conditions first.</em></p>
+<p><strong>6. Is there anything to check before relying on this?</strong>
+Recursion behavior and limits can change between releases, so check the current documentation and test in a sandbox.
+<em>Tip: say you verify in the docs and in a debug run.</em></p>
+<h2>Scenario</h2>
+<p>An admin wants to set a flag on an account when its status changes. The first version runs after save, updates the account, and runs again. The fix: start the flow after save, add an entry condition so it runs only when the status changes, update the flag once, and test with a debug run.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>Open Setup, then Flow, and create a new record-triggered flow on Account.</li>
+<li>Choose "A record is created or updated" and run it after the record is saved.</li>
+<li>Add an Update Records element that changes a text field on the same account.</li>
+<li>Save and debug it with a test account. Watch whether the flow runs more than once.</li>
+<li>Add an entry condition so it runs only when a field has a specific value.</li>
+<li>Add a prior value check so it runs only when that field changes.</li>
+<li>Debug again and confirm the flow now runs once.</li>
+<li>Clean up: delete the test account and the test flow, or deactivate it.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Updating the same record after save with no entry condition.</li>
+<li>Using a vague entry condition that is always true.</li>
+<li>Using an after-save update when a before-save change would do.</li>
+<li>Skipping a debug run before activating.</li>
+<li>Relying on a marker field when a simple entry condition would work.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li><strong>Risk</strong> = a flow that triggers itself</li>
+<li><strong>Safer</strong> = before save</li>
+<li><strong>Guard</strong> = specific entry condition</li>
+<li><strong>Compare</strong> = prior value</li>
+<li><strong>Marker</strong> = last resort</li>
+<li><strong>Docs</strong> = check current limits</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Updates can re-trigger flows.</li>
+<li>Use specific entry conditions.</li>
+<li>Prefer before save when you can.</li>
+<li>Test before you activate.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[AWS Glue Basics: Crawlers, the Data Catalog and ETL Jobs]]></title><description><![CDATA[AWS Glue is a serverless service for finding, preparing and moving data. It works well with Amazon S3 and Amazon Athena, and it is a good first step into…]]></description><link>https://sishodiarobin.hashnode.dev/aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs</guid><category><![CDATA[AWS]]></category><category><![CDATA[AWS Glue]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:07:07 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/2619725e-20ba-40ae-8490-f7dc1ffc9e24.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>AWS Glue is a serverless service for finding, preparing and moving data. It works well with Amazon S3 and Amazon Athena, and it is a good first step into data work on AWS. This post covers the core ideas, a hands-on you can try, and the mistakes beginners make most often.</p>
 <h2>What it does</h2>
 <p>Glue helps you get your data ready for analytics. It can scan your data and record what it finds in a catalog. It can also run jobs that extract data from a source, transform it, and load it somewhere else. You do not manage servers for any of this.</p>
 <h2>Key concepts</h2>
@@ -1443,171 +1605,6 @@ Options, field type support and limits can change between releases, so check the
 <li>Test in count mode first.</li>
 <li>Add a rate-based rule for abuse.</li>
 <li>Log it and review the logs.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Approvals: Submit a Record for Approval from a Flow, with Admin II Interview Q&A]]></title><description><![CDATA[Approvals and flows often belong together. A record is created or changed in a flow, and if it meets a rule, it needs a manager's sign-off. A flow does not…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-approvals-submit-a-record-for-approval-from-a-flow-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-approvals-submit-a-record-for-approval-from-a-flow-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:21:15 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b2431c77-c606-4298-9ae3-263710e7f5bd.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Approvals and flows often belong together. A record is created or changed in a flow, and if it meets a rule, it needs a manager's sign-off. A flow does not do the approving itself. It starts an approval process by using the Submit for Approval action, and the process takes over from there.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Action</td>
-<td>Submit for Approval</td>
-</tr>
-<tr>
-<td>Needs</td>
-<td>An approval process built for the object</td>
-</tr>
-<tr>
-<td>Flow's job</td>
-<td>Start the approval</td>
-</tr>
-<tr>
-<td>Process's job</td>
-<td>Decide who approves and what happens next</td>
-</tr>
-<tr>
-<td>Best for</td>
-<td>Records that need a sign-off, such as a discount</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. Can a flow start an approval?</strong>
-Yes. Use the Submit for Approval action to send a record into an approval process.
-<em>Tip: submit from a flow.</em></p>
-<p><strong>2. What does it need?</strong>
-An approval process that already exists for that object, with entry criteria that the record meets.
-<em>Tip: build it first.</em></p>
-<p><strong>3. Who approves?</strong>
-The approval process defines the approvers, not the flow.
-<em>Tip: set it in the process.</em></p>
-<p><strong>4. What if the criteria are not met?</strong>
-The submit fails, so handle that case with a fault path.
-<em>Tip: use a fault path.</em></p>
-<p><strong>5. Flow Approvals or Orchestrator?</strong>
-Orchestrator suits multi-step work with several stages. For a simple sign-off, check the current documentation and pick the simpler tool.
-<em>Tip: pick the simpler one.</em></p>
-<p><strong>6. How do you test it?</strong>
-Submit a record and check the approval history on it to see who is asked and what the status is.
-<em>Tip: check the history.</em></p>
-<h2>Scenario</h2>
-<p>A sales rep creates a quote with a discount above a set amount, and a manager must approve it.</p>
-<ol>
-<li>Build the approval process with entry criteria for the discount amount.</li>
-<li>Add a Decision element to check the amount in the flow.</li>
-<li>Add the Submit for Approval action when the amount is over the limit.</li>
-<li>Check the approval history after a test run.</li>
-</ol>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open Setup and go to Approval Processes, then create a process for an object such as Opportunity.</li>
-<li>Set entry criteria, for example Amount greater than a value you choose.</li>
-<li>Choose an approver, such as yourself, for the test.</li>
-<li>Activate the process.</li>
-<li>Open Flow Builder and create a Record-Triggered Flow or Screen Flow on the same object.</li>
-<li>Add a Decision, then the Submit for Approval action, passing the record ID.</li>
-<li>Add a fault path, save, activate, then test with a record that meets the criteria and open its approval history.</li>
-<li>Clean up: deactivate and delete the test flow and approval process, and remove the test records.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Calling the action when no approval process exists for the object.</li>
-<li>Testing with a record that does not meet the entry criteria.</li>
-<li>Forgetting a fault path, so a failed submit is silent.</li>
-<li>Expecting the flow to choose the approver. The process does that.</li>
-<li>Submitting the same record twice while it is already pending.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li>Submit = the action</li>
-<li>Process = the rules</li>
-<li>Criteria = entry test</li>
-<li>Fault = handle failure</li>
-<li>History = see the steps</li>
-<li>Orchestrator = bigger jobs</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>The process defines approvers.</li>
-<li>The flow only submits.</li>
-<li>Handle failed submits.</li>
-<li>Test with real records.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon GuardDuty Basics: Findings, Data Sources and Responding to Threats]]></title><description><![CDATA[Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-guardduty-basics-findings-data-sources-and-responding-to-threats</guid><category><![CDATA[AWS]]></category><category><![CDATA[#GuardDuty ]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:10:42 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/873f469a-c006-4528-8212-c975fb5fb5d5.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Nobody can read every log line in an AWS account. Amazon GuardDuty does that reading for you. It is a managed threat detection service that analyses activity in your account and raises a finding when something looks suspicious, such as API calls from an unusual place.</p>
-<h2>What it does</h2>
-<p>GuardDuty looks at several streams of data, builds a picture of normal behaviour and compares new activity with known threat patterns. When it spots something, it creates a finding with a severity. There is nothing to install for its core data sources. You turn it on and it starts watching.</p>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Detector</td>
-<td>The switch that turns GuardDuty on in a Region</td>
-</tr>
-<tr>
-<td>Finding</td>
-<td>A possible threat, with a type, severity and details</td>
-</tr>
-<tr>
-<td>Severity</td>
-<td>A rating that helps you decide what to look at first</td>
-</tr>
-<tr>
-<td>Data sources</td>
-<td>Logs it reads, such as CloudTrail events, VPC flow logs and DNS logs</td>
-</tr>
-<tr>
-<td>EventBridge</td>
-<td>Where findings are sent so you can alert or automate</td>
-</tr>
-<tr>
-<td>Delegated admin</td>
-<td>One account that manages GuardDuty for an AWS Organization</td>
-</tr>
-</tbody></table>
-<p>GuardDuty is turned on per Region. A finding is not proof of a breach. It is a signal that you should look.</p>
-<h2>Good to know</h2>
-<ul>
-<li>For the core data sources you do not install agents or change your logging. Some protection plans are optional extras, so check the current documentation.</li>
-<li>Findings can go to EventBridge, which can notify a person through SNS or start an automated response with Lambda.</li>
-<li>With AWS Organizations, a delegated admin can enable and view GuardDuty across member accounts.</li>
-<li>There is a free trial and usage-based pricing. Check the pricing page for current details.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open the GuardDuty console in your chosen Region.</li>
-<li>Choose Get started, then Enable GuardDuty.</li>
-<li>Open the Findings page and look at the severity column.</li>
-<li>Generate sample findings from the Settings page.</li>
-<li>Open one sample finding and read its type, affected resource and details.</li>
-<li>Create an EventBridge rule that matches GuardDuty findings.</li>
-<li>Send the rule to an SNS topic with your email and generate samples again.</li>
-<li>Clean up: delete the rule and topic, archive the sample findings and suspend or disable GuardDuty if you do not want to keep it.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Enabling it in one Region only and forgetting the rest.</li>
-<li>Reading findings in the console but never routing them to a person.</li>
-<li>Treating every finding as an emergency, or ignoring the low ones for good.</li>
-<li>Running many accounts with no delegated admin, so each is managed alone.</li>
-<li>Not checking the cost after enabling optional protection plans.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Turn it on everywhere.</li>
-<li>Triage by severity.</li>
-<li>Route findings so someone sees them.</li>
-<li>Use a central admin account for many accounts.</li>
 </ul>
 <p>Tomorrow I'll start a new AWS topic.</p>
 <p><em>Part of #120DaysOfAWS.</em></p>
