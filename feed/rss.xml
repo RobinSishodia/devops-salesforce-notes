@@ -1,4 +1,173 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Mon, 28 Dec 2026 13:18:23 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Inspector Basics: Automatic Vulnerability Scanning for EC2, ECR and Lambda]]></title><description><![CDATA[Amazon Inspector is an AWS service that scans your workloads for known software vulnerabilities. Once it is enabled, it keeps scanning on its own, so you…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon-inspector]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:18:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/929bb906-0bef-4ff6-a11b-d04b7be990ff.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Inspector is an AWS service that scans your workloads for known software vulnerabilities. Once it is enabled, it keeps scanning on its own, so you can find and fix problems early. This post covers what it does, the key ideas, and a hands-on you can try.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Tue, 29 Dec 2026 15:16:51 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Redshift Basics: A Data Warehouse for Large-Scale Analytics]]></title><description><![CDATA[Amazon Redshift is a managed data warehouse built for running SQL analytics on large datasets. It is not meant to power an application's everyday reads and…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-redshift-basics-a-data-warehouse-for-large-scale-analytics</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-redshift-basics-a-data-warehouse-for-large-scale-analytics</guid><category><![CDATA[AWS]]></category><category><![CDATA[Amazon redshift]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 29 Dec 2026 15:16:35 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/54e96857-dd36-4577-9c0c-dd10646b5f28.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Redshift is a managed data warehouse built for running SQL analytics on large datasets. It is not meant to power an application's everyday reads and writes. Think reports and dashboards over millions of rows, not a shopping cart. Today I am covering the core ideas and a small hands-on.</p>
+<h2>What it does</h2>
+<p>Redshift stores data in columns and spreads the work across many nodes, so queries that scan a few columns across lots of rows run fast. You load data in, run SQL, and connect BI tools to the results. You can run it as a provisioned cluster, or use Redshift Serverless, where you pick a workgroup instead of managing a cluster.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cluster</td>
+<td>A leader node plus compute nodes. The leader plans the query, the compute nodes run it</td>
+</tr>
+<tr>
+<td>Serverless</td>
+<td>Namespace and workgroup instead of a cluster, so there are no nodes to size</td>
+</tr>
+<tr>
+<td>Columnar storage</td>
+<td>Data is stored by column, so a query reads only the columns it needs</td>
+</tr>
+<tr>
+<td>COPY command</td>
+<td>The usual way to load data in bulk, for example from Amazon S3</td>
+</tr>
+<tr>
+<td>Distribution and sort keys</td>
+<td>Settings that control how rows are spread across nodes and ordered on disk</td>
+</tr>
+<tr>
+<td>Query editor v2</td>
+<td>The browser tool for running SQL against your warehouse</td>
+</tr>
+<tr>
+<td>Redshift Spectrum</td>
+<td>Query data that stays in S3 without loading it first</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Redshift is for analytics (OLAP). For an app's frequent small reads and writes, a database like Amazon RDS or DynamoDB is the better fit.</li>
+<li>Loading with COPY is much faster than inserting rows one at a time.</li>
+<li>The role you give Redshift needs permission to read your S3 bucket for COPY to work.</li>
+<li>Features and pricing change, so check the current AWS documentation before you pick a setup.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Create a small S3 bucket and upload a tiny CSV file, for example a few rows of sample sales data.</li>
+<li>In the Redshift console, create a Redshift Serverless workgroup and namespace with the default settings.</li>
+<li>Create an IAM role that Redshift can use, with read access to your bucket, and attach it to the namespace.</li>
+<li>Open Query editor v2 and connect to your workgroup.</li>
+<li>Create a table that matches the columns in your CSV.</li>
+<li>Run a COPY command that loads the file from S3 using the IAM role.</li>
+<li>Run a simple SELECT with a GROUP BY to total a column, and check the result.</li>
+<li>Clean up: delete the workgroup and namespace, then delete the bucket, the file and the IAM role.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using Redshift as the main database for an application.</li>
+<li>Inserting data row by row instead of using COPY.</li>
+<li>Forgetting to give the Redshift role access to the S3 bucket.</li>
+<li>Leaving a test workgroup or cluster running and paying for it.</li>
+<li>Not checking current pricing before sizing a setup.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Redshift is a managed data warehouse for SQL analytics at scale.</li>
+<li>A cluster has a leader node and compute nodes, and Serverless removes the cluster.</li>
+<li>Columnar storage reads only the columns a query needs.</li>
+<li>Load data from S3 with COPY.</li>
+<li>Try Serverless first for learning, and delete test resources when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Error Emails: Read the Email When a Flow Fails with Admin II Interview Q&A]]></title><description><![CDATA[When a flow fails, Salesforce sends an error email. Most admins skim it and move on, but it is the fastest way to find what went wrong. Today I am breaking…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-error-emails-read-the-email-when-a-flow-fails-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-error-emails-read-the-email-when-a-flow-fails-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 29 Dec 2026 15:14:23 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/7cda3d52-b04f-4c76-828c-a047c3712dd7.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>When a flow fails, Salesforce sends an error email. Most admins skim it and move on, but it is the fastest way to find what went wrong. Today I am breaking down who gets it, what is inside it and how to act on it.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Short answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Who gets the email?</td>
+<td>The admin who last modified the flow, or the Apex exception email recipients</td>
+</tr>
+<tr>
+<td>What is inside?</td>
+<td>The error message, details of each element the flow ran, and a link to debug in Flow Builder</td>
+</tr>
+<tr>
+<td>First step</td>
+<td>Open the debug link and follow the path the flow took</td>
+</tr>
+<tr>
+<td>Common cause</td>
+<td>A blank value that an element did not expect</td>
+</tr>
+<tr>
+<td>Does a fault path roll back?</td>
+<td>No, earlier changes are kept</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. Who receives the error email when a flow fails?</strong>
+The email goes to the admin who last modified the flow, or to the Apex exception email recipients. Which one applies depends on your org setup, so check the current documentation.
+<em>Tip: if the wrong person gets these, check who last saved the flow and your Apex exception email settings.</em></p>
+<p><strong>2. What does the error email contain?</strong>
+It contains the error message, details of each element the flow executed, and a link to debug the flow in Flow Builder.
+<em>Tip: read the element list first. The last element listed is usually where the trouble is.</em></p>
+<p><strong>3. How do you use the email to fix the flow?</strong>
+Open the debug link, rerun with the same kind of record, and watch the path. Then change the element that failed.
+<em>Tip: reproduce the failure before you change anything, so you know the fix worked.</em></p>
+<p><strong>4. A fault path is on an element. Does it undo the earlier changes?</strong>
+No. A fault path keeps the changes made before the failure. In a record-triggered flow the triggering change still completes. To roll back, use a Custom Error element in a record-triggered flow, or Roll Back Records in a screen flow.
+<em>Tip: say both halves in an interview: fault path to handle, Custom Error or Roll Back Records to undo.</em></p>
+<p><strong>5. What is a very common reason a flow fails with a blank value?</strong>
+A Get Records element finds nothing, so a later element reads a field from an empty record. The fix is a Decision element that checks for null before using the value.
+<em>Tip: always ask what happens if Get Records returns nothing.</em></p>
+<p><strong>6. Which user and context does a record-triggered flow run in?</strong>
+Record-triggered flows run in system context without sharing by default. Use the "Run automation as another user" option when you want a different user, and use rollback mode when you debug so test runs do not save changes.
+<em>Tip: when a failure only happens for some users, check the run context.</em></p>
+<h2>Scenario</h2>
+<p>A flow fails with "0 recipients" on a contact with no account. You read the email, and the last element listed is the one that sends the message to the account owner.</p>
+<ol>
+<li><strong>Read the email.</strong> Note the error message and the element where it stopped.</li>
+<li><strong>Find the element.</strong> It reads the owner from the account, but this contact has no account.</li>
+<li><strong>Add a null check.</strong> Put a Decision before it that checks whether the account value is blank, and skip the email on that path.</li>
+<li><strong>Test with debug.</strong> Run the failing contact again, then one with an account.</li>
+</ol>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>In Setup, open Flows and create a record-triggered flow on Contact that runs when a record is created.</li>
+<li>Add a Get Records element that finds the account using the contact's account ID.</li>
+<li>Add an Action or Update element that reads a field from that account.</li>
+<li>Save and activate the flow in a sandbox or developer org.</li>
+<li>Create a contact with no account and let the flow fail.</li>
+<li>Open the error email and read the error message and the element list.</li>
+<li>Add a Decision before the failing element that checks the account value for null, and save a new version.</li>
+<li>Create another contact without an account to confirm no error, then deactivate or delete the test flow and test contacts.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Ignoring the error email, or sending it to someone who never reads it.</li>
+<li>Changing the flow before reproducing the failure.</li>
+<li>Believing a fault path rolls back earlier changes.</li>
+<li>Not checking what happens when Get Records finds no record.</li>
+<li>Testing only with records that have every field filled in.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<ul>
+<li><strong>Email goes to:</strong> last modifier or Apex exception recipients.</li>
+<li><strong>Email shows:</strong> error message, executed elements, debug link.</li>
+<li><strong>Fix blanks with:</strong> a null check in a Decision element.</li>
+<li><strong>Roll back with:</strong> Custom Error (record-triggered) or Roll Back Records (screen flow).</li>
+<li><strong>Debug safely with:</strong> rollback mode.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Read the error email first, because it shows the path the flow took.</li>
+<li>Reproduce in debug, then fix the cause.</li>
+<li>A fault path handles the failure but keeps earlier changes.</li>
+<li>Pair fault paths with a Custom Error when you need a rollback.</li>
+<li>For limit errors, check the current documentation and prevent them with bulk-safe design.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon Inspector Basics: Automatic Vulnerability Scanning for EC2, ECR and Lambda]]></title><description><![CDATA[Amazon Inspector is an AWS service that scans your workloads for known software vulnerabilities. Once it is enabled, it keeps scanning on its own, so you…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon-inspector]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 28 Dec 2026 13:18:09 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/929bb906-0bef-4ff6-a11b-d04b7be990ff.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon Inspector is an AWS service that scans your workloads for known software vulnerabilities. Once it is enabled, it keeps scanning on its own, so you can find and fix problems early. This post covers what it does, the key ideas, and a hands-on you can try.</p>
 <h2>What it does</h2>
 <p>Inspector looks at your compute resources and reports vulnerabilities in the software they run, such as outdated packages. Each problem becomes a finding with a severity, so you can decide what to fix first. It can also report unintended network exposure for some resources. Check the current documentation for exactly what is covered in your Region.</p>
 <h2>Key concepts</h2>
@@ -1439,172 +1608,6 @@ Supported objects and options change between releases, so verify against the cur
 <li>Prefer DNS validation and leave the validation record in place.</li>
 <li>Match the Region to the service, and use us-east-1 for CloudFront.</li>
 <li>Use it with integrated services such as ALB, CloudFront and API Gateway.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Data Table: Show Records and Let Users Pick Rows, with Admin II Interview Q&A]]></title><description><![CDATA[Users often need to see a list of records and choose some of them: open cases to close, contacts to email, products to add. Building that by hand with many…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-data-table-show-records-and-let-users-pick-rows-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sun, 20 Dec 2026 13:48:36 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/1b276003-3941-47d8-89da-d9f863ed6a33.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Users often need to see a list of records and choose some of them: open cases to close, contacts to email, products to add. Building that by hand with many fields is clumsy. The Data Table screen component shows a collection of records in a table and lets the user select rows. Your flow then receives the selected rows and can act on them.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Component</td>
-<td>Data Table, on a screen</td>
-</tr>
-<tr>
-<td>Input</td>
-<td>A record collection</td>
-</tr>
-<tr>
-<td>Selection</td>
-<td>Single or multiple rows</td>
-</tr>
-<tr>
-<td>Output</td>
-<td>The selected rows, as a collection</td>
-</tr>
-<tr>
-<td>Best for</td>
-<td>Letting users choose records to act on</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. What is the Data Table component?</strong>
-A screen component that shows records in a table. Users can read the rows and select some of them.
-<em>Tip: show, then select.</em></p>
-<p><strong>2. What feeds it?</strong>
-A record collection, most often the output of a Get Records element placed before the screen.
-<em>Tip: get first.</em></p>
-<p><strong>3. Can users pick rows?</strong>
-Yes. You choose whether the user can select a single row or several.
-<em>Tip: set the mode.</em></p>
-<p><strong>4. What does it return?</strong>
-The selected rows, held in a collection you can use in later elements.
-<em>Tip: use the output.</em></p>
-<p><strong>5. Which columns are shown?</strong>
-You choose which fields to display. Keep the list short so the table stays readable.
-<em>Tip: keep it short.</em></p>
-<p><strong>6. Is there anything to check?</strong>
-Options, field type support and limits can change between releases, so check the current documentation.
-<em>Tip: verify first.</em></p>
-<h2>Scenario</h2>
-<p>A support rep wants to close several open cases for an account in one go.</p>
-<ol>
-<li>Add a Get Records element for the account's open cases.</li>
-<li>Add a screen with a Data Table that uses the case collection.</li>
-<li>Let the rep select multiple rows.</li>
-<li>After the screen, update the selected cases to Closed.</li>
-</ol>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Open Setup and go to Flows, then create a new Screen Flow.</li>
-<li>Add a Get Records element for Cases with Status not equal to Closed, and store all records.</li>
-<li>Add a Screen element and drag in the Data Table component.</li>
-<li>Set the source to the case collection from Get Records.</li>
-<li>Choose a few columns such as Case Number, Subject and Status, and allow multiple selection.</li>
-<li>After the screen, add an Update Records element that uses the selected rows from the Data Table and sets Status to Closed.</li>
-<li>Save and debug the flow, select two cases and confirm that they are updated.</li>
-<li>Clean up: delete the test flow and restore or delete the test cases.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Showing too many columns, so the table is hard to read.</li>
-<li>Forgetting to set the selection mode, so no rows can be picked.</li>
-<li>Using the full collection after the screen instead of the selected rows.</li>
-<li>Not handling the case where the user selects nothing.</li>
-<li>Loading a huge collection into a table. Filter the records first.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li>Table = list view</li>
-<li>Source = collection</li>
-<li>Selection = rows</li>
-<li>Output = picked rows</li>
-<li>Columns = fields</li>
-<li>Docs = check limits</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Show records in a table.</li>
-<li>Let users pick rows.</li>
-<li>Use the selected rows, not the whole list.</li>
-<li>Check current limits.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[AWS WAF Basics: Web ACLs, Rules and Rate Limiting]]></title><description><![CDATA[Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF…]]></description><link>https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-waf-basics-web-acls-rules-and-rate-limiting</guid><category><![CDATA[AWS]]></category><category><![CDATA[waf]]></category><category><![CDATA[Security]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Sat, 19 Dec 2026 18:23:00 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/dcbb0bb1-0a48-472c-ae40-caea2c6f3b33.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Some web requests should never reach your application: bots hammering a login page, known attack patterns, or one IP sending thousands of requests. AWS WAF is a web application firewall that checks each HTTP request against rules you choose and decides whether to allow it, block it or just count it.</p>
-<h2>What it does</h2>
-<p>AWS WAF works at the web layer. It looks inside requests, at things like the path, headers, query string, body and source IP, and acts before the request reaches your app. You attach it to a resource such as CloudFront, an Application Load Balancer or API Gateway.</p>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>What it is</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Web ACL</td>
-<td>A set of rules attached to a resource</td>
-</tr>
-<tr>
-<td>Rule</td>
-<td>A condition plus an action</td>
-</tr>
-<tr>
-<td>Action</td>
-<td>Allow, block or count</td>
-</tr>
-<tr>
-<td>Managed rule group</td>
-<td>A ready-made set of rules kept up to date by AWS or a vendor</td>
-</tr>
-<tr>
-<td>Rate-based rule</td>
-<td>Blocks IPs that send too many requests in a time window</td>
-</tr>
-<tr>
-<td>Logging</td>
-<td>Request records sent to a destination such as S3 or CloudWatch Logs</td>
-</tr>
-</tbody></table>
-<p>Rules are checked in priority order. If a request matches a rule that allows or blocks it, evaluation stops there. A web ACL also has a default action for requests that match nothing.</p>
-<h2>Good to know</h2>
-<ul>
-<li>Start with managed rule groups. They cover common attacks without you writing every rule. Check the current documentation for the list.</li>
-<li>Count mode records what a rule would have blocked without blocking it. Use it to test.</li>
-<li>A rate-based rule is a simple defence against floods and brute force on a login page.</li>
-<li>WAF is not a replacement for fixing application bugs. It is one layer.</li>
-<li>Pricing depends on the number of web ACLs, rules and requests. Check the pricing page.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<ol>
-<li>Open the WAF console and choose Create web ACL.</li>
-<li>Pick the resource type, for example a CloudFront distribution or an Application Load Balancer, and name the web ACL.</li>
-<li>Add a managed rule group.</li>
-<li>Set the managed rule action to Count for now.</li>
-<li>Add a rate-based rule for a low limit, such as a test path, in count mode.</li>
-<li>Set the default action to Allow and create the web ACL.</li>
-<li>Send a few requests to your resource and open the sampled requests or logs to see what matched.</li>
-<li>Clean up: remove the web ACL association, delete the web ACL and any log destination you created.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Switching a new rule straight to Block and blocking real users.</li>
-<li>Forgetting to turn on logging, so you cannot see what was matched.</li>
-<li>Setting a rate limit so low that normal traffic trips it.</li>
-<li>Putting rules in the wrong priority order.</li>
-<li>Attaching the web ACL in the wrong Region for the resource.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Start with managed rules.</li>
-<li>Test in count mode first.</li>
-<li>Add a rate-based rule for abuse.</li>
-<li>Log it and review the logs.</li>
 </ul>
 <p>Tomorrow I'll start a new AWS topic.</p>
 <p><em>Part of #120DaysOfAWS.</em></p>
