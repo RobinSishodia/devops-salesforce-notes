@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 154
+Total posts in this repo: 156
 
-## 📚 Salesforce (76 in this repo)
+## 📚 Salesforce (77 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 77 | 2026-12-30 | [Salesforce Flow Custom Permissions: Branch a Flow by Who Is Running It with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-custom-permissions-branch-a-flow-by-who-is-running-it-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/77-2026-12-30-salesforce-flow-custom-permissions-branch-a-flow-by-who-is-running-it-with-admin-ii-interview-q-a.md) |
 | 76 | 2026-12-29 | [Salesforce Flow Error Emails: Read the Email When a Flow Fails with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-error-emails-read-the-email-when-a-flow-fails-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/76-2026-12-29-salesforce-flow-error-emails-read-the-email-when-a-flow-fails-with-admin-ii-interview-q-a.md) |
 | 75 | 2026-12-28 | [Salesforce Flow Recursion: Stop a Flow from Triggering Itself, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-recursion-stop-a-flow-from-triggering-itself-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/75-2026-12-28-salesforce-flow-recursion-stop-a-flow-from-triggering-itself-with-admin-ii-interview-q-a.md) |
 | 74 | 2026-12-28 | [Salesforce Flow Delete Triggers: Run Logic When a Record Is Deleted, with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-delete-triggers-run-logic-when-a-record-is-deleted-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/74-2026-12-28-salesforce-flow-delete-triggers-run-logic-when-a-record-is-deleted-with-admin-ii-interview-q-a.md) |
@@ -96,10 +97,11 @@ Total posts in this repo: 154
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (77 in this repo)
+## 📚 DevOps & AWS (78 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 92 | 2026-12-30 | [Amazon Macie Basics: Find Sensitive Data in Your S3 Buckets](https://sishodiarobin.hashnode.dev/amazon-macie-basics-find-sensitive-data-in-your-s3-buckets) | `AWS` `amazon macie` `Cloud` `Devops` | [Markdown](posts/devops/92-2026-12-30-amazon-macie-basics-find-sensitive-data-in-your-s3-buckets.md) |
 | 91 | 2026-12-29 | [Amazon Redshift Basics: A Data Warehouse for Large-Scale Analytics](https://sishodiarobin.hashnode.dev/amazon-redshift-basics-a-data-warehouse-for-large-scale-analytics) | `AWS` `Amazon redshift` `Cloud` `Devops` | [Markdown](posts/devops/91-2026-12-29-amazon-redshift-basics-a-data-warehouse-for-large-scale-analytics.md) |
 | 90 | 2026-12-28 | [Amazon Inspector Basics: Automatic Vulnerability Scanning for EC2, ECR and Lambda](https://sishodiarobin.hashnode.dev/amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda) | `AWS` `amazon-inspector` `Cloud` `Devops` | [Markdown](posts/devops/90-2026-12-28-amazon-inspector-basics-automatic-vulnerability-scanning-for-ec2-ecr-and-lambda.md) |
 | 89 | 2026-12-28 | [AWS Glue Basics: Crawlers, the Data Catalog and ETL Jobs](https://sishodiarobin.hashnode.dev/aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs) | `AWS` `AWS Glue` `Cloud` `Devops` | [Markdown](posts/devops/89-2026-12-28-aws-glue-basics-crawlers-the-data-catalog-and-etl-jobs.md) |
