@@ -1,4 +1,186 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Wed, 30 Dec 2026 17:37:00 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[Amazon Macie Basics: Find Sensitive Data in Your S3 Buckets]]></title><description><![CDATA[Amazon S3 buckets tend to collect files nobody remembers: exports, logs, spreadsheets. Some of them may hold personal data or credentials. Amazon Macie is…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-macie-basics-find-sensitive-data-in-your-s3-buckets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-macie-basics-find-sensitive-data-in-your-s3-buckets</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon macie]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 30 Dec 2026 17:36:45 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/9f8b9607-4a80-4951-917e-aceb194b5ade.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon S3 buckets tend to collect files nobody remembers: exports, logs, spreadsheets. Some of them may hold personal data or credentials. Amazon Macie is the AWS service that scans the S3 buckets you choose for sensitive data and reports what it finds. Today I am covering the core ideas and a small hands-on.</p>
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Robin Sishodia | DevOps & Salesforce Notes]]></title><description><![CDATA[Hands-on guides on AWS, Kubernetes, Docker, Terraform, CI/CD and Salesforce DevOps by Robin Sishodia, AWS DevOps Professional and certified Salesforce Admin.]]></description><link>https://sishodiarobin.hashnode.dev</link><generator>RSS for Node</generator><lastBuildDate>Thu, 31 Dec 2026 18:12:14 GMT</lastBuildDate><atom:link href="https://sishodiarobin.hashnode.dev/rss.xml" rel="self" type="application/rss+xml"/><language><![CDATA[en]]></language><ttl>60</ttl><item><title><![CDATA[AWS Security Hub Basics: See Your Security Findings in One Place]]></title><description><![CDATA[Security tools tend to scatter their results. One service tells you about a suspicious login, another about an exposed bucket, another about a vulnerable…]]></description><link>https://sishodiarobin.hashnode.dev/aws-security-hub-basics-see-your-security-findings-in-one-place</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/aws-security-hub-basics-see-your-security-findings-in-one-place</guid><category><![CDATA[AWS]]></category><category><![CDATA[aws security hub]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 31 Dec 2026 18:12:00 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/b1c5cc87-1e8e-42bf-aa4a-847f948b2015.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Security tools tend to scatter their results. One service tells you about a suspicious login, another about an exposed bucket, another about a vulnerable instance. AWS Security Hub is built to collect those findings in one place. Names, features and pricing for this service have been changing, so check the current documentation before you rely on any detail below.</p>
+<h2>What it does</h2>
+<p>Security Hub collects security findings from AWS services and partner products and shows them together. It also runs security standards, which are sets of controls that check your resources against best practices. Findings can be sent to Amazon EventBridge so you can automate a response.</p>
+<h2>Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Finding</td>
+<td>A report of a possible security issue</td>
+</tr>
+<tr>
+<td>Security standard</td>
+<td>A set of controls that check your resources</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>A single check inside a standard</td>
+</tr>
+<tr>
+<td>ASFF</td>
+<td>The AWS Security Finding Format, a common format for findings</td>
+</tr>
+<tr>
+<td>Integrations</td>
+<td>Services such as GuardDuty, Inspector and Macie can send findings</td>
+</tr>
+<tr>
+<td>EventBridge</td>
+<td>Lets you react to findings automatically</td>
+</tr>
+</tbody></table>
+<h2>Good to know</h2>
+<ul>
+<li>Turn on the services that feed Security Hub, otherwise there is little to see.</li>
+<li>Some checks rely on AWS Config, so check the current documentation for what must be enabled.</li>
+<li>Because every finding uses ASFF, you can filter and route them with the same fields.</li>
+<li>You can route findings by severity, for example sending only the serious ones to a notification.</li>
+<li>Features, names and pricing have been changing, so read the current documentation first.</li>
+</ul>
+<h2>Hands-on: try it in your own account</h2>
+<ol>
+<li>Sign in to the AWS console and choose a Region you will use for testing.</li>
+<li>Open Security Hub and read the current documentation for any prerequisites.</li>
+<li>Enable Security Hub and review the standards it offers.</li>
+<li>Pick a standard to start with, and read what its controls check.</li>
+<li>Wait for the first results, then open the findings list.</li>
+<li>Open one finding and look at its severity, the affected resource and the suggested fix.</li>
+<li>Optional: look at how findings can be sent to EventBridge, but do not build the automation yet.</li>
+<li>Clean up: disable the standards and Security Hub in your test setup, and check the billing page so you are not surprised by charges.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Enabling it without turning on the services that feed it.</li>
+<li>Ignoring the cost and leaving a test setup running.</li>
+<li>Treating every finding as equally urgent instead of sorting by severity.</li>
+<li>Not checking the current documentation, since names and features change.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Security Hub collects findings in one place.</li>
+<li>Services like GuardDuty, Inspector and Macie can feed it.</li>
+<li>Security standards check your resources with controls.</li>
+<li>EventBridge lets you automate responses.</li>
+<li>Disable test setups when you are done.</li>
+</ul>
+<p>Tomorrow I'll start a new AWS topic.</p>
+<p><em>Part of #120DaysOfAWS.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Salesforce Flow Go To Connectors: Reconnect Branches and Move Elements with Admin II Interview Q&A]]></title><description><![CDATA[A Flow usually runs top to bottom, but sometimes a branch needs to jump to an element that is somewhere else on the canvas. That is what a Go To connector…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-go-to-connectors-reconnect-branches-and-move-elements-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-go-to-connectors-reconnect-branches-and-move-elements-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[trailblazer]]></category><category><![CDATA[Salesforce Admin]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Thu, 31 Dec 2026 18:09:18 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/9d7ff788-373d-4785-aa85-6c9e474c9fec.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>A Flow usually runs top to bottom, but sometimes a branch needs to jump to an element that is somewhere else on the canvas. That is what a Go To connector is for. In this post I cover how it works, the risk of endless loops, and how to cut and paste elements to tidy a flow.</p>
+<h2>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>What to remember</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Go To connector</td>
+<td>Connects an element to any other element on the canvas, even an earlier one</td>
+</tr>
+<tr>
+<td>Adding one</td>
+<td>On a connector, click Add Element, then Connect to element, then pick the target</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>A loop that never ends exceeds limits and causes an error</td>
+</tr>
+<tr>
+<td>Better for repeats</td>
+<td>Use the Loop element for anything more than a short, simple loop</td>
+</tr>
+<tr>
+<td>Moving elements</td>
+<td>Hover, click Actions, Cut Element, then Paste at the new spot</td>
+</tr>
+</tbody></table>
+<h2>Interview Q&amp;A</h2>
+<p><strong>1. What is a Go To connector?</strong>
+It is a connector that links an element to any other element on the canvas, even a previous one. It creates a nonlinear path and hides the line to avoid clutter. Its name matches the destination element.
+<em>Tip: say "nonlinear path" in your answer.</em></p>
+<p><strong>2. How do you add one?</strong>
+On the connector, click Add Element, click Connect to element, then click Select Element on the target.
+<em>Tip: you can click the connection text to highlight the destination, or the number of connections to highlight the origin.</em></p>
+<p><strong>3. Why would you use one?</strong>
+To reconnect a branch that does not merge with the other paths, or to send the flow to an element elsewhere without drawing long lines across the canvas.
+<em>Tip: it keeps the canvas tidy.</em></p>
+<p><strong>4. What is the risk?</strong>
+Flow Builder will not stop you from creating an infinite loop. That exceeds Salesforce limits and causes an error. Even a finite loop can hit limits.
+<em>Tip: short, simple loops are sometimes fine, but test them thoroughly in a sandbox.</em></p>
+<p><strong>5. When should you use a Loop element instead?</strong>
+For anything more complex than a short, simple loop. The Loop element is built for repeating work over a collection.
+<em>Tip: prefer Loop for repeats.</em></p>
+<p><strong>6. How do you move an element?</strong>
+Hover over it, click Actions, then Cut Element. Hover over Add Element where it should go and click Paste. The same menu also has Copy Element, Delete Element and Add Fault Path.
+<em>Tip: Auto-Layout is the fastest and cleanest way to keep things neat.</em></p>
+<h2>Scenario</h2>
+<p>A decision splits your flow into three paths. Two of them end up at the same final element, but the third was left hanging with nothing after it. Instead of rebuilding that part, you add a Go To connector from the open branch to the final element, so all three paths finish in the same place.</p>
+<h2>Hands-On: try it in your own org</h2>
+<ol>
+<li>In a Developer Edition or sandbox org, open Setup and go to Flows, then click New Flow.</li>
+<li>Choose Screen Flow and build a small flow with a Decision that has two outcomes.</li>
+<li>Add an Assignment element on each outcome path.</li>
+<li>Leave one path without a next element, so it is an open branch.</li>
+<li>On the open path, click Add Element, then click Connect to element.</li>
+<li>Click Select Element on the Assignment element you want to reuse.</li>
+<li>Click the connection text to see the destination highlight, then run a Debug to test both paths.</li>
+<li>Clean up: delete the test flow when you are done.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li>Creating a loop with Go To connectors that never ends.</li>
+<li>Using Go To connectors for repeats when a Loop element would be clearer.</li>
+<li>Skipping testing in a sandbox before using a loop in production.</li>
+<li>Dragging elements around by hand when Auto-Layout would tidy the canvas.</li>
+</ul>
+<h2>Cheat sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Add</td>
+<td>Add Element on the connector</td>
+</tr>
+<tr>
+<td>Pick target</td>
+<td>Connect to element</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Any element on the canvas</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Matches the destination element</td>
+</tr>
+<tr>
+<td>Repeat work</td>
+<td>Use the Loop element</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>In a sandbox</td>
+</tr>
+</tbody></table>
+<h2>Key takeaways</h2>
+<ul>
+<li>Go To connectors reconnect branches cleanly.</li>
+<li>Avoid endless loops, they cause limit errors.</li>
+<li>Use the Loop element for repeats.</li>
+<li>Test in a sandbox and check the current documentation for details.</li>
+</ul>
+<p><em>Part of #120DaysOfSalesforce.</em></p>
+]]></content:encoded></item><item><title><![CDATA[Amazon Macie Basics: Find Sensitive Data in Your S3 Buckets]]></title><description><![CDATA[Amazon S3 buckets tend to collect files nobody remembers: exports, logs, spreadsheets. Some of them may hold personal data or credentials. Amazon Macie is…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-macie-basics-find-sensitive-data-in-your-s3-buckets</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-macie-basics-find-sensitive-data-in-your-s3-buckets</guid><category><![CDATA[AWS]]></category><category><![CDATA[amazon macie]]></category><category><![CDATA[Cloud]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Wed, 30 Dec 2026 17:36:45 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/9f8b9607-4a80-4951-917e-aceb194b5ade.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Amazon S3 buckets tend to collect files nobody remembers: exports, logs, spreadsheets. Some of them may hold personal data or credentials. Amazon Macie is the AWS service that scans the S3 buckets you choose for sensitive data and reports what it finds. Today I am covering the core ideas and a small hands-on.</p>
 <h2>What it does</h2>
 <p>Macie looks inside objects in Amazon S3 and uses built-in detections, plus any custom ones you add, to spot sensitive data. It also reports issues with how your buckets are set up. It does not fix anything by itself. It gives you findings, and you decide what to do with them.</p>
 <h2>Key concepts</h2>
@@ -1449,166 +1631,6 @@ Supported formatting and options change between releases, so verify against the 
 <li>A trace is made of segments, and the service map shows how services connect.</li>
 <li>Sample requests instead of tracing everything.</li>
 <li>Instrument your app or enable tracing first, and check IAM permissions.</li>
-</ul>
-<p>Tomorrow I'll start a new AWS topic.</p>
-<p><em>Part of #120DaysOfAWS.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Salesforce Flow File Upload: Let Users Attach Files Inside a Screen, with Admin II Interview Q&A]]></title><description><![CDATA[Users often need to add a document while they work through a flow: a signed form, a photo, a receipt. The File Upload screen component lets them do that…]]></description><link>https://sishodiarobin.hashnode.dev/salesforce-flow-file-upload-let-users-attach-files-inside-a-screen-with-admin-ii-interview-q-a</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/salesforce-flow-file-upload-let-users-attach-files-inside-a-screen-with-admin-ii-interview-q-a</guid><category><![CDATA[Salesforce]]></category><category><![CDATA[Salesforce Flow]]></category><category><![CDATA[Salesforce Admin]]></category><category><![CDATA[trailblazer]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Tue, 22 Dec 2026 14:09:58 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/4530ed51-1b29-4487-a62b-62d35da669d2.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Users often need to add a document while they work through a flow: a signed form, a photo, a receipt. The File Upload screen component lets them do that right on the screen, and links the uploaded files to a record you choose.</p>
-<h2>At a glance</h2>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Quick answer</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>What it is</td>
-<td>A screen component that lets users upload files in a flow</td>
-</tr>
-<tr>
-<td>Where files go</td>
-<td>Saved in Salesforce and linked to a record you specify</td>
-</tr>
-<tr>
-<td>File types</td>
-<td>You can limit the accepted types. Check the current documentation for the options</td>
-</tr>
-<tr>
-<td>Multiple files</td>
-<td>You can allow more than one file. Check the current documentation for limits</td>
-</tr>
-<tr>
-<td>Output</td>
-<td>Details of the uploaded files, such as their IDs, for later elements</td>
-</tr>
-</tbody></table>
-<h2>Interview Q&amp;A</h2>
-<p><strong>1. What is the File Upload component?</strong>
-It is a screen component that lets a user upload one or more files while running a screen flow.
-<em>Tip: say "upload in the screen".</em></p>
-<p><strong>2. Where do the uploaded files go?</strong>
-They are saved in Salesforce, and you can link them to a record by giving the component a record ID.
-<em>Tip: set the record ID, or the file has nowhere to attach.</em></p>
-<p><strong>3. Can you limit which file types are allowed?</strong>
-Yes. You can set the accepted file types on the component. Check the current documentation for the exact options.
-<em>Tip: limit types to what you really need.</em></p>
-<p><strong>4. Can users upload more than one file?</strong>
-You can allow multiple files. Limits can change, so check the current documentation.
-<em>Tip: check the current limit.</em></p>
-<p><strong>5. What does the component return?</strong>
-Information about the uploaded files, such as their IDs, which later elements in the flow can use.
-<em>Tip: use the output instead of querying again.</em></p>
-<p><strong>6. Anything to double-check?</strong>
-File size limits and available options change between releases, so verify against the current documentation.
-<em>Tip: verify first.</em></p>
-<h2>Scenario</h2>
-<p>A sales rep closes a case and needs to attach the customer's signed form. Instead of leaving the flow to find the Files related list, the rep uploads the form on the final screen and it is linked to the case automatically.</p>
-<h2>Hands-On: try it in your own org</h2>
-<ol>
-<li>Setup, Flows, <strong>New Flow</strong>, then <strong>Screen Flow</strong>.</li>
-<li>Add a <strong>Get Records</strong> element to find a Case, or create a record variable that holds a Case ID.</li>
-<li>Add a <strong>Screen</strong> element.</li>
-<li>Drag the <strong>File Upload</strong> component onto the screen and give it an API name and a label.</li>
-<li>Set the <strong>Record ID</strong> to the Case ID so the file links to that case.</li>
-<li>Optionally set the accepted file types and allow multiple files.</li>
-<li>Save, activate and run the flow. Upload a small test file and finish the flow.</li>
-<li>Clean up: open the case, delete the test file, and deactivate or delete the flow if you no longer need it.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Forgetting to set the record ID, so the file is not linked to anything useful.</li>
-<li>Not limiting file types and accepting anything.</li>
-<li>Assuming size and count limits never change. Check the current documentation.</li>
-<li>Not telling users what file you expect on the screen.</li>
-<li>Testing with real customer documents instead of a small test file.</li>
-</ul>
-<h2>Cheat sheet</h2>
-<ul>
-<li>Upload = file part of a screen</li>
-<li>Record ID = what the file links to</li>
-<li>Types = allowed file types</li>
-<li>Multiple = allow many files</li>
-<li>Output = uploaded file details</li>
-<li>Docs = check current limits</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Let users upload files without leaving the flow.</li>
-<li>Link the files to a record with the record ID.</li>
-<li>Limit the accepted file types.</li>
-<li>Check the documentation for current limits.</li>
-</ul>
-<p><em>Part of #120DaysOfSalesforce.</em></p>
-]]></content:encoded></item><item><title><![CDATA[Amazon Athena Basics: Query Data in S3 with SQL, Tables and Partitions]]></title><description><![CDATA[Logs, exports and reports pile up in S3. To ask questions about that data you could load it into a database, or you could query it where it already sits…]]></description><link>https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions</link><guid isPermaLink="true">https://sishodiarobin.hashnode.dev/amazon-athena-basics-query-data-in-s3-with-sql-tables-and-partitions</guid><category><![CDATA[AWS]]></category><category><![CDATA[athena]]></category><category><![CDATA[analytics]]></category><category><![CDATA[Devops]]></category><dc:creator><![CDATA[Robin Sishodia]]></dc:creator><pubDate>Mon, 21 Dec 2026 16:18:33 GMT</pubDate><enclosure url="https://cdn.hashnode.com/uploads/covers/6693dc4e158429a5c6ab492f/820164fb-17ff-4e93-979c-17caf5cae245.png" length="0" type="image/jpeg"/><content:encoded><![CDATA[<p>Logs, exports and reports pile up in S3. To ask questions about that data you could load it into a database, or you could query it where it already sits. Amazon Athena does the second: you run standard SQL directly on files in S3, and there are no servers to set up or manage.</p>
-<h2>What it does</h2>
-<p>Athena is a serverless query service. You point it at data in S3, describe the data as a table, and run SQL. The data does not move. Results are written to an S3 location you choose. Athena is billed mostly by the amount of data each query scans, so check the current pricing page for the details.</p>
-<h2>Key concepts</h2>
-<table>
-<thead>
-<tr>
-<th>Term</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Serverless</td>
-<td>Nothing to provision. You just run queries</td>
-</tr>
-<tr>
-<td>Table</td>
-<td>A schema that describes the files in S3, such as their columns and format</td>
-</tr>
-<tr>
-<td>Data catalog</td>
-<td>Where table definitions are stored, for example the AWS Glue Data Catalog</td>
-</tr>
-<tr>
-<td>Partition</td>
-<td>A way to split data by a key such as date, so queries scan less</td>
-</tr>
-<tr>
-<td>Columnar format</td>
-<td>Formats like Parquet store data by column, so queries read less</td>
-</tr>
-<tr>
-<td>Query results location</td>
-<td>An S3 location where Athena writes query output</td>
-</tr>
-</tbody></table>
-<h2>Good to know</h2>
-<ul>
-<li>Athena reads data in place. There is no loading step.</li>
-<li>Cost follows data scanned, so smaller scans mean lower cost. Compression, columnar formats like Parquet and partitioning all help.</li>
-<li>You need to set a query results location in S3 before you can run queries.</li>
-<li>Athena only reads what your permissions allow, so IAM and S3 permissions still matter.</li>
-<li>Supported formats and features change over time. Check the current documentation.</li>
-</ul>
-<h2>Hands-on: try it in your own account</h2>
-<p>Use a small test file so the cost stays tiny.</p>
-<ol>
-<li>Create an S3 bucket and upload a small CSV file, for example a few rows of sample data, into a folder.</li>
-<li>Create a second S3 location, such as another folder, for query results.</li>
-<li>Open the Athena console and set the <strong>query results location</strong> to that second location.</li>
-<li>Create a database with <code>CREATE DATABASE demo;</code>.</li>
-<li>Create a table over your CSV with a <code>CREATE EXTERNAL TABLE</code> statement. List the columns, set the row format and point <code>LOCATION</code> at your data folder.</li>
-<li>Run <code>SELECT * FROM demo.your_table LIMIT 10;</code> and look at the results.</li>
-<li>Try a <code>WHERE</code> filter and a <code>COUNT(*)</code>. Look at how much data each query scanned.</li>
-<li>Clean up: drop the table and database, then delete both S3 locations and the bucket.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Running queries without setting a results location.</li>
-<li>Querying big raw CSV or JSON files with <code>SELECT *</code> and paying to scan everything.</li>
-<li>Skipping partitions, so every query reads the whole dataset.</li>
-<li>Putting many tiny files in S3, which can slow queries down.</li>
-<li>Forgetting that S3 and IAM permissions still apply.</li>
-</ul>
-<h2>Key takeaways</h2>
-<ul>
-<li>Athena runs SQL on data in S3, with no servers to manage.</li>
-<li>Tables describe your files, and a catalog stores those tables.</li>
-<li>Cost follows data scanned, so use Parquet, compression and partitions.</li>
-<li>Set a query results location first.</li>
 </ul>
 <p>Tomorrow I'll start a new AWS topic.</p>
 <p><em>Part of #120DaysOfAWS.</em></p>
