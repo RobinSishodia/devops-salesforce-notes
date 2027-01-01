@@ -13,12 +13,13 @@ Posts are written on Hashnode. A **GitHub Actions** workflow ([`sync-blog.yml`](
 2. Turns each post from HTML into Markdown and saves it under [`posts/salesforce/`](posts/salesforce/) or [`posts/devops/`](posts/devops/) (DevOps & AWS), numbered by publish order within each series
 3. Rebuilds this README index and commits only when something changed
 
-Total posts in this repo: 158
+Total posts in this repo: 160
 
-## 📚 Salesforce (78 in this repo)
+## 📚 Salesforce (79 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 79 | 2027-01-01 | [Salesforce Flow Descriptions and Clear Names: Build Flows Others Can Read with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-descriptions-and-clear-names-build-flows-others-can-read-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `trailblazer` `Salesforce Admin` | [Markdown](posts/salesforce/79-2027-01-01-salesforce-flow-descriptions-and-clear-names-build-flows-others-can-read-with-admin-ii-interview-q-a.md) |
 | 78 | 2026-12-31 | [Salesforce Flow Go To Connectors: Reconnect Branches and Move Elements with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-go-to-connectors-reconnect-branches-and-move-elements-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `trailblazer` `Salesforce Admin` | [Markdown](posts/salesforce/78-2026-12-31-salesforce-flow-go-to-connectors-reconnect-branches-and-move-elements-with-admin-ii-interview-q-a.md) |
 | 77 | 2026-12-30 | [Salesforce Flow Custom Permissions: Branch a Flow by Who Is Running It with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-custom-permissions-branch-a-flow-by-who-is-running-it-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/77-2026-12-30-salesforce-flow-custom-permissions-branch-a-flow-by-who-is-running-it-with-admin-ii-interview-q-a.md) |
 | 76 | 2026-12-29 | [Salesforce Flow Error Emails: Read the Email When a Flow Fails with Admin II Interview Q&A](https://sishodiarobin.hashnode.dev/salesforce-flow-error-emails-read-the-email-when-a-flow-fails-with-admin-ii-interview-q-a) | `Salesforce` `Salesforce Flow` `Salesforce Admin` `trailblazer` | [Markdown](posts/salesforce/76-2026-12-29-salesforce-flow-error-emails-read-the-email-when-a-flow-fails-with-admin-ii-interview-q-a.md) |
@@ -98,10 +99,11 @@ Total posts in this repo: 158
 | 2 | 2026-10-06 | [Salesforce Sandbox Types Explained: Developer, Developer Pro, Partial Copy and Full](https://sishodiarobin.hashnode.dev/salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full) | `Salesforce` `Salesforce Admin` `Devops` `Testing` | [Markdown](posts/salesforce/02-2026-10-06-salesforce-sandbox-types-explained-developer-developer-pro-partial-copy-and-full.md) |
 | 1 | 2026-10-04 | [The Salesforce Security Model Explained: OWD, Roles, Sharing Rules and More](https://sishodiarobin.hashnode.dev/the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more) | `Salesforce` `Salesforce Admin` `Security` `crm` | [Markdown](posts/salesforce/01-2026-10-04-the-salesforce-security-model-explained-owd-roles-sharing-rules-and-more.md) |
 
-## 📚 DevOps & AWS (79 in this repo)
+## 📚 DevOps & AWS (80 in this repo)
 
 | # | Date | Title | Tags | Source |
 |---|------|-------|------|--------|
+| 94 | 2027-01-01 | [Amazon OpenSearch Service Basics: Search and Analyze Your Data](https://sishodiarobin.hashnode.dev/amazon-opensearch-service-basics-search-and-analyze-your-data) | `AWS` `opensearch` `Cloud` `Devops` | [Markdown](posts/devops/94-2027-01-01-amazon-opensearch-service-basics-search-and-analyze-your-data.md) |
 | 93 | 2026-12-31 | [AWS Security Hub Basics: See Your Security Findings in One Place](https://sishodiarobin.hashnode.dev/aws-security-hub-basics-see-your-security-findings-in-one-place) | `AWS` `aws security hub` `Cloud` `Devops` | [Markdown](posts/devops/93-2026-12-31-aws-security-hub-basics-see-your-security-findings-in-one-place.md) |
 | 92 | 2026-12-30 | [Amazon Macie Basics: Find Sensitive Data in Your S3 Buckets](https://sishodiarobin.hashnode.dev/amazon-macie-basics-find-sensitive-data-in-your-s3-buckets) | `AWS` `amazon macie` `Cloud` `Devops` | [Markdown](posts/devops/92-2026-12-30-amazon-macie-basics-find-sensitive-data-in-your-s3-buckets.md) |
 | 91 | 2026-12-29 | [Amazon Redshift Basics: A Data Warehouse for Large-Scale Analytics](https://sishodiarobin.hashnode.dev/amazon-redshift-basics-a-data-warehouse-for-large-scale-analytics) | `AWS` `Amazon redshift` `Cloud` `Devops` | [Markdown](posts/devops/91-2026-12-29-amazon-redshift-basics-a-data-warehouse-for-large-scale-analytics.md) |
